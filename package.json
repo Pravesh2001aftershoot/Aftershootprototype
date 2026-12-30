@@ -23,7 +23,11 @@
     "zustand": "^5.1.1"
   },
   "devDependencies": {
+    "@babel/core": "^7.29.21",
     "@chromatic-com/storybook": "latest",
+    "@locator/babel-jsx": "^2.0.0",
+    "@locator/runtime": "^2.0.0",
+    "@rolldown/plugin-babel": "^0.3.2",
     "@storybook/addon-a11y": "^11.1.2",
     "@storybook/addon-docs": "^11.1.2",
     "@storybook/addon-mcp": "^11.1.2",

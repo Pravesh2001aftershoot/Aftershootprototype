@@ -16,6 +16,7 @@ A client-side single-page app. There is no backend, router, login or persistence
 | Font | Geist (Google Fonts CDN, in `index.html` and `.storybook/preview-head.html`) |
 | Images | `picsum.photos`, seeded (needs a network connection) |
 | Component docs | Storybook 11 (`@storybook/react-vite`, CSF Factories) with addon-docs, a11y, vitest and **addon-mcp** |
+| Dev inspector | LocatorJS, data-id mode: `@locator/babel-jsx` runs through `@rolldown/plugin-babel` (plugin-react v6 has no `babel` option) on the dev server only (`command === 'serve'` in `vite.config.ts`), adding `data-locatorjs-id` to JSX in `src/`. `src/locator.ts` calls `setupLocatorUI()` from `@locator/runtime`, loaded from `main.tsx` behind `import.meta.env.DEV`. Alt/Option + click an element to open its source. Neither is in the production build |
 | Hosting | Static `dist/`: `vercel.json` (SPA rewrite) and `amplify.yml` are included |
 
 ## 2. Repository map
@@ -24,7 +25,8 @@ A client-side single-page app. There is no backend, router, login or persistence
 .
 ├─ index.html                  fonts, #root
 ├─ src/
-│  ├─ main.tsx                 mounts <App/>
+│  ├─ main.tsx                 mounts <App/>; in dev, lazy-loads locator.ts
+│  ├─ locator.ts               LocatorJS runtime UI (dev only)
 │  ├─ app/                     app-level wiring (no visual components except App/ToastHost)
 │  ├─ design-system/           tokens, theme, components, Storybook docs (see DesignSystem.md)
 │  └─ features/                screens, composed only from design-system components
@@ -122,3 +124,4 @@ useImportStore (import session) ◄── import features         useWorkspaceSt
 - 2026-12-30 — First version: stack, repo map, stores, data flow, conventions, scripts, deploy.
 - 2026-12-30 — Dev server pinned to port 5180 (`strictPort`), preview to 5181, to avoid clashing with another local app on 5173.
 - 2026-12-30 — Added dependency `@phosphor-icons/react`; removed the Material Symbols font link from `index.html` and `.storybook/preview-head.html`. New file `src/design-system/components/Icon/icons.ts` (icon registry). `RailItem.icon` in `features/workspace/contracts.ts` is now `IconName`.
+- 2026-12-30 — Added LocatorJS (data-id mode). Dev dependencies `@locator/babel-jsx`, `@locator/runtime`, `@rolldown/plugin-babel`, `@babel/core`. `vite.config.ts` now exports a function and adds the Babel pass on `serve` only. New file `src/locator.ts`, imported from `main.tsx` in dev.
