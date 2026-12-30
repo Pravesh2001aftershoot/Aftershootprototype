@@ -29,7 +29,7 @@ export function ViewBar() {
           ]}
         />
       )}
-      <IconButton icon="arrows-down-up" label="Sort" size={28} />
+      <IconButton icon="arrows-down-up" label="Sort" size="sm" />
       <Box
         sx={{
           flex: 1, minWidth: 0, display: 'flex', justifyContent: 'flex-end', overflowX: 'auto', overflowY: 'hidden',

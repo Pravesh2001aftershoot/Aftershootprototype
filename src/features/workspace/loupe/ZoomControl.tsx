@@ -22,7 +22,7 @@ export function ZoomControl({ percent, onFit, onFill, onPreset, persist, onPersi
   const ref = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const shown = Math.round(percent ?? fitPercent ?? 100);
-  const btn = { ...textStyle('label-12m'), height: 24, px: space(6), borderRadius: 'var(--ui-rounded-md)', '&:hover': { color: t('ui-type-0') } };
+  const btn = { ...textStyle('12-m'), height: 24, px: space(6), borderRadius: 'var(--ui-rounded-md)', '&:hover': { color: t('ui-type-0') } };
   return (
     <>
       <ButtonBase onClick={onFit} sx={{ ...btn, color: percent === null ? t('ui-type-0') : t('ui-type-3') }}>Fit</ButtonBase>

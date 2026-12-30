@@ -29,15 +29,15 @@ function SectionActions({ keys }: { keys: string[] }) {
   const has = useWorkspaceStore((s) => keys.some((k) => s.edits[s.currentId]?.[k] !== undefined));
   return (
     <>
-      <IconButton icon="eye" label="Toggle visibility" size={20} iconSize="s" />
-      <IconButton icon="arrow-counter-clockwise" label="Reset section" size={20} iconSize="s" disabled={!has} sx={{ opacity: has ? 1 : 0.4 }} onClick={() => useWorkspaceStore.getState().resetKeys([id], keys)} />
+      <IconButton icon="eye" label="Toggle visibility" size="2xs" iconSize="s" />
+      <IconButton icon="arrow-counter-clockwise" label="Reset section" size="2xs" iconSize="s" disabled={!has} sx={{ opacity: has ? 1 : 0.4 }} onClick={() => useWorkspaceStore.getState().resetKeys([id], keys)} />
     </>
   );
 }
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <Box sx={{ display: 'grid', gridTemplateColumns: '96px 1fr', alignItems: 'center', columnGap: space(10), ...textStyle('body-12r'), color: t('ui-type-3') }}>
+    <Box sx={{ display: 'grid', gridTemplateColumns: '96px 1fr', alignItems: 'center', columnGap: space(10), ...textStyle('12-r'), color: t('ui-type-3') }}>
       <span>{label}</span>
       {children}
     </Box>
@@ -63,13 +63,13 @@ export function EditPanel() {
     <Box>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: space(8), py: space(10), borderBottom: 'var(--ui-stroke-2) solid var(--c-divider)' }}>
         <Row label="Color Profile">
-          <Select value={str('colorProfile') ?? 'Adobe Portrait'} options={COLOR_PROFILES.map((v) => ({ value: v, label: v }))} onChange={(v) => setEdit([id], 'colorProfile', v === 'Adobe Portrait' ? undefined : v, `Color Profile : ${v}`)} fullWidth size={24} />
+          <Select value={str('colorProfile') ?? 'Adobe Portrait'} options={COLOR_PROFILES.map((v) => ({ value: v, label: v }))} onChange={(v) => setEdit([id], 'colorProfile', v === 'Adobe Portrait' ? undefined : v, `Color Profile : ${v}`)} fullWidth size="xs" />
         </Row>
         <Row label="AI Profiles">
-          <Select appearance="link" placeholder="Select AI Profile" value={str('profile')} options={[...AI_PROFILES.map((v) => ({ value: v, label: v })), { value: '__none', label: 'None' }]} onChange={(v) => setEdit([id], 'profile', v === '__none' ? undefined : v, `AI Profile : ${v}`)} menuWidth={240} size={24} />
+          <Select variant="link" placeholder="Select AI Profile" value={str('profile')} options={[...AI_PROFILES.map((v) => ({ value: v, label: v })), { value: '__none', label: 'None' }]} onChange={(v) => setEdit([id], 'profile', v === '__none' ? undefined : v, `AI Profile : ${v}`)} menuWidth={240} size="xs" />
         </Row>
         <Row label="Presets">
-          <Select appearance="link" placeholder="Select Preset" value={str('preset')} options={[...PRESETS.map((v) => ({ value: v, label: v })), { value: '__none', label: 'None' }]} onChange={(v) => setEdit([id], 'preset', v === '__none' ? undefined : v, `Preset : ${v}`)} menuWidth={220} size={24} />
+          <Select variant="link" placeholder="Select Preset" value={str('preset')} options={[...PRESETS.map((v) => ({ value: v, label: v })), { value: '__none', label: 'None' }]} onChange={(v) => setEdit([id], 'preset', v === '__none' ? undefined : v, `Preset : ${v}`)} menuWidth={220} size="xs" />
         </Row>
       </Box>
 
@@ -87,7 +87,7 @@ export function EditPanel() {
               }
             }}
             fullWidth
-            size={24}
+            size="xs"
           />
         </Row>
         <EditSlider editKey="edit:temp" label="Temperature" min={2000} max={10000} step={50} defaultValue={5000} gradient={TEMP} format={(v) => `${v}`} />
@@ -103,7 +103,7 @@ export function EditPanel() {
       </PanelSection>
 
       <PanelSection title="Color Mixer" defaultOpen={false} actions={<SectionActions keys={mixerKeys} />}>
-        <SegmentedTabs value={mixer} onChange={setMixer} variant="caps" size={24} fullWidth options={[{ value: 'hue', label: 'Hue' }, { value: 'sat', label: 'Saturation' }, { value: 'lum', label: 'Luminance' }]} />
+        <SegmentedTabs value={mixer} onChange={setMixer} uppercase size="xs" fullWidth options={[{ value: 'hue', label: 'Hue' }, { value: 'sat', label: 'Saturation' }, { value: 'lum', label: 'Luminance' }]} />
         {COLORS.map(([k, l, col]) => (
           <EditSlider
             key={`${mixer}-${k}`}
@@ -116,7 +116,7 @@ export function EditPanel() {
       </PanelSection>
 
       <PanelSection title="Color Grading" defaultOpen={false} actions={<SectionActions keys={gradeKeys} />}>
-        <SegmentedTabs value={range} onChange={setRange} size={24} fullWidth options={[{ value: 'global', label: 'Global' }, { value: 'shadows', label: 'Shadows' }, { value: 'midtones', label: 'Mid' }, { value: 'highlights', label: 'Highs' }]} />
+        <SegmentedTabs value={range} onChange={setRange} size="xs" fullWidth options={[{ value: 'global', label: 'Global' }, { value: 'shadows', label: 'Shadows' }, { value: 'midtones', label: 'Mid' }, { value: 'highlights', label: 'Highs' }]} />
         <EditSlider key={`${range}-h`} editKey={`edit:grade-${range}-hue`} label="Hue" gradient={HUE} step={2} />
         <EditSlider key={`${range}-s`} editKey={`edit:grade-${range}-sat`} label="Saturation" step={2} />
         <EditSlider key={`${range}-l`} editKey={`edit:grade-${range}-lum`} label="Luminance" step={2} />

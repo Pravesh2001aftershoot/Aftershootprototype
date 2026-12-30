@@ -35,24 +35,24 @@ export function AIRetouchingPanel() {
           options={[{ value: 'student', label: 'Student Portraits' }, { value: 'natural', label: 'Natural Retouch' }, { value: 'glow', label: 'Soft Glow' }]}
         />
       </PanelSection>
-      <PanelSection title="Subject Sync" adornment={<Tag size={16} tone="info">New</Tag>}>
-        <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-3') }}>Apply presets on subjects identified across the entire album</Box>
+      <PanelSection title="Subject Sync" adornment={<Tag size="xs" variant="info" backgroundStyle="color">New</Tag>}>
+        <Box sx={{ ...textStyle('12-r'), color: t('ui-type-3') }}>Apply presets on subjects identified across the entire album</Box>
         {shown.map(([x, n]) => (
           <Box key={x} sx={{ display: 'flex', alignItems: 'center', gap: space(8), minHeight: 32 }}>
             <PersonAvatar person={x} size={28} />
-            <Box sx={{ flex: 1, ...textStyle('body-12r'), color: t('ui-type-1') }}>{personName(x)}</Box>
-            <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-3') }}>{n} photos</Box>
+            <Box sx={{ flex: 1, ...textStyle('12-r'), color: t('ui-type-1') }}>{personName(x)}</Box>
+            <Box sx={{ ...textStyle('12-r'), color: t('ui-type-3') }}>{n} photos</Box>
           </Box>
         ))}
         {people.length > 4 && (
-          <Button variant="ghost" size={24} onClick={() => setShowAll((v) => !v)}>
+          <Button variant="text" size="xs" onClick={() => setShowAll((v) => !v)}>
             {showAll ? 'Show less' : `+${people.length - 4} More`}
           </Button>
         )}
-        {people.length === 0 && <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-3') }}>No subjects found.</Box>}
+        {people.length === 0 && <Box sx={{ ...textStyle('12-r'), color: t('ui-type-3') }}>No subjects found.</Box>}
       </PanelSection>
-      <PanelSection title="Smart Object Removal" adornment={<Tag size={16} tone="warning">Beta</Tag>} last>
-        <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-3') }}>
+      <PanelSection title="Smart Object Removal" adornment={<Tag size="xs" variant="warning" backgroundStyle="color">Beta</Tag>} last>
+        <Box sx={{ ...textStyle('12-r'), color: t('ui-type-3') }}>
           Smart object detection will automatically identify and remove distractions you select
         </Box>
         {OBJECTS.map(([name, count]) => (
@@ -62,7 +62,7 @@ export function AIRetouchingPanel() {
               onChange={() => setObjects((o) => (o.includes(name) ? o.filter((x) => x !== name) : [...o, name]))}
               label={name}
             />
-            <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-3') }}>{count}</Box>
+            <Box sx={{ ...textStyle('12-r'), color: t('ui-type-3') }}>{count}</Box>
           </Box>
         ))}
       </PanelSection>

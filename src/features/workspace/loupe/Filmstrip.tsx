@@ -84,7 +84,7 @@ export function Filmstrip({ onTileClick, isMarked }: FilmstripProps) {
             />
             {r > 0 && <Box sx={{ position: 'absolute', left: '50%', bottom: 3, width: 20, height: 3, ml: '-10px', borderRadius: 2, bgcolor: ratingSurface(r) }} />}
             {stacked && p.stackSize > 1 && (
-              <Box sx={{ position: 'absolute', top: 3, right: 3, px: '4px', borderRadius: 'var(--ui-rounded-sm)', bgcolor: c('c-tag-count-surface'), color: t('ui-type-1'), fontSize: 10, lineHeight: '14px' }}>
+              <Box sx={{ position: 'absolute', top: 3, right: 3, px: '4px', borderRadius: 'var(--ui-rounded-sm)', bgcolor: t('ui-surface-transparent--tag'), color: t('ui-type-1'), fontSize: 10, lineHeight: '14px' }}>
                 {p.stackSize}
               </Box>
             )}

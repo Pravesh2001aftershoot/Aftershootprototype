@@ -44,7 +44,7 @@ const GridTile = memo(function GridTile({
           <>
             {showStack && photo.stackSize > 1 && (
               <Tooltip title={`${photo.stackSize} duplicates`}>
-                <span><Tag size={16} icon="stack">{photo.stackSize}</Tag></span>
+                <span><Tag backgroundStyle="color" size="xs" prefixIcon="stack">{photo.stackSize}</Tag></span>
               </Tooltip>
             )}
             {status.includes('edited') && (
@@ -57,7 +57,7 @@ const GridTile = memo(function GridTile({
         }
         overlay={
           before ? (
-            <Box sx={{ position: 'absolute', top: space(6), left: '50%', transform: 'translateX(-50%)', px: space(8), height: 20, display: 'flex', alignItems: 'center', borderRadius: radius('full'), bgcolor: c('c-tag-count-surface'), color: t('ui-type-1'), ...textStyle('label-11m') }}>
+            <Box sx={{ position: 'absolute', top: space(6), left: '50%', transform: 'translateX(-50%)', px: space(8), height: 20, display: 'flex', alignItems: 'center', borderRadius: radius('full'), bgcolor: t('ui-surface-transparent--tag'), color: t('ui-type-1'), ...textStyle('11-m') }}>
               Before
             </Box>
           ) : null

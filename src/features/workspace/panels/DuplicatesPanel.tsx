@@ -31,11 +31,11 @@ export function DuplicatesPanel() {
       last
       actions={
         <>
-          <IconButton icon="sort-ascending" label="Sort by rating" selected={sort} onClick={() => setSort((x) => !x)} />
-          <IconButton icon="square-split-horizontal" label="Compare" selected={compare} onClick={() => setCompare((x) => !x)} />
+          <IconButton icon="sort-ascending" label="Sort by rating" isActive={sort} onClick={() => setSort((x) => !x)} />
+          <IconButton icon="square-split-horizontal" label="Compare" isActive={compare} onClick={() => setCompare((x) => !x)} />
           <SegmentedTabs<Layout>
             variant="icon"
-            size={24}
+            size="xs"
             value={layout}
             onChange={setLayout}
             options={[
@@ -69,14 +69,14 @@ export function DuplicatesPanel() {
                 <img src={p.thumb} alt={p.name} loading="lazy" style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
               </Box>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: space(4), flex: list ? 1 : undefined, minWidth: 0 }}>
-                <Box sx={{ flex: 1, minWidth: 0, ...textStyle('body-12r'), fontSize: 11, color: t('ui-type-2'), overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <Box sx={{ flex: 1, minWidth: 0, ...textStyle('12-r'), fontSize: 11, color: t('ui-type-2'), overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {p.name}
                 </Box>
               </Box>
               <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: space(4) }}>
                 <RatingChip value={ratingOf(p)} />
                 <Box onClick={(e) => e.stopPropagation()}>
-                  <IconButton icon="flag" label={flagged[p.id] ? 'Unflag' : 'Flag'} selected={!!flagged[p.id]} onClick={() => toggleFlag([p.id])} />
+                  <IconButton icon="flag" label={flagged[p.id] ? 'Unflag' : 'Flag'} isActive={!!flagged[p.id]} onClick={() => toggleFlag([p.id])} />
                 </Box>
               </Box>
             </Box>

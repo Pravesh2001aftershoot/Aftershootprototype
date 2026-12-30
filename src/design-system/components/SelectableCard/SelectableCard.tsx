@@ -1,6 +1,6 @@
 import { Box, ButtonBase } from '@mui/material';
 import type { ReactNode } from 'react';
-import { c, radius, space, stroke, t, textStyle } from '../../tokens';
+import { c, radius, space, stroke, textStyle } from '../../tokens';
 import { Icon, type IconName } from '../Icon/Icon';
 
 export interface SelectableCardProps {
@@ -40,31 +40,32 @@ export function SelectableCard({ title, description, icon, selected, onClick, ba
         p: space(16),
         width: '100%',
         borderRadius: radius('xl'),
-        backgroundColor: selected ? c('c-tile-surface-selected') : t('ui-surface-2'),
-        boxShadow: `inset 0 0 0 ${stroke(selected ? 4 : 2)} ${selected ? t('ui-edge-2') : t('ui-edge-6')}`,
+        backgroundColor: selected ? c('c-card-surface-selected') : c('c-card-surface'),
+        boxShadow: `inset 0 0 0 ${stroke(selected ? 4 : 2)} ${selected ? c('c-card-edge-selected') : c('c-card-edge')}`,
         transition: 'background-color .2s, box-shadow .2s',
-        '&:hover': { backgroundColor: c('c-tile-surface-selected') },
+        '&:hover': { backgroundColor: c('c-card-surface-hover') },
         '&:hover .ds-card-icon': { transform: 'scale(1.08)' },
-        '&.Mui-disabled': { opacity: 0.5 },
+        '&.Mui-disabled': { color: c('c-card-type-disable'), '& .ds-card-icon, & .ds-card-title, & .ds-card-body': { color: c('c-card-type-disable') } },
       }}
     >
       {badge && <Box sx={{ position: 'absolute', top: space(8), right: space(8) }}>{badge}</Box>}
       {icon && (
-        <Box className="ds-card-icon" sx={{ transition: 'transform .3s', color: t('ui-type-1'), display: 'flex' }}>
+        <Box className="ds-card-icon" sx={{ transition: 'transform .3s', color: c('c-card-icon'), display: 'flex' }}>
           <Icon name={icon} size="xl" filled={selected} />
         </Box>
       )}
       <Box sx={{ minWidth: 0, flex: row ? 1 : undefined }}>
         <Box
+          className="ds-card-title"
           sx={{
-            ...textStyle('heading-13sb'),
-            color: t('ui-type-0'),
-            ...(brand ? { background: `linear-gradient(90deg, ${t('ui-brand-gradient-start')}, ${t('ui-brand-gradient-end')})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' } : {}),
+            ...textStyle('13-sb'),
+            color: c('c-card-title'),
+            ...(brand ? { background: `linear-gradient(90deg, ${c('c-tag-brand-start')}, ${c('c-tag-brand-end')})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' } : {}),
           }}
         >
           {title}
         </Box>
-        {description && <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-2'), mt: space(4) }}>{description}</Box>}
+        {description && <Box className="ds-card-body" sx={{ ...textStyle('12-r'), color: c('c-card-body'), mt: space(4) }}>{description}</Box>}
       </Box>
       {children}
     </ButtonBase>

@@ -38,7 +38,7 @@ export function MaskingPanel() {
         <ButtonBase
           key={label}
           onClick={() => add(label)}
-          sx={{ flexDirection: 'column', gap: space(4), py: space(10), borderRadius: radius('lg'), bgcolor: t('ui-surface-2'), color: t('ui-type-2'), ...textStyle('label-11m'), '&:hover': { color: t('ui-type-0'), bgcolor: t('ui-surface-3') } }}
+          sx={{ flexDirection: 'column', gap: space(4), py: space(10), borderRadius: radius('lg'), bgcolor: t('ui-surface-2'), color: t('ui-type-2'), ...textStyle('11-m'), '&:hover': { color: t('ui-type-0'), bgcolor: t('ui-surface-3') } }}
         >
           <Icon name={icon} size="l" />
           {label}
@@ -60,7 +60,7 @@ export function MaskingPanel() {
                   onClick={() => setActive(m.key)}
                   sx={{
                     display: 'flex', alignItems: 'center', gap: space(8), height: 32, px: space(8), borderRadius: radius('md'), cursor: 'pointer',
-                    bgcolor: sel ? c('c-tile-surface-selected') : 'transparent', color: sel ? t('ui-type-0') : t('ui-type-2'), ...textStyle('body-12r'),
+                    bgcolor: sel ? c('c-tile-surface-selected') : 'transparent', color: sel ? t('ui-type-0') : t('ui-type-2'), ...textStyle('12-r'),
                     '&:hover': { bgcolor: c('c-tile-surface-hover') },
                   }}
                 >
@@ -69,7 +69,7 @@ export function MaskingPanel() {
                   <IconButton
                     icon="trash"
                     label="Delete mask"
-                    size={20}
+                    size="2xs"
                     iconSize="s"
                     onClick={(e) => {
                       e.stopPropagation();

@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import {
   Button, Icon, IconButton, Menu, MenuItem, Text, c, radius, space, stroke, t, textStyle, type IconName,
 } from '../../design-system';
+import { ThemeToggle } from '../../app/ThemeToggle';
 
 const NAV: { label: string; icon: IconName; active?: boolean }[] = [
   { label: 'Home', icon: 'house', active: true },
@@ -25,12 +26,12 @@ export function HomeHeader() {
         backgroundColor: c('c-appbar-surface'), borderBottom: `${stroke(2)} solid ${c('c-divider')}`,
       }}
     >
-      {compact && <IconButton ref={menuRef} icon="list" label="Menu" size={28} onClick={() => setMenuOpen(true)} />}
+      {compact && <IconButton ref={menuRef} icon="list" label="Menu" size="sm" onClick={() => setMenuOpen(true)} />}
       <Box sx={{ display: 'flex', alignItems: 'center', gap: space(8) }}>
         <Icon name="aperture" size="l" filled color={t('ui-type-0')} />
-        {!phone && <Text variant="heading-14sb" color="ui-type-0">aftershoot</Text>}
+        {!phone && <Text variant="14-sb" color="full">aftershoot</Text>}
         <Box sx={{ p: '1px', borderRadius: radius('md'), background: `linear-gradient(90deg, ${t('ui-brand-gradient-start')}, ${t('ui-brand-gradient-end')}, ${t('ui-type-accent')})` }}>
-          <Box sx={{ px: space(6), height: 18, display: 'flex', alignItems: 'center', borderRadius: radius('md'), backgroundColor: c('c-appbar-surface'), ...textStyle('subheading-11sb'), color: t('ui-type-1') }}>
+          <Box sx={{ px: space(6), height: 18, display: 'flex', alignItems: 'center', borderRadius: radius('md'), backgroundColor: c('c-appbar-surface'), ...textStyle('11-sb', { uppercase: true }), color: t('ui-type-1') }}>
             Founders
           </Box>
         </Box>
@@ -38,7 +39,7 @@ export function HomeHeader() {
       {!compact && (
         <Box component="nav" sx={{ display: 'flex', gap: space(4), ml: space(12) }}>
           {NAV.map((n) => (
-            <Button key={n.label} variant="ghost" size={28} startIcon={n.icon} aria-current={n.active ? 'page' : undefined}
+            <Button key={n.label} variant="text" size="sm" prefixIcon={n.icon} aria-current={n.active ? 'page' : undefined}
               sx={n.active ? { color: t('ui-type-0'), backgroundColor: t('ui-surface-tertiary--default--active') } : undefined}>
               {n.label}
             </Button>
@@ -48,18 +49,19 @@ export function HomeHeader() {
       <Box sx={{ flex: 1 }} />
       <Box sx={{ display: 'flex', alignItems: 'center', gap: space(4) }}>
         <Box sx={{ position: 'relative', display: 'inline-flex' }}>
-          <IconButton icon="chat-circle" label="Chat" size={28} tooltip={false} />
+          <IconButton icon="chat-circle" label="Chat" size="sm" tooltip={false} />
           <Box sx={{ position: 'absolute', top: 5, right: 5, width: 6, height: 6, borderRadius: '50%', backgroundColor: t('ui-type-accent--default--success'), pointerEvents: 'none' }} />
         </Box>
-        {!phone && <IconButton icon="graduation-cap" label="Tutorials" size={28} tooltip={false} />}
-        {!phone && <IconButton icon="gear" label="Settings" size={28} tooltip={false} />}
+        {!phone && <IconButton icon="graduation-cap" label="Tutorials" size="sm" tooltip={false} />}
+        {!phone && <IconButton icon="gear" label="Settings" size="sm" tooltip={false} />}
+        <ThemeToggle />
         {!phone ? (
-          <Button variant="ghost" size={28} startIcon="lightning" sx={{ '& .ds-icon': { color: t('ui-type-accent--default--warning') } }}>Upgrade</Button>
+          <Button variant="text" size="sm" prefixIcon="lightning" sx={{ '& .ds-icon': { color: t('ui-type-accent--default--warning') } }}>Upgrade</Button>
         ) : (
-          <IconButton icon="lightning" label="Upgrade" size={28} tooltip={false} color={t('ui-type-accent--default--warning')} />
+          <IconButton icon="lightning" label="Upgrade" size="sm" tooltip={false} sx={{ '& .ds-icon': { color: t('ui-type-accent--default--warning') } }} />
         )}
-        <IconButton icon="dots-three-vertical" label="More" size={28} tooltip={false} />
-        <Box aria-hidden sx={{ width: 28, height: 28, borderRadius: '50%', ml: space(4), display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: t('ui-surface-primary'), color: t('ui-type-white'), ...textStyle('label-12m') }}>
+        <IconButton icon="dots-three-vertical" label="More" size="sm" tooltip={false} />
+        <Box aria-hidden sx={{ width: 28, height: 28, borderRadius: '50%', ml: space(4), display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: t('ui-surface-primary'), color: t('ui-type-white'), ...textStyle('12-m') }}>
           S
         </Box>
       </Box>

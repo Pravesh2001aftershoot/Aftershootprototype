@@ -43,7 +43,7 @@ export function RetouchPanel() {
                 onClick={() => setSubject(p as number | 'all')}
                 aria-pressed={sel}
                 sx={{
-                  height: 28, px: space(10), gap: space(6), borderRadius: radius('full'), ...textStyle('label-12m'),
+                  height: 28, px: space(10), gap: space(6), borderRadius: radius('full'), ...textStyle('12-m'),
                   bgcolor: sel ? c('c-filter-surface-active') : t('ui-surface-2'), color: sel ? t('ui-type-0') : t('ui-type-2'),
                   border: `var(--ui-stroke-2) solid ${sel ? c('c-filter-edge-active') : 'transparent'}`,
                 }}
@@ -58,7 +58,7 @@ export function RetouchPanel() {
             );
           })}
         </Box>
-        {people.length === 0 && <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-3') }}>No faces found in this photo.</Box>}
+        {people.length === 0 && <Box sx={{ ...textStyle('12-r'), color: t('ui-type-3') }}>No faces found in this photo.</Box>}
       </PanelSection>
       {GROUPS.map(([title, sliders], i) => (
         <PanelSection key={title} title={title} last={i === GROUPS.length - 1}>

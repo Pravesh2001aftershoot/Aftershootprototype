@@ -26,7 +26,7 @@ export function LoupeBottomBar() {
       sx={{
         height: 40, flexShrink: 0, display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: space(8),
         px: space(12), bgcolor: c('c-appbar-surface'), borderTop: `var(--ui-stroke-2) solid ${c('c-divider')}`,
-        ...textStyle('body-12r'), color: t('ui-type-2'),
+        ...textStyle('12-r'), color: t('ui-type-2'),
       }}
     >
       <Box sx={{ display: 'flex', alignItems: 'center', gap: space(6), minWidth: 0 }}>
@@ -39,12 +39,12 @@ export function LoupeBottomBar() {
             {photo.name}
           </Box>
         )}
-        {photo && <IconButton icon="info" label="Image info" selected={infoOpen} onClick={() => setInfo(!infoOpen)} />}
+        {photo && <IconButton icon="info" label="Image info" isActive={infoOpen} onClick={() => setInfo(!infoOpen)} />}
       </Box>
 
       <Box sx={{ display: 'flex', alignItems: 'center', gap: space(8) }}>
         {photo && <RatingChip value={ratingOf(photo)} onChange={(r) => setRating([photo.id], r)} size={xs ? 'sm' : 'md'} />}
-        {photo && <IconButton icon="flag" label={flagged ? 'Unflag' : 'Flag'} shortcut="D" selected={flagged} onClick={() => toggleFlag([photo.id])} />}
+        {photo && <IconButton icon="flag" label={flagged ? 'Unflag' : 'Flag'} shortcut="D" isActive={flagged} onClick={() => toggleFlag([photo.id])} />}
       </Box>
 
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: space(4) }}>
@@ -59,7 +59,7 @@ export function LoupeBottomBar() {
           onPersist={(v) => setPersistZoom(mode, v)}
         />
         {tab !== 'cull' && (
-          <IconButton icon="square-split-horizontal" label={before ? 'After' : 'Before'} shortcut="\" selected={before} onClick={() => setBefore(!before)} />
+          <IconButton icon="square-split-horizontal" label={before ? 'After' : 'Before'} shortcut="\" isActive={before} onClick={() => setBefore(!before)} />
         )}
       </Box>
     </Box>

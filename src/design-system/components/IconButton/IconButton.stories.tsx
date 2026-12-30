@@ -1,11 +1,18 @@
 import preview from '../../../../.storybook/preview';
 import { Box, ButtonBase } from '@mui/material';
 import { expect, fn } from 'storybook/test';
-import { IconButton } from './IconButton';
+import { IconButton, type IconButtonSize, type IconButtonVariant } from './IconButton';
+
+const VARIANTS: IconButtonVariant[] = ['primary', 'secondary', 'outlined', 'text', 'negative'];
+const SIZES: IconButtonSize[] = ['2xs', 'xs', 'sm', 'md', 'lg'];
 
 const meta = preview.meta({
   component: IconButton,
   args: { icon: 'house', label: 'Home', onClick: fn() },
+  argTypes: {
+    variant: { control: 'select', options: VARIANTS },
+    size: { control: 'select', options: SIZES },
+  },
 });
 
 export const Default = meta.story({
@@ -14,12 +21,37 @@ export const Default = meta.story({
     await expect(args.onClick).toHaveBeenCalled();
   },
 });
-export const Selected = meta.story({ args: { icon: 'scissors', label: 'AI Culling', selected: true, size: 36 } });
+export const Primary = meta.story({ args: { variant: 'primary', icon: 'plus', label: 'Add' } });
+export const Secondary = meta.story({ args: { variant: 'secondary', icon: 'gear', label: 'Settings' } });
+export const Outlined = meta.story({ args: { variant: 'outlined', icon: 'export', label: 'Export' } });
+export const Text = meta.story({ args: { variant: 'text', icon: 'flag', label: 'Flag' } });
+export const Negative = meta.story({ args: { variant: 'negative', icon: 'trash', label: 'Delete' } });
+
+/** Every variant in its default, active and disabled state. */
+export const AllVariants = meta.story({
+  args: { tooltip: false },
+  render: (args) => (
+    <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, max-content)', gap: 1.5, alignItems: 'center' }}>
+      {VARIANTS.flatMap((v) => [
+        <IconButton key={`${v}-d`} {...args} variant={v} label={v} />,
+        <IconButton key={`${v}-a`} {...args} variant={v} label={`${v} active`} isActive />,
+        <IconButton key={`${v}-x`} {...args} variant={v} label={`${v} disabled`} disabled />,
+      ])}
+    </Box>
+  ),
+});
+
+export const Active = meta.story({
+  args: { icon: 'scissors', label: 'AI Culling', isActive: true, size: 'lg' },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('button', { name: 'AI Culling' })).toHaveAttribute('aria-pressed', 'true');
+  },
+});
 export const WithShortcut = meta.story({ args: { icon: 'squares-four', label: 'Grid view', shortcut: 'G' } });
-export const Sizes = meta.story({
+export const AllSizes = meta.story({
   render: (args) => (
     <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
-      {([20, 24, 28, 32, 36] as const).map((s) => (
+      {SIZES.map((s) => (
         <IconButton key={s} {...args} size={s} label={`Size ${s}`} />
       ))}
     </Box>

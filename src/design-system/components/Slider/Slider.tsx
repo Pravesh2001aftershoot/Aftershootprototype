@@ -10,10 +10,18 @@ export interface SliderProps extends Omit<MuiSliderProps, 'onChange' | 'value'> 
   /** CSS gradient for colour tracks (temperature, tint, hue). Disables the fill. */
   gradient?: string;
   accent?: boolean;
+  /** v2 sizes: medium (4px track, 6×16 thumb) · small (2px track, 5×12 thumb). */
+  size?: 'small' | 'medium';
 }
 
-/** Thin 4px slider with a pill handle. */
-export function Slider({ value, onChange, origin, gradient, accent, min = 0, max = 100, sx, ...rest }: SliderProps) {
+const sliderSizes = {
+  medium: { track: 4, thumbW: 6, thumbH: 16, hoverW: 8, hoverH: 18 },
+  small: { track: 2, thumbW: 5, thumbH: 12, hoverW: 6, hoverH: 14 },
+} as const;
+
+/** Thin slider with a pill handle (Aftershoot DS v2 Slider). */
+export function Slider({ value, onChange, origin, gradient, accent, size = 'medium', min = 0, max = 100, disabled, sx, ...rest }: SliderProps) {
+  const z = sliderSizes[size];
   const o = origin ?? min;
   const pct = (x: number) => ((x - min) / (max - min)) * 100;
   const from = Math.min(pct(o), pct(value));
@@ -25,26 +33,27 @@ export function Slider({ value, onChange, origin, gradient, accent, min = 0, max
       max={max}
       onChange={(_, v) => onChange(v as number)}
       track={false}
+      disabled={disabled}
       sx={[
         {
-          height: 4,
+          height: z.track,
           py: '7px !important',
           color: c('c-slider-thumb'),
           '& .MuiSlider-rail': {
             opacity: 1,
-            height: 4,
-            background: gradient
+            height: z.track,
+            background: disabled ? c('c-slider-track-disable') : gradient
               ? gradient
               : `linear-gradient(to right, ${c('c-slider-track')} ${from}%, ${accent ? c('c-slider-fill-accent') : c('c-slider-fill')} ${from}%, ${accent ? c('c-slider-fill-accent') : c('c-slider-fill')} ${to}%, ${c('c-slider-track')} ${to}%)`,
           },
           '& .MuiSlider-thumb': {
-            width: 4,
-            height: 14,
+            width: z.thumbW,
+            height: z.thumbH,
             borderRadius: 2,
-            backgroundColor: c('c-slider-thumb'),
+            backgroundColor: disabled ? c('c-slider-thumb-disable') : c('c-slider-thumb'),
             boxShadow: `0 0 0 3px ${c('c-slider-thumb-halo')}`,
             transition: 'width .15s, height .15s',
-            '&:hover, &.Mui-focusVisible, &.Mui-active': { boxShadow: `0 0 0 3px ${c('c-slider-thumb-halo')}`, width: 5, height: 16 },
+            '&:hover, &.Mui-focusVisible, &.Mui-active': { boxShadow: `0 0 0 3px ${c('c-slider-thumb-halo')}`, width: z.hoverW, height: z.hoverH },
             '&::before': { display: 'none' },
           },
         },
@@ -89,25 +98,26 @@ export function SliderRow({
       onMouseLeave={() => setHover(false)}
       sx={{
         display: 'grid', gridTemplateColumns: '96px 1fr 40px', alignItems: 'center', columnGap: space(10), minHeight: 24,
-        opacity: disabled ? 0.45 : 1, pointerEvents: disabled ? 'none' : undefined,
-        ...textStyle('body-12r'),
+        pointerEvents: disabled ? 'none' : undefined,
+        ...textStyle('12-r'),
       }}
     >
       <Box
         component="button"
         type="button"
+        disabled={disabled}
         onClick={() => changed && onChange(defaultValue)}
         sx={{
           all: 'unset', cursor: changed ? 'pointer' : 'default', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
-          color: lit ? c('c-slider-label-focus') : c('c-slider-label'), transition: 'color .2s',
+          color: disabled ? c('c-slider-label-disable') : lit ? c('c-slider-label-focus') : c('c-slider-label'), transition: 'color .2s',
         }}
       >
         {hover && changed ? 'Reset' : label}
       </Box>
       <Box onDoubleClick={() => onChange(defaultValue)}>
-        <Slider value={value} min={min} max={max} step={step} onChange={onChange} origin={min < 0 ? 0 : defaultValue} gradient={gradient} aria-label={typeof label === 'string' ? label : undefined} />
+        <Slider value={value} min={min} max={max} step={step} disabled={disabled} onChange={onChange} origin={min < 0 ? 0 : defaultValue} gradient={gradient} aria-label={typeof label === 'string' ? label : undefined} />
       </Box>
-      <Box sx={{ textAlign: 'right', color: lit ? c('c-slider-label-focus') : c('c-slider-label'), fontVariantNumeric: 'tabular-nums' }}>{readout}</Box>
+      <Box sx={{ textAlign: 'right', color: disabled ? c('c-slider-label-disable') : lit ? c('c-slider-label-focus') : c('c-slider-label'), fontVariantNumeric: 'tabular-nums' }}>{readout}</Box>
     </Box>
   );
 }

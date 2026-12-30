@@ -10,7 +10,7 @@ import { exportToast } from '../chrome/ExportMenu';
 function Row({ label, children, info }: { label: string; children: ReactNode; info?: string }) {
   return (
     <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '156px 1fr' }, gap: { xs: space(6), sm: space(12) }, alignItems: 'start', py: space(8) }}>
-      <Box sx={{ ...textStyle('label-12m'), color: t('ui-type-2'), pt: { sm: '6px' }, display: 'flex', alignItems: 'center', gap: space(4) }}>
+      <Box sx={{ ...textStyle('12-m'), color: t('ui-type-2'), pt: { sm: '6px' }, display: 'flex', alignItems: 'center', gap: space(4) }}>
         {label}
         {info && (
           <Tooltip title={info}>
@@ -61,10 +61,10 @@ export function ExportFolderModal() {
       open={!!count}
       onClose={onClose}
       title={title}
-      width={560}
+      size="sm"
       footer={
         <>
-          <Button variant="ghost" onClick={onClose}>Cancel</Button>
+          <Button variant="text" onClick={onClose}>Cancel</Button>
           <Button
             variant="primary"
             onClick={() => {
@@ -102,7 +102,7 @@ export function ExportFolderModal() {
             {f.naming !== 'custom' && <TextField sx={{ width: 72 }} value={f.start} onChange={(e) => set('start', e.target.value.replace(/\D/g, ''))} />}
           </Box>
         )}
-        {example && <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-3') }}>Example: {example}</Box>}
+        {example && <Box sx={{ ...textStyle('12-r'), color: t('ui-type-3') }}>Example: {example}</Box>}
       </Row>
       <Row label="Image Type">
         <Select fullWidth value={f.type} onChange={(v) => set('type', v)} options={[
@@ -116,9 +116,9 @@ export function ExportFolderModal() {
             <Box>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: space(12) }}>
                 <Box sx={{ flex: 1 }}><Slider value={f.quality} onChange={(v) => set('quality', v)} accent /></Box>
-                <Box sx={{ ...textStyle('body-12r'), width: 36, textAlign: 'right' }}>{f.quality}%</Box>
+                <Box sx={{ ...textStyle('12-r'), width: 36, textAlign: 'right' }}>{f.quality}%</Box>
               </Box>
-              <Box sx={{ display: 'flex', justifyContent: 'space-between', ...textStyle('subheading-11sb'), color: t('ui-type-3'), pr: '48px' }}>
+              <Box sx={{ display: 'flex', justifyContent: 'space-between', ...textStyle('11-sb', { uppercase: true }), color: t('ui-type-3'), pr: '48px' }}>
                 <span>Low</span><span>Best</span>
               </Box>
             </Box>

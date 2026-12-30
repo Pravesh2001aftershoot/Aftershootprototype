@@ -26,7 +26,7 @@ export function BottomBar() {
         backgroundColor: c('c-appbar-surface'), borderTop: `${stroke(2)} solid ${c('c-divider')}`, minWidth: 0,
       }}
     >
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: space(6), minWidth: 0, flex: 1, color: t('ui-type-2'), ...textStyle('body-12r') }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: space(6), minWidth: 0, flex: 1, color: t('ui-type-2'), ...textStyle('12-r') }}>
         <Icon name="eye" size="m" />
         <Box component="span" sx={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           <Box component="span" sx={{ color: t('ui-type-1') }}>{pos || '–'} / {ids.length} Images</Box>
@@ -42,7 +42,7 @@ export function BottomBar() {
         <IconButton icon="plus" label="Larger tiles" onClick={() => setTileSize(tileSize + 10)} />
       </Box>
       {tab === 'edit' && (
-        <IconButton icon="square-split-horizontal" label={before ? 'After' : 'Before'} shortcut="\" selected={before} onClick={() => setBefore(!before)} />
+        <IconButton icon="square-split-horizontal" label={before ? 'After' : 'Before'} shortcut="\" isActive={before} onClick={() => setBefore(!before)} />
       )}
     </Box>
   );

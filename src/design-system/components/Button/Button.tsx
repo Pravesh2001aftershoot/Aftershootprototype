@@ -1,94 +1,99 @@
 import { ButtonBase, type ButtonBaseProps } from '@mui/material';
 import { forwardRef, type ReactNode } from 'react';
-import { c, space, textStyle } from '../../tokens';
+import { c, radius, space, stroke, textStyle, type ComponentToken, type TextStyleName } from '../../tokens';
 import { Icon, type IconName } from '../Icon/Icon';
 import { Spinner } from '../Spinner/Spinner';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'negative';
-export type ButtonSize = 24 | 28 | 32 | 40;
+/** v2 Button variants. */
+export type ButtonVariant = 'primary' | 'secondary' | 'outlined' | 'text' | 'negative' | 'hyperlink';
+/** v2 Button sizes: xs 24 · sm 28 · md 32 · lg 36. */
+export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 
 export interface ButtonProps extends Omit<ButtonBaseProps, 'children'> {
   variant?: ButtonVariant;
   size?: ButtonSize;
-  /** Phosphor icon name shown before the label. */
-  startIcon?: IconName;
-  /** Phosphor icon name shown after the label. */
-  endIcon?: IconName;
+  /** Phosphor icon shown before the label. */
+  prefixIcon?: IconName;
+  /** Phosphor icon shown after the label. */
+  suffixIcon?: IconName;
+  /** Pressed / toggled-on look (uses the `-active` tokens). */
+  isActive?: boolean;
   fullWidth?: boolean;
+  /** Prototype extension: spinner in place of the prefix icon, button disabled. */
   loading?: boolean;
   children?: ReactNode;
 }
 
-const surfaces: Record<ButtonVariant, { bg: string; hover: string; active: string; type: string; typeHover?: string; disabled: string }> = {
-  primary: {
-    bg: c('c-button-primary-surface'),
-    hover: c('c-button-primary-surface-hover'),
-    active: c('c-button-primary-surface-active'),
-    type: c('c-button-primary-type'),
-    disabled: c('c-button-primary-surface-disable'),
-  },
-  secondary: {
-    bg: c('c-button-secondary-surface'),
-    hover: c('c-button-secondary-surface-hover'),
-    active: c('c-button-secondary-surface-active'),
-    type: c('c-button-secondary-type'),
-    disabled: c('c-button-secondary-surface-disable'),
-  },
-  ghost: {
-    bg: c('c-button-ghost-surface'),
-    hover: c('c-button-ghost-surface-hover'),
-    active: c('c-button-ghost-surface-active'),
-    type: c('c-button-ghost-type'),
-    typeHover: c('c-button-ghost-type-hover'),
-    disabled: 'transparent',
-  },
-  negative: {
-    bg: c('c-button-negative-surface'),
-    hover: c('c-button-negative-surface-hover'),
-    active: c('c-button-negative-surface'),
-    type: c('c-button-negative-type'),
-    disabled: c('c-button-secondary-surface-disable'),
-  },
+type SizeSpec = { height: number; minWidth: number; px: 2 | 8 | 12 | 16; radius: 'sm' | 'md'; icon: 's' | 'm'; text: TextStyleName; iconGap: 4 | 6 };
+const sizes: Record<ButtonSize, SizeSpec> = {
+  xs: { height: 24, minWidth: 44, px: 8, radius: 'sm', icon: 's', text: '10-m', iconGap: 4 },
+  sm: { height: 28, minWidth: 60, px: 12, radius: 'sm', icon: 's', text: '12-m', iconGap: 6 },
+  md: { height: 32, minWidth: 60, px: 12, radius: 'md', icon: 'm', text: '12-m', iconGap: 6 },
+  lg: { height: 36, minWidth: 74, px: 16, radius: 'md', icon: 'm', text: '14-m', iconGap: 6 },
 };
 
-const pad: Record<ButtonSize, string> = { 24: space(8), 28: space(10), 32: space(12), 40: space(16) };
+/** `c-button-{variant}-{role}{-state}` — the full 3 × 5 token matrix. */
+const tok = (v: ButtonVariant, role: 'surface' | 'type' | 'edge', state = '') =>
+  c(`c-button-${v}-${role}${state}` as ComponentToken);
 
-/** Text button. Variants: primary · secondary · ghost · negative. Heights 24/28/32/40. */
+/** Text button (Aftershoot DS v2). Variants primary · secondary · outlined · text · negative · hyperlink. */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variant = 'secondary', size = 28, startIcon, endIcon, fullWidth, loading, disabled, children, sx, ...rest },
+  { variant = 'secondary', size = 'sm', prefixIcon, suffixIcon, isActive, fullWidth, loading, disabled, children, sx, ...rest },
   ref,
 ) {
-  const s = surfaces[variant];
-  const iconSz = 'm';
+  const z = sizes[size];
+  const link = variant === 'hyperlink';
+  const pressed = isActive ? '-active' : '';
   return (
     <ButtonBase
       ref={ref}
       disabled={disabled || loading}
+      aria-pressed={isActive || undefined}
       sx={[
         {
-          height: size,
-          px: pad[size],
-          gap: space(6),
-          borderRadius: c('c-button-radius'),
-          backgroundColor: s.bg,
-          color: s.type,
+          height: link ? 'auto' : z.height,
+          minWidth: link ? 0 : z.minWidth,
+          px: link ? space(2) : space(z.px),
+          gap: space(z.iconGap),
+          borderRadius: radius(z.radius),
+          border: `${stroke(2)} solid ${variant === 'text' && isActive ? c('c-button-text-edge-selected') : tok(variant, 'edge', pressed)}`,
+          backgroundColor: tok(variant, 'surface', pressed),
+          color: tok(variant, 'type', pressed),
           whiteSpace: 'nowrap',
           width: fullWidth ? '100%' : undefined,
           flexShrink: 0,
-          transition: 'background-color .25s ease, color .25s ease',
-          ...textStyle(size >= 32 ? 'label-13m' : 'label-12m'),
-          '&:hover': { backgroundColor: s.hover, color: s.typeHover ?? s.type },
-          '&:active': { backgroundColor: s.active },
-          '&.Mui-disabled': { backgroundColor: s.disabled, color: c('c-button-type-disable'), opacity: variant === 'ghost' ? 0.5 : 1 },
-          '&.Mui-focusVisible': { outline: `var(--ui-stroke-4) solid ${c('c-button-edge-focus')}` },
+          transition: 'background-color .2s ease, color .2s ease, border-color .2s ease, transform .1s ease',
+          textDecorationLine: link ? 'underline' : undefined,
+          ...textStyle(z.text),
+          '&:hover:not(.Mui-disabled)': {
+            backgroundColor: tok(variant, 'surface', isActive ? '-active' : '-hover'),
+            color: tok(variant, 'type', isActive ? '-active' : '-hover'),
+            borderColor: variant === 'text' && isActive ? undefined : tok(variant, 'edge', isActive ? '-active' : '-hover'),
+          },
+          '&:active:not(.Mui-disabled)': {
+            backgroundColor: tok(variant, 'surface', '-active'),
+            color: tok(variant, 'type', '-active'),
+            transform: 'scale(0.98)',
+          },
+          '&.Mui-focusVisible': {
+            backgroundColor: tok(variant, 'surface', '-focus'),
+            color: tok(variant, 'type', '-focus'),
+            outline: `2px solid ${tok(variant, 'edge', '-focus')}`,
+            outlineOffset: space(2),
+          },
+          '&.Mui-disabled': {
+            backgroundColor: tok(variant, 'surface', '-disable'),
+            color: tok(variant, 'type', '-disable'),
+            borderColor: tok(variant, 'edge', '-disable'),
+          },
         },
         ...(Array.isArray(sx) ? sx : [sx]),
       ]}
       {...rest}
     >
-      {loading ? <Spinner size={12} /> : startIcon && <Icon name={startIcon} size={iconSz} filled={variant === 'primary'} />}
+      {loading ? <Spinner size={12} /> : prefixIcon && <Icon name={prefixIcon} size={z.icon} filled={variant === 'primary'} />}
       {children}
-      {endIcon && <Icon name={endIcon} size={iconSz} />}
+      {suffixIcon && <Icon name={suffixIcon} size={z.icon} />}
     </ButtonBase>
   );
 });

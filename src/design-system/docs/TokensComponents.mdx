@@ -1,12 +1,22 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { ComponentTable } from './TokenTables';
+import { ComponentTable, ThemeMappingTable } from './TokenTables';
 
 <Meta title="Foundations/L1 Component Tokens" />
 
 # L1: Component tokens
 
 One token per visual decision of each component (`c-{component}-{variant}-{part}-{state}`), pointing at an L1 semantic token.
+Variant and size names follow the Aftershoot Design System v2 Storybook. Interactive variants (Button, IconButton) carry the full
+matrix from the colour handover: 3 roles (`surface` · `type` · `edge`) × 5 states (default · `hover` · `active` · `focus` · `disable`).
 Components read only these for colour, so re-skinning a component never touches its code. Defined in `src/design-system/tokens/l1.components.ts`.
 Swatches below are live CSS variables rendered in the dark theme.
 
 <ComponentTable />
+
+
+## Theme mapping (light)
+
+Dark is the base. Most component tokens follow the light theme automatically through their L1 token; these few must point at a
+**different** L1 token in light. Defined in `l1ComponentThemeOverrides.light` and emitted under `[data-theme="light"]`.
+
+<ThemeMappingTable />

@@ -151,7 +151,7 @@ export function Workspace() {
         >
           <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: space(12), py: space(8), borderBottom: `${stroke(2)} solid ${c('c-divider')}` }}>
             <Box sx={{ width: 32, height: 4, borderRadius: 'var(--ui-rounded-full)', bgcolor: t('ui-edge-5'), position: 'absolute', top: 6, left: '50%', transform: 'translateX(-50%)' }} />
-            <Box sx={{ ...textStyle('subheading-12sb'), color: t('ui-type-1'), pt: space(4) }}>{panelTitle}</Box>
+            <Box sx={{ ...textStyle('12-sb', { uppercase: true }), color: t('ui-type-1'), pt: space(4) }}>{panelTitle}</Box>
             <IconButton icon="x" label="Close panel" onClick={() => setSheetOpen(false)} />
           </Box>
           <Box sx={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>{panel}</Box>

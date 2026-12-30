@@ -59,20 +59,20 @@ export function ShortcutsModal() {
   }, [q]);
 
   return (
-    <Dialog open={open} onClose={() => close('shortcuts')} title="Keyboard Shortcuts" width={760}>
+    <Dialog open={open} onClose={() => close('shortcuts')} title="Keyboard Shortcuts" size="lg">
       <Box sx={{ position: 'sticky', top: 0, zIndex: 1, bgcolor: 'var(--c-dialog-surface)', pb: space(12) }}>
-        <TextField fullWidth startIcon="magnifying-glass" placeholder="Search shortcuts" value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
+        <TextField fullWidth prefixIcon="magnifying-glass" placeholder="Search shortcuts" value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
       </Box>
-      {groups.length === 0 && <Box sx={{ ...textStyle('body-13r'), color: t('ui-type-3'), py: space(24), textAlign: 'center' }}>No shortcuts match “{q}”.</Box>}
+      {groups.length === 0 && <Box sx={{ ...textStyle('13-r'), color: t('ui-type-3'), py: space(24), textAlign: 'center' }}>No shortcuts match “{q}”.</Box>}
       <Box sx={{ columns: { xs: 1, md: 2 }, columnGap: space(24) }}>
         {groups.map((g) => (
           <Box key={g.id} sx={{ breakInside: 'avoid', mb: space(16) }}>
-            <Box sx={{ ...textStyle('subheading-11sb'), color: t('ui-type-3'), mb: space(6) }}>{g.title}</Box>
+            <Box sx={{ ...textStyle('11-sb', { uppercase: true }), color: t('ui-type-3'), mb: space(6) }}>{g.title}</Box>
             {g.rows.map(([action, keys, status]) => (
               <Box key={action} sx={{ display: 'flex', alignItems: 'center', gap: space(8), minHeight: 28, borderBottom: `${stroke(2)} solid ${t('ui-edge-6')}` }}>
-                <Box sx={{ flex: 1, ...textStyle('body-12r'), color: status === 'soon' ? t('ui-type-3') : t('ui-type-1') }}>{action}</Box>
-                {status === 'soon' && <Tag size={16}>Not built</Tag>}
-                {status === 'toast' && <Tag size={16}>Toast</Tag>}
+                <Box sx={{ flex: 1, ...textStyle('12-r'), color: status === 'soon' ? t('ui-type-3') : t('ui-type-1') }}>{action}</Box>
+                {status === 'soon' && <Tag backgroundStyle="color" size="xs">Not built</Tag>}
+                {status === 'toast' && <Tag backgroundStyle="color" size="xs">Toast</Tag>}
                 <Box sx={{ display: 'flex', gap: space(4) }}>
                   {keys.split(' ').filter((k) => k !== '/' || keys === '/').map((k, i) => (
                     <Kbd key={i}>{k}</Kbd>

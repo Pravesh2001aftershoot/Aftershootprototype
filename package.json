@@ -10,7 +10,7 @@
     "typecheck": "tsc -p tsconfig.app.json --noEmit",
     "lint": "oxlint",
     "check:sync": "node scripts/check-sync.mjs",
-    "storybook": "storybook dev -p 6006",
+    "storybook": "storybook dev -p 6010 --exact-port",
     "build-storybook": "storybook build"
   },
   "dependencies": {

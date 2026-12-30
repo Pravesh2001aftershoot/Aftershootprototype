@@ -37,7 +37,7 @@ A clickable, fully responsive web prototype of Aftershoot's RawUX photo workflow
 | Survey layout, zoom and compare actions | Export, clone, rotate, delete, reveal and fullscreen end in a toast |
 | | Faces and people are generated per picture |
 
-Nothing persists across a reload.
+Nothing persists across a reload, except the chosen theme (see 5.15).
 
 ## 4. Screen map
 
@@ -59,7 +59,7 @@ Overlays that can open over any screen: New Album, Finder, Create Album, One Cli
 
 ### 5.1 Home
 
-- **Header:** logo, `FOUNDERS` badge, nav (Home active, AI Profiles, Marketplace), right icons (chat with a green dot, tutorials, settings, upgrade, more) and avatar. Below `md` the nav collapses into a menu. The nav and icons are decorative.
+- **Header:** logo, `FOUNDERS` badge, nav (Home active, AI Profiles, Marketplace), right icons (chat with a green dot, tutorials, settings, **theme toggle**, upgrade, more) and avatar. Below `md` the nav collapses into a menu. The nav and icons are decorative.
 - **Toolbar:** grid view (active); list view, sort, search and deleted albums are disabled at 50%; **New Album** is primary. During an ingest, New Album shows the toast "Wait for the ingest to finish first".
 - **Album grid:** `auto-fill minmax(240px, 1fr)` with 20px gaps; two columns on phones. A card has a cover (photo-count badge top left, hover outline), its name, and an action:
 
@@ -74,7 +74,7 @@ Bundled albums: **Seaside Wedding (144)**, **Hong Kong & New Zealand (140)**, **
 
 ### 5.2 New Album dialog
 
-Wide (988px), deep surface, full-screen on phones.
+Extra-wide (`xl`, 1028px), deep surface, full-screen on phones.
 
 - **Album name:** an underlined field, focused on open, placeholder "Enter Album Name", 80-character limit. Enter or blur turns it into text with a pencil. If left empty the name is "Untitled Album". When adding to an existing album the name is read-only.
 - **Import area:** "RAW / JPEG / TIFF — Import your albums to cull, edit, and retouch with AI". Opens the Finder in mixed mode, and photos are used in place.
@@ -84,7 +84,7 @@ Wide (988px), deep surface, full-screen on phones.
 
 ### 5.3 Finder dialog (mock macOS picker)
 
-700 × 420px. A sidebar lists Favorites and Locations, and the main list has Name and Kind columns. Modes: **mixed** (from the import area), **one folder**, **files**, **add folder**, **add files**. The Import button label follows the selection ("Import 2 Files", "Import Folder", "Import 5 Items", "Import this Folder"). What a pick leads to:
+Medium (`md`, 672px) × 420px. A sidebar lists Favorites and Locations, and the main list has Name and Kind columns. Modes: **mixed** (from the import area), **one folder**, **files**, **add folder**, **add files**. The Import button label follows the selection ("Import 2 Files", "Import Folder", "Import 5 Items", "Import this Folder"). What a pick leads to:
 
 | Pick | Result |
 |---|---|
@@ -113,7 +113,7 @@ Columns: Source (300px) | Photo area | Destination (344px, copy mode only). A fo
 
 ### 5.5 Create Album dialog
 
-Compact (540px). The genre is required; there are ten genres, each with an icon. The mode is required: **Cull**, **Edit**, **Retouch** or **One Click** (One Click has a gradient label). Auto Flag switches (Rated, Locked) are shown but not wired. **Create Album** stays disabled until a genre and mode are chosen. It then adds the album, opens it in the chosen section and shows "Album created". One Click opens CULL with the One Click Workflow dialog on top.
+Small (`sm`, 512px). The genre is required; there are ten genres, each with an icon. The mode is required: **Cull**, **Edit**, **Retouch** or **One Click** (One Click has a gradient label). Auto Flag switches (Rated, Locked) are shown but not wired. **Create Album** stays disabled until a genre and mode are chosen. It then adds the album, opens it in the chosen section and shows "Album created". One Click opens CULL with the One Click Workflow dialog on top.
 
 ### 5.6 One Click Workflow dialog
 
@@ -132,6 +132,7 @@ AppBar 40px: Home | album name | Add      CULL / EDIT & RETOUCH      Export | ch
 
 - **Responsive:** below `md` the side panel becomes a bottom sheet, and on `xs`/`sm` the rail becomes a bottom bar. The AppBar compacts to icon buttons, and the filter bar scrolls sideways.
 - **Tabs:** switching tab resets the rail to that tab's panel, opens the panel and swaps filter sets. Leaving CULL from Survey goes to Grid.
+- **Theme toggle:** a sun/moon icon button before the Prototype flags button (see 5.15).
 - **Prototype flags (⋮):** "Browse panels for AI Profiles & Presets".
 - **Export menu:** "N Photos Selected", Export to Folder… (opens the full export form), Previous Settings, Final, and Open In (Lightroom Classic, Photoshop, Other Apps). On CULL, before AI Edit has run, it shows the nudge "You haven't edited these photos yet" with **Try Editing**.
 
@@ -219,6 +220,14 @@ There are two filter sets, CULL and EDIT. CULL opens with Highlights + Selected 
 
 Keys are ignored while typing or while a dialog is open.
 
+### 5.15 Theme (dark / light)
+
+- The app starts in **dark** (Aftershoot DS v2 colours). A **sun / moon** icon button in the Home header and in the workspace AppBar switches between dark and **light** (Store V3 colours). Its label and tooltip read "Switch to light theme" or "Switch to dark theme".
+- The switch is instant and covers every screen, dialog, menu, tooltip and toast. Photos are not affected.
+- The choice is kept in the browser (`localStorage`, key `aftershoot-theme`), so it survives a reload. It is the only persisted setting.
+- In light: grey page, white bars and panels, black primary buttons and checked controls, white menus and fields, and the inverse (dark) tooltip and toast.
+- Component sizes and variant names follow DS v2 (for example buttons 24 / 28 / 32 / 36, tags 16 / 20 / 24, dialog widths 384–1260). No flow, copy or shortcut changed with this.
+
 ## 6. User flows (acceptance)
 
 1. **Cull a bundled album:** Home → Seaside Wedding → Cull Now. The Grid shows AI Selections, stacked. Press `N` to compare a burst, `A` to pick, `→` for the next set.
@@ -230,6 +239,7 @@ Keys are ignored while typing or while a dialog is open.
 7. **Export:** select photos → Export → Export to Folder… → Export N Photos → toast.
 8. **Tethered shoot:** New Album → Tethered Shooting → setup dialog → Capture adds photos.
 9. **Phone:** each flow above is usable at 375px width (drawers and bottom sheets replace side panels).
+10. **Theme:** Home → sun icon → the app turns light. Open an album: the workspace is light too. Reload: it stays light. Moon icon → back to dark.
 
 ## 7. Known differences from the original RawUX prototype
 
@@ -248,3 +258,4 @@ Keys are ignored while typing or while a dialog is open.
 - 2026-12-30 — First version: scope, screens, flows and acceptance for the responsive React + MUI prototype.
 - 2026-12-30 — Recorded the behaviours that differ from the original (History, Sync, Instant profile) and what is not built yet.
 - 2026-12-30 — Every icon on every screen now uses the Phosphor set (closest match for each former Material Symbol). No change to flows, copy or behaviour.
+- 2026-12-30 — New dark / light theme switch (sun/moon in the Home header and workspace AppBar, persisted in the browser; dark is the default). Light uses Store V3 colours, dark uses DS v2 colours. Components take DS v2 sizes, so some sizes shift slightly (dialogs 1028 / 672 / 512 px, 36px large buttons). No flow, copy or shortcut changed.

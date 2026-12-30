@@ -38,15 +38,15 @@ export function ImageInfoCard({ photo, bounds }: { photo: Photo; bounds: { w: nu
         position: 'absolute', left: pos.x, top: pos.y, width: 260, maxWidth: 'calc(100% - 24px)',
         px: space(12), py: space(10), borderRadius: radius('lg'),
         bgcolor: t('ui-surface-transparent--overlay0'), backdropFilter: 'blur(6px)',
-        color: t('ui-type-2'), ...textStyle('body-12r'), cursor: 'move', userSelect: 'none', zIndex: 2,
+        color: t('ui-type-2'), ...textStyle('12-r'), cursor: 'move', userSelect: 'none', zIndex: 2,
         display: 'flex', flexDirection: 'column', gap: space(4),
       }}
     >
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: space(6), color: t('ui-type-0'), ...textStyle('label-13m') }}>
+      <Box sx={{ display: 'flex', alignItems: 'center', gap: space(6), color: t('ui-type-0'), ...textStyle('13-m') }}>
         <Box sx={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{photo.name}</Box>
         <Icon name="arrow-square-out" size="s" color={t('ui-type-2')} />
         <span onPointerDown={(e) => e.stopPropagation()}>
-          <IconButton icon="x" label="Close info" size={20} iconSize="s" onClick={() => setInfo(false)} tooltip={false} />
+          <IconButton icon="x" label="Close info" size="2xs" iconSize="s" onClick={() => setInfo(false)} tooltip={false} />
         </span>
       </Box>
       <span>{m.shutter} • {m.aperture} • {m.iso} • {m.focal}</span>

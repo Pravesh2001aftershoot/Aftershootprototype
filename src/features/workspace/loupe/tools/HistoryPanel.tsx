@@ -32,17 +32,17 @@ export function HistoryPanel() {
         '&.Mui-disabled': { color: state === 'undone' ? t('ui-type-4') : t('ui-type-0') },
       }}
     >
-      <Box sx={{ ...textStyle('label-12m') }}>{label}</Box>
-      {detail && <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-3') }}>{detail}</Box>}
+      <Box sx={{ ...textStyle('12-m') }}>{label}</Box>
+      {detail && <Box sx={{ ...textStyle('12-r'), color: t('ui-type-3') }}>{detail}</Box>}
     </ButtonBase>
   );
 
   return (
     <Box sx={{ py: space(8), display: 'flex', flexDirection: 'column', gap: '2px' }}>
-      <Box sx={{ ...textStyle('subheading-11sb'), color: c('c-panel-section-title'), px: space(4), pb: space(6) }}>History</Box>
+      <Box sx={{ ...textStyle('11-sb', { uppercase: true }), color: c('c-panel-section-title'), px: space(4), pb: space(6) }}>History</Box>
       {undone.length > 0 && (
         <Box sx={{ mb: space(6) }}>
-          <Button size={24} startIcon="arrow-u-up-right" onClick={() => undone.forEach(() => redo())}>Back to latest</Button>
+          <Button size="xs" prefixIcon="arrow-u-up-right" onClick={() => undone.forEach(() => redo())}>Back to latest</Button>
         </Box>
       )}
       {[...undone].map((st, i) => (

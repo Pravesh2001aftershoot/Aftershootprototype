@@ -5,7 +5,7 @@ A React + MUI recreation of the RawUX photo workflow (import → cull → edit �
 ```bash
 npm install
 npm run dev          # app        → http://localhost:5180
-npm run storybook    # Storybook  → http://localhost:6006  (MCP: /mcp)
+npm run storybook    # Storybook  → http://localhost:6010  (MCP: /mcp)
 npm run build        # static build → dist/ (Vercel / AWS Amplify)
 ```
 

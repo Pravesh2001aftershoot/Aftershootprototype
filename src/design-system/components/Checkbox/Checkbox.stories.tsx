@@ -12,8 +12,14 @@ const meta = preview.meta({
 export const Unchecked = meta.story({});
 export const Checked = meta.story({ args: { checked: true } });
 export const Indeterminate = meta.story({ args: { checked: false, indeterminate: true, label: 'DCIM' } });
-export const Compact = meta.story({ args: { size: 12, checked: true, label: '100NIKON' } });
-export const Disabled = meta.story({ args: { disabled: true } });
+export const Compact = meta.story({ args: { size: 'sm', checked: true, label: '100NIKON' } });
+export const Disabled = meta.story({
+  args: { disabled: true },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole('checkbox')).toHaveAttribute('aria-disabled', 'true');
+  },
+});
+export const DisabledChecked = meta.story({ args: { disabled: true, checked: true, label: 'Locked' } });
 export const Interactive = meta.story({
   render: (args) => {
     const [on, setOn] = useState(false);
@@ -36,11 +42,12 @@ export const Interactive = meta.story({
     await expect(args.onChange).toHaveBeenCalled();
   },
 });
-export const Sizes = meta.story({
+export const CheckboxSizes = meta.story({
   render: () => (
     <Box sx={{ display: 'flex', gap: 2 }}>
-      <Checkbox checked size={16} ariaLabel="16px" />
-      <Checkbox checked size={12} ariaLabel="12px" />
+      <Checkbox checked size="sm" ariaLabel="Small 12px" />
+      <Checkbox checked size="md" ariaLabel="Medium 16px" />
+      <Checkbox checked size="lg" ariaLabel="Large 20px" />
     </Box>
   ),
 });

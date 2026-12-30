@@ -62,7 +62,7 @@ Every screen works from 360px phones to wide desktop. Use MUI breakpoints (`xs 0
 | Task | Command |
 |---|---|
 | App dev server | `npm run dev` (http://localhost:5180) |
-| Storybook (+ MCP at /mcp) | `npm run storybook` (http://localhost:6006) |
+| Storybook (+ MCP at /mcp) | `npm run storybook` (http://localhost:6010) |
 | Type-check | `npm run typecheck` |
 | Docs/stories sync check | `npm run check:sync` |
 | Story tests | `npx storybook tools test run` |

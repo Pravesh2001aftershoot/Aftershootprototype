@@ -35,7 +35,7 @@ export function buildTheme(mode: ThemeMode = 'dark') {
     components: {
       MuiCssBaseline: {
         styleOverrides: {
-          body: { backgroundColor: t('ui-surface-0'), color: t('ui-type-1'), ...textStyle('body-13r') },
+          body: { backgroundColor: t('ui-surface-0'), color: t('ui-type-1'), ...textStyle('13-r') },
         },
       },
       MuiButtonBase: { defaultProps: { disableRipple: true } },
@@ -46,7 +46,7 @@ export function buildTheme(mode: ThemeMode = 'dark') {
           tooltip: {
             backgroundColor: c('c-tooltip-surface'),
             color: c('c-tooltip-type'),
-            ...textStyle('label-12m'),
+            ...textStyle('12-m'),
             padding: '4px 8px',
             borderRadius: 'var(--ui-rounded-md)',
           },

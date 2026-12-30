@@ -319,7 +319,7 @@ export function LoupeCanvas() {
       )}
 
       {before && (
-        <Box sx={{ position: 'absolute', top: space(12), left: '50%', transform: 'translateX(-50%)', px: space(10), py: space(4), borderRadius: 'var(--ui-rounded-full)', bgcolor: t('ui-surface-transparent--overlay0'), color: t('ui-type-1'), ...textStyle('label-12m'), pointerEvents: 'none' }}>
+        <Box sx={{ position: 'absolute', top: space(12), left: '50%', transform: 'translateX(-50%)', px: space(10), py: space(4), borderRadius: 'var(--ui-rounded-full)', bgcolor: t('ui-surface-transparent--overlay0'), color: t('ui-type-1'), ...textStyle('12-m'), pointerEvents: 'none' }}>
           Before
         </Box>
       )}

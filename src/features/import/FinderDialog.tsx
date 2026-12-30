@@ -88,7 +88,7 @@ export function FinderDialog() {
       onClick={() => go(p)}
       sx={{
         width: '100%', height: 26, px: space(8), gap: space(6), justifyContent: 'flex-start', borderRadius: radius('md'),
-        ...textStyle('body-12r'), color: path === p ? t('ui-type-0') : t('ui-type-2'),
+        ...textStyle('12-r'), color: path === p ? t('ui-type-0') : t('ui-type-2'),
         backgroundColor: path === p ? t('ui-surface-transparent--overlay3') : 'transparent',
         '&:hover': { backgroundColor: t('ui-surface-transparent--overlay2') },
       }}
@@ -103,19 +103,19 @@ export function FinderDialog() {
     <Dialog
       open={finder.open}
       onClose={close}
-      width="regular"
+      size="md"
       bare
       paperSx={{ height: phone ? '100%' : 420, backgroundColor: t('ui-surface-2') }}
       sx={{ zIndex: 1350 }}
     >
       <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: space(8), px: space(12), height: 44, borderBottom: `${stroke(2)} solid ${c('c-divider')}`, flexShrink: 0 }}>
-          <IconButton icon="caret-left" label="Back" size={28} disabled={!history.length} onClick={back} />
-          <Text variant="heading-13sb" color="ui-type-0" truncate sx={{ flex: 1 }}>{nameOf(path)}</Text>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: space(4), color: t('ui-type-3'), ...textStyle('body-12r') }}>
+          <IconButton icon="caret-left" label="Back" size="sm" disabled={!history.length} onClick={back} />
+          <Text variant="13-sb" color="full" truncate sx={{ flex: 1 }}>{nameOf(path)}</Text>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: space(4), color: t('ui-type-3'), ...textStyle('12-r') }}>
             <Icon name="magnifying-glass" size="m" /> {!phone && 'Search'}
           </Box>
-          {phone && <IconButton icon="x" label="Close" size={28} onClick={close} />}
+          {phone && <IconButton icon="x" label="Close" size="sm" onClick={close} />}
         </Box>
         {phone && (
           <Box sx={{ p: space(8), borderBottom: `${stroke(2)} solid ${c('c-divider')}` }}>
@@ -134,14 +134,14 @@ export function FinderDialog() {
         <Box sx={{ display: 'flex', flex: 1, minHeight: 0 }}>
           {!phone && (
             <Box sx={{ width: 168, flexShrink: 0, p: space(8), borderRight: `${stroke(2)} solid ${c('c-divider')}`, overflowY: 'auto', backgroundColor: t('ui-surface-1') }}>
-              <Text variant="subheading-11sb" color="ui-type-3" component="div" sx={{ px: space(8), py: space(6) }}>Favorites</Text>
+              <Text variant="11-sb" uppercase color="tertiary" component="div" sx={{ px: space(8), py: space(6) }}>Favorites</Text>
               {FINDER_FAVORITES.map((n) => sideItem(n, favPath(n), n === 'Downloads' ? 'download-simple' : n === 'Desktop' ? 'desktop' : 'folder'))}
-              <Text variant="subheading-11sb" color="ui-type-3" component="div" sx={{ px: space(8), pt: space(12), pb: space(6) }}>Locations</Text>
+              <Text variant="11-sb" uppercase color="tertiary" component="div" sx={{ px: space(8), pt: space(12), pb: space(6) }}>Locations</Text>
               {FINDER_LOCATIONS.map((n) => sideItem(n, locPath(n), n === 'Macintosh HD' ? 'hard-drive' : 'sim-card', n !== 'Macintosh HD'))}
             </Box>
           )}
           <Box sx={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
-            <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 120px', px: space(12), height: 28, alignItems: 'center', borderBottom: `${stroke(2)} solid ${c('c-divider')}`, ...textStyle('label-11m'), color: t('ui-type-3') }}>
+            <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 120px', px: space(12), height: 28, alignItems: 'center', borderBottom: `${stroke(2)} solid ${c('c-divider')}`, ...textStyle('11-m'), color: t('ui-type-3') }}>
               <span>Name</span>
               <span>Kind</span>
             </Box>
@@ -159,7 +159,7 @@ export function FinderDialog() {
                     onDoubleClick={() => onDouble(i)}
                     sx={{
                       display: 'grid', gridTemplateColumns: '1fr 120px', alignItems: 'center', height: 26, px: space(8), borderRadius: radius('md'),
-                      ...textStyle('body-12r'), cursor: dis ? 'default' : 'pointer', opacity: dis ? 0.4 : 1, userSelect: 'none',
+                      ...textStyle('12-r'), cursor: dis ? 'default' : 'pointer', opacity: dis ? 0.4 : 1, userSelect: 'none',
                       color: sel ? t('ui-type-white') : t('ui-type-1'),
                       backgroundColor: sel ? t('ui-surface-primary') : 'transparent',
                       '&:hover': { backgroundColor: sel ? t('ui-surface-primary') : dis ? 'transparent' : t('ui-surface-transparent--overlay2') },
@@ -179,7 +179,7 @@ export function FinderDialog() {
           </Box>
         </Box>
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: space(8), px: space(12), py: space(10), borderTop: `${stroke(2)} solid ${c('c-divider')}`, flexShrink: 0 }}>
-          <Text variant="body-12r" color="ui-type-3" sx={{ flex: 1 }}>{picked.length ? `${plural(picked.length, 'item')} selected` : ''}</Text>
+          <Text variant="12-r" color="tertiary" sx={{ flex: 1 }}>{picked.length ? `${plural(picked.length, 'item')} selected` : ''}</Text>
           <Button variant="secondary" onClick={close}>Cancel</Button>
           <Button variant="primary" disabled={importDisabled} onClick={() => complete(path, picked)}>{label}</Button>
         </Box>

@@ -79,7 +79,7 @@ function QuickEdits() {
             const show = k.key === 'temp' ? `${val}K` : k.key === 'tint' ? `${val > 0 ? '+' : ''}${val}` : `${val > 0 ? '+' : ''}${val}`;
             return (
               <Box key={k.key} sx={{ display: 'grid', gridTemplateColumns: '1fr auto', alignItems: 'center', gap: space(8) }}>
-                <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-2'), display: 'flex', justifyContent: 'space-between', minWidth: 0 }}>
+                <Box sx={{ ...textStyle('12-r'), color: t('ui-type-2'), display: 'flex', justifyContent: 'space-between', minWidth: 0 }}>
                   <span>{k.label}</span>
                   <Box component="span" sx={{ color: t('ui-type-1'), fontVariantNumeric: 'tabular-nums' }}>{show}</Box>
                 </Box>
@@ -87,7 +87,7 @@ function QuickEdits() {
                   {[-5, -1, 1, 5].map((d) => (
                     <Button
                       key={d}
-                      size={24}
+                      size="xs"
                       variant="secondary"
                       sx={{ minWidth: 32, px: space(4) }}
                       onClick={() => nudge(ids, `edit:${k.key}`, d * k.step, { base: k.base, min: k.min ?? -100, max: k.max ?? 100 })}
@@ -116,13 +116,13 @@ export function AIEditingPanel() {
   if (aiEdit.status === 'complete') {
     return (
       <>
-        <PanelHeading action={<Button variant="ghost" size={24} startIcon="arrow-clockwise" onClick={() => useWorkspaceStore.setState({ aiEdit: { ...aiEdit, status: 'idle' } })}>Restart</Button>}>
+        <PanelHeading action={<Button variant="text" size="xs" prefixIcon="arrow-clockwise" onClick={() => useWorkspaceStore.setState({ aiEdit: { ...aiEdit, status: 'idle' } })}>Restart</Button>}>
           Editing Complete
         </PanelHeading>
-        <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-1'), mb: space(4) }}>
+        <Box sx={{ ...textStyle('12-r'), color: t('ui-type-1'), mb: space(4) }}>
           {aiEdit.profile} · {p.colorProfile}
         </Box>
-        <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-3'), mb: space(8) }}>
+        <Box sx={{ ...textStyle('12-r'), color: t('ui-type-3'), mb: space(8) }}>
           {[p.cropping && `AI Cropping (${p.cropStyle.includes('aggressive') ? 'Aggressive' : 'Loose'}, ${p.cropRatio.replace(':', ' : ')})`, p.straighten && 'AI Straightening', p.masking && 'AI Masking']
             .filter(Boolean)
             .join(' · ')}
@@ -147,8 +147,8 @@ export function AIEditingPanel() {
           footer={<MenuItem icon="plus" label="Create or Browse AI Profiles" onClick={() => openModal('editSettings')} />}
         />
         <Box sx={{ display: 'flex', gap: space(8) }}>
-          <Button size={28} startIcon="compass" onClick={() => openModal('editSettings')} sx={{ flex: 1 }}>Explore Profiles</Button>
-          {!cropOnly && <Button size={28} variant="ghost" startIcon="sliders-horizontal">Customize Profile</Button>}
+          <Button size="sm" prefixIcon="compass" onClick={() => openModal('editSettings')} sx={{ flex: 1 }}>Explore Profiles</Button>
+          {!cropOnly && <Button size="sm" variant="text" prefixIcon="sliders-horizontal">Customize Profile</Button>}
         </Box>
         {!cropOnly && (
           <Select
@@ -185,7 +185,7 @@ export function AIEditingPanel() {
               { value: 'bg', label: 'Subject + Background' }, { value: 'all', label: 'Subject + Sky + Background' },
             ]}
           />
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', ...textStyle('body-12r'), color: t('ui-type-2') }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', ...textStyle('12-r'), color: t('ui-type-2') }}>
             <span>Mask Feathering</span>
             <span>{p.feather < 34 ? 'Sharp' : p.feather > 66 ? 'Soft' : 'Medium'}</span>
           </Box>

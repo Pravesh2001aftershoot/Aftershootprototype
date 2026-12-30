@@ -11,7 +11,7 @@ const dirOptions = WORKING_DIRS.map((d) => ({ value: d, label: d, icon: 'folder'
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: space(6) }}>
-      <Text variant="label-12m" color="ui-type-2">{label}</Text>
+      <Text variant="12-m" color="secondary">{label}</Text>
       {children}
     </Box>
   );
@@ -29,9 +29,9 @@ function DestinationForm() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: space(16) }}>
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Text variant="subheading-11sb" color="ui-type-3">Destination</Text>
+        <Text variant="11-sb" uppercase color="tertiary">Destination</Text>
         {last && (
-          <ButtonBase onClick={() => setEditing(false)} sx={{ ...textStyle('label-12m'), color: t('ui-type-accent'), textDecoration: 'underline', textUnderlineOffset: 3 }}>
+          <ButtonBase onClick={() => setEditing(false)} sx={{ ...textStyle('12-m'), color: t('ui-type-accent'), textDecoration: 'underline', textUnderlineOffset: 3 }}>
             Use Last Settings
           </ButtonBase>
         )}
@@ -59,7 +59,7 @@ function DestinationForm() {
               <TextField label="Start at" value={d.renameStart} inputProps={{ inputMode: 'numeric' }} onChange={(e) => set({ renameStart: e.target.value.replace(/\D/g, '').slice(0, 6) })} />
               <TextField label="Text" placeholder="e.g. Mara-Wedding" value={d.renameText} onChange={(e) => set({ renameText: e.target.value.replace(/\s/g, '-') })} />
             </Box>
-            <Text variant="body-12r" color="ui-type-3">
+            <Text variant="12-r" color="tertiary">
               Ex: {renameFile(example, counter, 'DSC_1000.NEF')}, {renameFile(example, counter + 1, 'DSC_1001.NEF')}
             </Text>
           </>
@@ -72,11 +72,11 @@ function DestinationForm() {
 function SummaryRow({ label, value, onClick }: { label: string; value: string; onClick?: () => void }) {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: space(2) }}>
-      <Text variant="body-12r" color="ui-type-3">{label}</Text>
+      <Text variant="12-r" color="tertiary">{label}</Text>
       {onClick ? (
-        <ButtonBase onClick={onClick} sx={{ justifyContent: 'flex-start', ...textStyle('body-13r'), color: t('ui-type-1'), textAlign: 'left', '&:hover': { textDecoration: 'underline' } }}>{value}</ButtonBase>
+        <ButtonBase onClick={onClick} sx={{ justifyContent: 'flex-start', ...textStyle('13-r'), color: t('ui-type-1'), textAlign: 'left', '&:hover': { textDecoration: 'underline' } }}>{value}</ButtonBase>
       ) : (
-        <Text variant="body-13r" color="ui-type-1">{value}</Text>
+        <Text variant="13-r" color="primary">{value}</Text>
       )}
     </Box>
   );
@@ -89,9 +89,9 @@ function DestinationSummary({ last }: { last: DestinationSettings }) {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: space(12) }}>
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Text variant="subheading-11sb" color="ui-type-3">Last Used Settings</Text>
+        <Text variant="11-sb" uppercase color="tertiary">Last Used Settings</Text>
         <Tooltip title={hasPending ? '' : 'Add a source to change Ingest Settings'}>
-          <span><Button size={24} variant="secondary" disabled={!hasPending} onClick={() => setEditing(true)}>Change</Button></span>
+          <span><Button size="xs" variant="secondary" disabled={!hasPending} onClick={() => setEditing(true)}>Change</Button></span>
         </Tooltip>
       </Box>
       <SummaryRow label="Working Directory" value={last.workingDir + (last.subfolderOn && last.subfolder ? `/${last.subfolder}` : '')} onClick={() => toast('Opens the working directory in Finder')} />
@@ -110,7 +110,7 @@ export function DestinationPanel() {
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
       <Box sx={{ flex: 1, overflowY: 'auto', p: space(16) }}>{editing || !last ? <DestinationForm /> : <DestinationSummary last={last} />}</Box>
       <Box sx={{ p: space(12) }}>
-        <Banner title="Using multiple memory cards?" body="You can add and ingest cards one by one into the same album." icon="sim-card" />
+        <Banner variant="info" header="Using multiple memory cards?" message="You can add and ingest cards one by one into the same album." icon="sim-card" />
       </Box>
     </Box>
   );

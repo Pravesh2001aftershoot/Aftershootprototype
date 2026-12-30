@@ -16,7 +16,7 @@ export function CullToolPanel({ onFaceClick }: { onFaceClick?: (i: number) => vo
   return (
     <Box>
       {!cullDone && (
-        <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-3'), py: space(12) }}>Run AI Cull from the Grid to see key faces and duplicates.</Box>
+        <Box sx={{ ...textStyle('12-r'), color: t('ui-type-3'), py: space(12) }}>Run AI Cull from the Grid to see key faces and duplicates.</Box>
       )}
       <KeyFacesGrid
         photo={photo}

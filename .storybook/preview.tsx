@@ -13,8 +13,8 @@ export default definePreview({
         title: 'Theme',
         icon: 'mirror',
         items: [
-          { value: 'dark', title: 'Dark (App)' },
-          { value: 'light', title: 'Light (Gallery)' },
+          { value: 'dark', title: 'Dark (DS v2 · App)' },
+          { value: 'light', title: 'Light (Store V3)' },
         ],
         dynamicTitle: true,
       },

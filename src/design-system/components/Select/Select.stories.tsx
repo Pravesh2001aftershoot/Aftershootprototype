@@ -18,8 +18,16 @@ const meta = preview.meta({
 
 export const Placeholder = meta.story({});
 export const WithValue = meta.story({ args: { value: 'weddings' } });
-export const Underlined = meta.story({ args: { value: 'portraits', appearance: 'underlined' } });
-export const Link = meta.story({ args: { value: 'portraits', appearance: 'link', label: undefined } });
+export const Underlined = meta.story({ args: { value: 'portraits', variant: 'underlined' } });
+export const Sizes = meta.story({
+  render: (args) => (
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5, width: 240 }}>
+      {(['xs', 'sm', 'md', 'lg'] as const).map((s) => <Select key={s} {...args} size={s} label={`Size ${s}`} />)}
+    </Box>
+  ),
+});
+export const Disabled = meta.story({ args: { value: 'weddings', disabled: true } });
+export const Link = meta.story({ args: { value: 'portraits', variant: 'link', label: undefined } });
 export const Grouped = meta.story({
   args: {
     value: 'ms3',

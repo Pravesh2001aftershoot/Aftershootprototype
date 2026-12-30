@@ -64,8 +64,8 @@ export function Rail({ items, selectedKey, onSelect, orientation = 'vertical' }:
             width: 36,
             height: 36,
             borderRadius: radius('lg'),
-            color: selected || hovered ? c('c-icon-button-icon-selected') : c('c-icon-button-icon'),
-            backgroundColor: selected ? c('c-icon-button-surface-selected') : hovered ? c('c-icon-button-surface-hover') : 'transparent',
+            color: selected || hovered ? c('c-icon-button-type-selected') : c('c-icon-button-text-type'),
+            backgroundColor: selected ? c('c-icon-button-surface-selected') : hovered ? c('c-icon-button-text-surface-hover') : 'transparent',
             border: `${stroke(1)} solid ${selected ? c('c-icon-button-edge-selected') : 'transparent'}`,
             transition: 'background-color .2s, color .2s',
             '& .ds-icon': { transition: 'transform .35s ease' },
@@ -91,7 +91,7 @@ export function Rail({ items, selectedKey, onSelect, orientation = 'vertical' }:
               backgroundColor: t('ui-surface-2'),
               border: `${stroke(2)} solid ${t('ui-edge-6')}`,
               color: item.tone === 'brand' ? t('ui-type-accent') : t('ui-type-1'),
-              ...textStyle('label-12m'),
+              ...textStyle('12-m'),
               zIndex: 20,
               pointerEvents: 'none',
               animation: 'rail-label-in .18s ease-out',
@@ -99,7 +99,7 @@ export function Rail({ items, selectedKey, onSelect, orientation = 'vertical' }:
             }}
           >
             {item.label}
-            {item.shortcut && <Kbd inverse>{item.shortcut}</Kbd>}
+            {item.shortcut && <Kbd color="inverted">{item.shortcut}</Kbd>}
           </Box>
         )}
       </Box>

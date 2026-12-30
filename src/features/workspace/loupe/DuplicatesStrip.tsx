@@ -34,7 +34,7 @@ export function DuplicatesStrip() {
         <Box sx={{ height: 64, display: 'flex', alignItems: 'center', gap: space(6), px: space(8) }}>
           <Box sx={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: space(6), overflowX: 'auto', height: '100%', py: '6px' }}>
             {ordered.length <= 1 ? (
-              <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-3') }}>No Duplicates</Box>
+              <Box sx={{ ...textStyle('12-r'), color: t('ui-type-3') }}>No Duplicates</Box>
             ) : (
               ordered.map((p) => {
                 const r = ratingOf(p);

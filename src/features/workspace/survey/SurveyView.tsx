@@ -350,7 +350,7 @@ export function SurveyView() {
       </Box>
         {ui.preview && current && (
           <Box sx={{ position: 'absolute', inset: 0, zIndex: 3, bgcolor: t('ui-surface-canvas'), display: 'flex', flexDirection: 'column' }}>
-            <Box sx={{ height: 30, display: 'flex', alignItems: 'center', gap: space(8), px: space(12), ...textStyle('label-12m'), color: t('ui-type-2') }}>
+            <Box sx={{ height: 30, display: 'flex', alignItems: 'center', gap: space(8), px: space(12), ...textStyle('12-m'), color: t('ui-type-2') }}>
               <span>Preview</span>
               <Box component="span" sx={{ color: t('ui-type-1') }}>{current.name}</Box>
               <Box sx={{ flex: 1 }} />
@@ -395,7 +395,7 @@ export function SurveyView() {
       <Box
         sx={{
           height: 40, flexShrink: 0, display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center', gap: space(8),
-          px: space(12), bgcolor: c('c-appbar-surface'), borderTop: `var(--ui-stroke-2) solid ${c('c-divider')}`, ...textStyle('body-12r'), color: t('ui-type-2'),
+          px: space(12), bgcolor: c('c-appbar-surface'), borderTop: `var(--ui-stroke-2) solid ${c('c-divider')}`, ...textStyle('12-r'), color: t('ui-type-2'),
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: space(6), whiteSpace: 'nowrap' }}>
@@ -412,11 +412,11 @@ export function SurveyView() {
           <IconButton icon="square" label="Fewer photos in view" onClick={() => ui.set({ photosInView: Math.max(1, photosInView - 1) })} />
         </Box>
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: space(4) }}>
-          {!xs && <IconButton icon="arrows-clockwise" label={`Cycle through duplicates: ${cycle ? 'on' : 'off'}`} selected={cycle} onClick={() => ui.set({ cycle: !cycle })} />}
+          {!xs && <IconButton icon="arrows-clockwise" label={`Cycle through duplicates: ${cycle ? 'on' : 'off'}`} isActive={cycle} onClick={() => ui.set({ cycle: !cycle })} />}
           <IconButton
             icon="link"
             label={`Sync zoom: ${sync ? 'on' : 'off'}`}
-            selected={sync}
+            isActive={sync}
             onClick={() => {
               const s = useSurveyUi.getState();
               if (sync) {

@@ -61,7 +61,7 @@ export const PhotoTile = memo(function PhotoTile({
     >
       {!dense && (name || headerEnd) && (
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: space(6), minHeight: 24, mb: space(4) }}>
-          <Box sx={{ ...textStyle('body-12r'), fontSize: 11, color: c('c-tile-name-type'), overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>{name}</Box>
+          <Box sx={{ ...textStyle('12-r'), fontSize: 11, color: c('c-tile-name-type'), overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>{name}</Box>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: space(4), flexShrink: 0 }}>{headerEnd}</Box>
         </Box>
       )}

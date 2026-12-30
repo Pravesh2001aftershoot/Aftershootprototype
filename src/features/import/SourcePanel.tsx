@@ -26,7 +26,7 @@ function FolderTree({ src }: { src: ImportSource }) {
     const hid = isHidden(f);
     return (
       <Box key={f}>
-        <Box sx={{ display: 'flex', alignItems: 'center', height: 24, pl: `${depth * 12}px`, gap: space(4), ...textStyle('body-12r'), color: t('ui-type-2') }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', height: 24, pl: `${depth * 12}px`, gap: space(4), ...textStyle('12-r'), color: t('ui-type-2') }}>
           <ButtonBase
             aria-label={expanded ? 'Collapse' : 'Expand'}
             onClick={() => setOpen(expanded ? open.filter((x) => x !== f) : [...open, f])}
@@ -34,7 +34,7 @@ function FolderTree({ src }: { src: ImportSource }) {
           >
             <Icon name="caret-right" size="m" style={{ transform: expanded ? 'rotate(90deg)' : 'none', transition: 'transform .15s' }} />
           </ButtonBase>
-          <Checkbox size={12} checked={!hid} indeterminate={!hid && partly(f)} onChange={(v) => setFolderVisible(src.id, f, v)} ariaLabel={`Show ${f}`} />
+          <Checkbox size="sm" checked={!hid} indeterminate={!hid && partly(f)} onChange={(v) => setFolderVisible(src.id, f, v)} ariaLabel={`Show ${f}`} />
           <Box component="span" sx={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: hid ? t('ui-type-3') : t('ui-type-1') }}>{f.split('/').pop()}</Box>
           <Box component="span" sx={{ color: t('ui-type-3'), fontVariantNumeric: 'tabular-nums', pr: space(4) }}>{count(f)}</Box>
         </Box>
@@ -57,14 +57,14 @@ function SourceCard({ src }: { src: ImportSource }) {
       <Box sx={{ display: 'flex', alignItems: 'center', gap: space(8) }}>
         <Icon name={KIND_ICON[src.kind]} size="m" color={t('ui-type-2')} />
         <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Text variant="label-12m" color="ui-type-0" truncate component="div">{src.name}</Text>
-          {src.pickedFrom && <Text variant="body-12r" color="ui-type-3" truncate component="div">from {src.pickedFrom}</Text>}
+          <Text variant="12-m" color="full" truncate component="div">{src.name}</Text>
+          {src.pickedFrom && <Text variant="12-r" color="tertiary" truncate component="div">from {src.pickedFrom}</Text>}
         </Box>
         {src.ingested ? (
           (src.kind === 'card' || src.kind === 'drive') && (
             <Tooltip title={src.ejected ? 'Ejected' : ''}>
               <span>
-                <Button size={24} variant="ghost" startIcon="eject" disabled={src.ejected} onClick={() => eject(src.id)}>Eject</Button>
+                <Button size="xs" variant="text" prefixIcon="eject" disabled={src.ejected} onClick={() => eject(src.id)}>Eject</Button>
               </span>
             </Tooltip>
           )
@@ -73,7 +73,7 @@ function SourceCard({ src }: { src: ImportSource }) {
         )}
       </Box>
       {src.ingested ? (
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: space(6), mt: space(6), ...textStyle('body-12r'), color: t('ui-type-2') }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: space(6), mt: space(6), ...textStyle('12-r'), color: t('ui-type-2') }}>
           <Box component="span" sx={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>Ingested • {src.ingestedTo?.split('/').pop()}</Box>
           <span>{src.photos.length}</span>
           <Icon name="seal-check" size="m" filled color={t('ui-surface-selected')} />
@@ -103,13 +103,13 @@ export function SourcePanel() {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
       <Box sx={{ px: space(12), pt: space(12), pb: space(6) }}>
-        <Text variant="subheading-11sb" color="ui-type-3">Source</Text>
+        <Text variant="11-sb" uppercase color="tertiary">Source</Text>
       </Box>
       <Box sx={{ flex: 1, overflowY: 'auto', px: space(12), display: 'flex', flexDirection: 'column', gap: space(8), pb: space(8) }}>
         {ordered.map((s) => <SourceCard key={s.id} src={s} />)}
       </Box>
       <Box sx={{ p: space(12), borderTop: `${stroke(2)} solid ${c('c-divider')}`, position: 'sticky', bottom: 0, backgroundColor: c('c-panel-surface') }}>
-        <Button fullWidth variant="secondary" startIcon="plus" onClick={(e) => setPos({ left: e.clientX, top: e.clientY })}>Add Source</Button>
+        <Button fullWidth variant="secondary" prefixIcon="plus" onClick={(e) => setPos({ left: e.clientX, top: e.clientY })}>Add Source</Button>
       </Box>
       <Menu open={!!pos} position={pos} onClose={() => setPos(null)} width={200} align="left">
         <MenuItem label="CANON 720D" icon="sim-card" onClick={() => (setPos(null), addCard('CANON 720D'))} />

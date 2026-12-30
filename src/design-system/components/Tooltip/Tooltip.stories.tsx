@@ -15,3 +15,7 @@ export const Default = meta.story({
   },
 });
 export const Open = meta.story({ args: { open: true, title: 'Home', shortcut: undefined } });
+export const Big = meta.story({
+  args: { open: true, variant: 'big', shortcut: undefined, title: 'AI Culling groups duplicates, flags blurry and closed-eye shots and suggests your best picks.' },
+});
+export const Compact = meta.story({ args: { open: true, compact: true, title: 'Flag', shortcut: 'P' } });

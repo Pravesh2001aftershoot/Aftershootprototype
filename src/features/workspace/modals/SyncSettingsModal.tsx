@@ -69,13 +69,13 @@ export function SyncSettingsModal() {
       onClose={onClose}
       title={mode === 'copy' ? 'Copy Settings' : 'Sync Settings'}
       subtitle={subtitle}
-      width={600}
+      size="md"
       footer={
         <>
           <Box sx={{ flex: 1 }}>
             <Checkbox checked={ask} onChange={setAsk} label={`Show every time when ${mode === 'copy' ? 'copying' : 'syncing'}`} />
           </Box>
-          <Button variant="ghost" onClick={() => setTicks(ticks.size === ALL.length ? new Set() : new Set(ALL))}>
+          <Button variant="text" onClick={() => setTicks(ticks.size === ALL.length ? new Set() : new Set(ALL))}>
             {ticks.size === ALL.length ? 'Select None' : 'Select All'}
           </Button>
           <Button
@@ -104,7 +104,7 @@ export function SyncSettingsModal() {
                 </ButtonBase>
                 <Checkbox checked={st.all} indeterminate={st.some} onChange={() => toggleGroup(g.items)} label={g.title.toUpperCase()} />
                 <Box sx={{ flex: 1 }} />
-                <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-3') }}>{st.on} of {g.items.length}</Box>
+                <Box sx={{ ...textStyle('12-r'), color: t('ui-type-3') }}>{st.on} of {g.items.length}</Box>
               </Box>
               <Collapse in={!!open[g.id]}>
                 <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: space(6), px: space(36), pb: space(12) }}>

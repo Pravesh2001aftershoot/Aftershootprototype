@@ -38,9 +38,9 @@ export function ExportMenu() {
   return (
     <>
       {compact ? (
-        <IconButton ref={ref} icon="export" label="Export" size={28} onClick={() => setOpen(true)} selected={open} />
+        <IconButton ref={ref} icon="export" label="Export" size="sm" onClick={() => setOpen(true)} isActive={open} />
       ) : (
-        <Button ref={ref} startIcon="export" onClick={() => setOpen(true)} sx={open ? { bgcolor: 'var(--c-button-secondary-surface-hover)' } : undefined}>
+        <Button ref={ref} prefixIcon="export" onClick={() => setOpen(true)} sx={open ? { bgcolor: 'var(--c-button-secondary-surface-hover)' } : undefined}>
           Export
         </Button>
       )}
@@ -48,18 +48,22 @@ export function ExportMenu() {
         {showNudge && (
           <Box sx={{ p: space(4), pb: space(8) }}>
             <Banner
+              variant="info"
+              alignment="vertical"
               icon="sparkle"
-              title="You haven't edited these photos yet"
-              body="Try AI Editing to bring out the best before exporting."
-              actionLabel="Try Editing"
-              onAction={() => {
-                setOpen(false);
-                const s = useWorkspaceStore.getState();
-                s.setTab('edit');
-                s.setGridRail('aiEditing');
-                useWorkspaceStore.setState({ panelOpen: true });
-              }}
-              onDismiss={() => setNudgeHidden(true)}
+              header="You haven't edited these photos yet"
+              message="Try AI Editing to bring out the best before exporting."
+              actions={[{
+                label: 'Try Editing',
+                onClick: () => {
+                  setOpen(false);
+                  const s = useWorkspaceStore.getState();
+                  s.setTab('edit');
+                  s.setGridRail('aiEditing');
+                  useWorkspaceStore.setState({ panelOpen: true });
+                },
+              }]}
+              onClose={() => setNudgeHidden(true)}
             />
           </Box>
         )}

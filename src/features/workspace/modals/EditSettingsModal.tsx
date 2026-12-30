@@ -28,10 +28,10 @@ function ChooseCard({ title, body, cta, onClick, recommended, icon }: { title: s
     <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', gap: space(10), p: space(16), borderRadius: radius('xl'), bgcolor: t('ui-surface-2'), border: `${stroke(2)} solid ${t('ui-edge-6')}` }}>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: space(8), color: t('ui-type-0') }}>
         <Icon name={icon} size="xl" />
-        {recommended && <Tag size={16} tone="success">Recommended</Tag>}
+        {recommended && <Tag size="xs" variant="success" backgroundStyle="color">Recommended</Tag>}
       </Box>
-      <Box sx={{ ...textStyle('heading-14sb'), color: t('ui-type-0') }}>{title}</Box>
-      <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-2'), flex: 1 }}>{body}</Box>
+      <Box sx={{ ...textStyle('14-sb'), color: t('ui-type-0') }}>{title}</Box>
+      <Box sx={{ ...textStyle('12-r'), color: t('ui-type-2'), flex: 1 }}>{body}</Box>
       <Button variant={recommended ? 'primary' : 'secondary'} fullWidth onClick={onClick}>{cta}</Button>
     </Box>
   );
@@ -70,7 +70,7 @@ export function EditSettingsModal() {
 
   if (step === 'choose') {
     return (
-      <Dialog open={open} onClose={onClose} title="Start Editing" width={820} escapeCloses={false}>
+      <Dialog open={open} onClose={onClose} title="Start Editing" size="lg" closeOnEscape={false}>
         <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: space(12) }}>
           <ChooseCard icon="compass" recommended title="Browse Pre-built Profiles" body="Pick from looks made by Aftershoot and leading photographers, then customise." cta="Explore" onClick={() => setStep('explore')} />
           <ChooseCard icon="medal" title="Professional AI profile" body="Upload at least 2,500 of your own edited images from Lightroom or Capture One to train a profile on your style." cta="Create" onClick={onClose} />
@@ -83,21 +83,21 @@ export function EditSettingsModal() {
   if (step === 'explore') {
     const toggle = (n: string) => setChosen((c) => (c.includes(n) ? c.filter((x) => x !== n) : c.length >= 3 ? c : [...c, n]));
     return (
-      <Dialog open={open} onClose={onClose} bare width={1400} escapeCloses={false} paperSx={{ height: '92vh', bgcolor: 'var(--ui-surface-0)' }}>
+      <Dialog open={open} onClose={onClose} bare size="2xl" closeOnEscape={false} paperSx={{ height: '92vh', bgcolor: 'var(--ui-surface-0)' }}>
         <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, height: '100%', minHeight: 0 }}>
           <Box sx={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', p: space(16), gap: space(12), overflowY: 'auto' }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: space(8) }}>
-              <IconButton icon="arrow-left" label="Back" size={28} onClick={() => setStep('choose')} />
-              <Box sx={{ ...textStyle('heading-16sb'), color: t('ui-type-0'), flex: 1 }}>Explore Pre-built AI Styles</Box>
-              <IconButton icon="x" label="Close" size={28} onClick={onClose} />
+              <IconButton icon="arrow-left" label="Back" size="sm" onClick={() => setStep('choose')} />
+              <Box sx={{ ...textStyle('16-sb'), color: t('ui-type-0'), flex: 1 }}>Explore Pre-built AI Styles</Box>
+              <IconButton icon="x" label="Close" size="sm" onClick={onClose} />
             </Box>
             {chosen.length === 0 ? (
               <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: space(12) }}>
                 <Preview label="Original image" src={photo?.src} />
                 <Box sx={{ borderRadius: radius('xl'), border: `${stroke(2)} dashed ${t('ui-edge-5')}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', p: space(24), textAlign: 'center', gap: space(8), minHeight: 200 }}>
                   <Icon name="square-split-horizontal" size="xl" color={t('ui-type-3')} />
-                  <Box sx={{ ...textStyle('heading-14sb'), color: t('ui-type-1') }}>Compare AI Styles</Box>
-                  <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-3') }}>Choose up to 3 AI Styles from the panel on the right, to compare against your original photo.</Box>
+                  <Box sx={{ ...textStyle('14-sb'), color: t('ui-type-1') }}>Compare AI Styles</Box>
+                  <Box sx={{ ...textStyle('12-r'), color: t('ui-type-3') }}>Choose up to 3 AI Styles from the panel on the right, to compare against your original photo.</Box>
                 </Box>
               </Box>
             ) : (
@@ -107,7 +107,7 @@ export function EditSettingsModal() {
                   const st = STYLES.find((x) => x.name === n)!;
                   return (
                     <Preview key={n} label={n} src={photo?.src} filter={st.look} onRemove={() => toggle(n)}>
-                      <Button variant="primary" size={28} onClick={() => toSettings(n, 'explore')}>Download</Button>
+                      <Button variant="primary" size="sm" onClick={() => toSettings(n, 'explore')}>Download</Button>
                     </Preview>
                   );
                 })}
@@ -115,11 +115,11 @@ export function EditSettingsModal() {
             )}
           </Box>
           <Box sx={{ width: { xs: '100%', md: 360 }, flexShrink: 0, borderLeft: { md: `${stroke(2)} solid ${t('ui-edge-6')}` }, p: space(16), overflowY: 'auto', bgcolor: t('ui-surface-1') }}>
-            <Box sx={{ ...textStyle('heading-14sb'), color: t('ui-type-0') }}>Compare up to 3 Styles</Box>
-            <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-3'), mb: space(12) }}>{chosen.length} of 3 selected</Box>
+            <Box sx={{ ...textStyle('14-sb'), color: t('ui-type-0') }}>Compare up to 3 Styles</Box>
+            <Box sx={{ ...textStyle('12-r'), color: t('ui-type-3'), mb: space(12) }}>{chosen.length} of 3 selected</Box>
             {['Recommended', 'Creators'].map((g) => (
               <Box key={g} sx={{ mb: space(16) }}>
-                <Box sx={{ ...textStyle('subheading-11sb'), color: t('ui-type-3'), mb: space(8) }}>{g} ({STYLES.filter((s) => s.group === g).length})</Box>
+                <Box sx={{ ...textStyle('11-sb', { uppercase: true }), color: t('ui-type-3'), mb: space(8) }}>{g} ({STYLES.filter((s) => s.group === g).length})</Box>
                 <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: space(8) }}>
                   {STYLES.filter((s) => s.group === g).map((s) => {
                     const sel = chosen.includes(s.name);
@@ -145,8 +145,8 @@ export function EditSettingsModal() {
                           {s.premium && <Box sx={{ position: 'absolute', top: 4, left: 4 }}><Icon name="medal" size="m" filled color={t('ui-type-accent--default--warning')} /></Box>}
                         </Box>
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: space(4) }}>
-                          <Box sx={{ ...textStyle('label-11m'), color: t('ui-type-1'), flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.name}</Box>
-                          <Tag size={16}>RAW</Tag>
+                          <Box sx={{ ...textStyle('11-m'), color: t('ui-type-1'), flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.name}</Box>
+                          <Tag backgroundStyle="color" size="xs">RAW</Tag>
                         </Box>
                       </ButtonBase>
                     );
@@ -167,13 +167,13 @@ export function EditSettingsModal() {
         onClose={onClose}
         onBack={() => setStep('choose')}
         title="Name your Instant AI Profile"
-        width={540}
-        escapeCloses={false}
+        size="sm"
+        closeOnEscape={false}
         footer={<Button variant="primary" disabled={!instantName.trim()} onClick={() => toSettings(instantName.trim(), 'instant')}>Next</Button>}
       >
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: space(16) }}>
-          <TextField label="Profile name" autoFocus fullWidth value={instantName} onChange={(e) => setInstantName(e.target.value)} size={32} />
-          <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-3') }}>Based on “Warm Film” preset</Box>
+          <TextField label="Profile name" autoFocus fullWidth value={instantName} onChange={(e) => setInstantName(e.target.value)} size="md" />
+          <Box sx={{ ...textStyle('12-r'), color: t('ui-type-3') }}>Based on “Warm Film” preset</Box>
         </Box>
       </Dialog>
     );
@@ -186,8 +186,8 @@ export function EditSettingsModal() {
       open={open}
       onClose={onClose}
       title="Edit Settings"
-      width={440}
-      escapeCloses={false}
+      size="xs"
+      closeOnEscape={false}
       footer={
         <Button
           variant="primary"
@@ -201,11 +201,11 @@ export function EditSettingsModal() {
       }
     >
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: space(16) }}>
-        <Button variant="ghost" size={24} startIcon="caret-left" onClick={() => setStep(from)} sx={{ alignSelf: 'flex-start', ml: `-${space(8)}` }}>
+        <Button variant="text" size="xs" prefixIcon="caret-left" onClick={() => setStep(from)} sx={{ alignSelf: 'flex-start', ml: `-${space(8)}` }}>
           Back to styles
         </Button>
         <Select
-          label={<Box sx={{ display: 'flex', gap: space(6), alignItems: 'center' }}>AI Profile <Tag size={16}>LrC</Tag><Tag size={16}>JPEG</Tag></Box>}
+          label={<Box sx={{ display: 'flex', gap: space(6), alignItems: 'center' }}>AI Profile <Tag backgroundStyle="color" size="xs">LrC</Tag><Tag backgroundStyle="color" size="xs">JPEG</Tag></Box>}
           fullWidth
           value={profile}
           onChange={setProfile}
@@ -216,7 +216,7 @@ export function EditSettingsModal() {
         {crop && (
           <>
             <Box>
-              <Box sx={{ ...textStyle('subheading-11sb'), color: t('ui-type-3'), mb: space(6) }}>Crop Style</Box>
+              <Box sx={{ ...textStyle('11-sb', { uppercase: true }), color: t('ui-type-3'), mb: space(6) }}>Crop Style</Box>
               <SegmentedTabs value={cropStyle} onChange={setCropStyle} options={[{ value: 'loose', label: 'Loose' }, { value: 'aggressive', label: 'Aggressive' }]} />
             </Box>
             <Select label="Crop Ratio" fullWidth value={ratio} onChange={setRatio} options={['Default', '3:4', '5:7', '8.5:11', '2:3 / 4:6', '4:5 / 8:10'].map((v) => ({ value: v, label: v }))} />
@@ -240,7 +240,7 @@ function Preview({ label, src, filter, onRemove, children }: { label: string; sr
         )}
       </Box>
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: space(8) }}>
-        <Box sx={{ ...textStyle('label-12m'), color: t('ui-type-1') }}>{label}</Box>
+        <Box sx={{ ...textStyle('12-m'), color: t('ui-type-1') }}>{label}</Box>
         {children}
       </Box>
     </Box>

@@ -164,12 +164,12 @@ export const SurveyCell = memo(function SurveyCell(p: SurveyCellProps) {
             }}
             onDragEnd={() => setDragging(false)}
             title="Drag to reorder"
-            sx={{ flex: 1, minWidth: 0, ...textStyle('body-12r'), color: p.active ? t('ui-type-1') : t('ui-type-3'), overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', cursor: 'grab' }}
+            sx={{ flex: 1, minWidth: 0, ...textStyle('12-r'), color: p.active ? t('ui-type-1') : t('ui-type-3'), overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', cursor: 'grab' }}
           >
             {p.photo.name}
           </Box>
           <RatingChip value={p.rating} onChange={p.onRate} />
-          <IconButton icon="flag" label={p.flagged ? 'Unflag' : 'Flag'} shortcut="D" selected={p.flagged} onClick={p.onFlag} size={20} iconSize="s" />
+          <IconButton icon="flag" label={p.flagged ? 'Unflag' : 'Flag'} shortcut="D" isActive={p.flagged} onClick={p.onFlag} size="2xs" iconSize="s" />
         </Box>
       </Box>
     </Box>

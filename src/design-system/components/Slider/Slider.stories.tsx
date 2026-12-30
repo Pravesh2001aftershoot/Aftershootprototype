@@ -7,6 +7,8 @@ import { Slider, SliderRow } from './Slider';
 const meta = preview.meta({ component: Slider, args: { value: 50, onChange: fn(), 'aria-label': 'Tile size' } });
 
 export const Default = meta.story({ render: (args) => <Box sx={{ width: 240 }}><Slider {...args} /></Box> });
+export const Small = meta.story({ args: { size: 'small' }, render: (args) => <Box sx={{ width: 240 }}><Slider {...args} /></Box> });
+export const Disabled = meta.story({ args: { disabled: true }, render: (args) => <Box sx={{ width: 240 }}><Slider {...args} /></Box> });
 export const Accent = meta.story({ args: { accent: true, value: 70 }, render: (args) => <Box sx={{ width: 240 }}><Slider {...args} /></Box> });
 export const FromCentre = meta.story({
   args: { min: -100, max: 100, origin: 0, value: -36 },

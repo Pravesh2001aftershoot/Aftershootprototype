@@ -22,7 +22,7 @@ export function CropPanel() {
         <SegmentedTabs
           value={ratio as (typeof RATIOS)[number]}
           onChange={(v) => setEdit([id], 'crop:ratio', v === 'original' ? undefined : v, `Crop : ${v}`)}
-          size={28}
+          size="s"
           fullWidth
           options={RATIOS.map((r) => ({ value: r, label: r === 'original' ? 'Original' : r }))}
         />
@@ -32,9 +32,9 @@ export function CropPanel() {
       </PanelSection>
       <PanelSection title="Rotate & Flip" last>
         <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: space(6) }}>
-          <Button startIcon="arrow-counter-clockwise" onClick={() => rotate(-90)}>Left</Button>
-          <Button startIcon="arrow-clockwise" onClick={() => rotate(90)}>Right</Button>
-          <Button startIcon="flip-horizontal" onClick={() => setEdit([id], 'crop:flip', edits?.['crop:flip'] === 1 ? undefined : 1, 'Flip Horizontal')}>Flip</Button>
+          <Button prefixIcon="arrow-counter-clockwise" onClick={() => rotate(-90)}>Left</Button>
+          <Button prefixIcon="arrow-clockwise" onClick={() => rotate(90)}>Right</Button>
+          <Button prefixIcon="flip-horizontal" onClick={() => setEdit([id], 'crop:flip', edits?.['crop:flip'] === 1 ? undefined : 1, 'Flip Horizontal')}>Flip</Button>
         </Box>
       </PanelSection>
     </Box>

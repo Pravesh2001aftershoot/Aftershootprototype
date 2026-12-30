@@ -20,7 +20,7 @@ export function PersonAvatar({ person, size = 28, selected }: { person: number; 
         width: size, height: size, borderRadius: '50%', flexShrink: 0,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         backgroundColor: personColor(person), color: t('ui-type-white'),
-        ...textStyle(size >= 48 ? 'heading-16sb' : 'label-11m'),
+        ...textStyle(size >= 48 ? '16-sb' : '11-m'),
         boxShadow: selected ? `0 0 0 2px ${t('ui-surface-1')}, 0 0 0 4px ${t('ui-edge-0')}` : `0 0 0 2px ${t('ui-surface-1')}`,
       }}
     >

@@ -32,7 +32,7 @@ export function PanelSection({ title, actions, defaultOpen = true, open: openPro
         <ButtonBase
           onClick={toggle}
           aria-expanded={open}
-          sx={{ gap: space(4), flex: 1, justifyContent: 'flex-start', color: c('c-panel-section-title'), ...textStyle('subheading-11sb'), minWidth: 0 }}
+          sx={{ gap: space(4), flex: 1, justifyContent: 'flex-start', color: c('c-panel-section-title'), ...textStyle('11-sb', { uppercase: true }), minWidth: 0 }}
         >
           <Icon name="caret-down" size="m" style={{ transform: open ? 'none' : 'rotate(-90deg)', transition: 'transform .2s' }} />
           <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{title}</span>

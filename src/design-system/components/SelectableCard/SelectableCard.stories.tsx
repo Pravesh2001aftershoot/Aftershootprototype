@@ -14,7 +14,7 @@ export const Default = meta.story({ render: (args) => <Box sx={{ width: 160 }}><
 export const Selected = meta.story({ args: { selected: true }, render: (args) => <Box sx={{ width: 160 }}><SelectableCard {...args} /></Box> });
 export const Brand = meta.story({ args: { title: 'One Click', icon: 'lightning', brand: true }, render: (args) => <Box sx={{ width: 160 }}><SelectableCard {...args} /></Box> });
 export const RowWithBadge = meta.story({
-  args: { layout: 'row', title: 'AI Automated Cull', description: 'AI selects your best shots.', icon: 'sparkle', badge: <Tag tone="success" size={16}>Recommended</Tag> },
+  args: { layout: 'row', title: 'AI Automated Cull', description: 'AI selects your best shots.', icon: 'sparkle', badge: <Tag variant="success" backgroundStyle="color" size="xs">Recommended</Tag> },
   render: (args) => <Box sx={{ width: 420 }}><SelectableCard {...args} /></Box>,
 });
 export const Disabled = meta.story({ args: { disabled: true, title: 'Edit Lr / C1 Catalog' }, render: (args) => <Box sx={{ width: 160 }}><SelectableCard {...args} /></Box> });

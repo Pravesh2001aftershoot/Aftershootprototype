@@ -13,6 +13,14 @@ export const LabelStart = meta.story({
   render: (args) => <Box sx={{ width: 280 }}><Switch {...args} /></Box>,
 });
 export const Disabled = meta.story({ args: { disabled: true } });
+export const DisabledOff = meta.story({ args: { disabled: true, checked: false } });
+export const Sizes = meta.story({
+  render: (args) => (
+    <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
+      {(['sm', 'md', 'lg'] as const).map((s) => <Switch key={s} {...args} size={s} label={`Size ${s}`} />)}
+    </Box>
+  ),
+});
 export const Interactive = meta.story({
   render: (args) => {
     const [on, setOn] = useState(false);

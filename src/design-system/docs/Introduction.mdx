@@ -12,7 +12,7 @@ Tokens are defined in TypeScript (`src/design-system/tokens`) and emitted as CSS
 | Layer | File | What it holds | Example |
 |---|---|---|---|
 | **L0: Primitives** | `tokens/l0.ts` | Raw values: colour scales, spacing, radius, strokes, font sizes. Never referenced by UI code for surfaces/text/borders. | `--ui-color-blue-600: #2563eb` |
-| **L1: Semantic** | `tokens/l1.semantic.ts`, `tokens/l1.typography.ts` | Purpose-named tokens that point at L0, one set per theme (dark app, light gallery), plus named text styles. | `--ui-surface-1`, `--ui-type-2`, `--ui-edge-6` |
+| **L1: Semantic** | `tokens/l1.semantic.ts`, `tokens/l1.typography.ts` | Purpose-named tokens that point at L0, one set per theme (dark = DS v2 app, light = Store V3), plus named text styles. | `--ui-surface-1`, `--ui-type-2`, `--ui-edge-6` |
 | **L1: Component** | `tokens/l1.components.ts` | One token per visual decision of a component, pointing at an L1 semantic token. | `--c-button-primary-surface → --ui-surface-primary` |
 
 ```
@@ -24,8 +24,8 @@ L0 primitive  ──►  L1 semantic (dark | light)  ──►  L1 component tok
 
 1. Components read **component tokens** (`c('c-…')`) for colour; layout uses `space()`, `radius()`, `stroke()`.
 2. Screens read **semantic tokens** (`t('ui-…')`) and compose design-system components. No hex values outside `tokens/`.
-3. Typography always uses a named text style via `textStyle('body-13r')` (all four properties together).
+3. Typography always uses a named text style via `textStyle('13-r')` (all four properties together).
 4. Icons are [Phosphor](https://phosphoricons.com) via `<Icon name="kebab-case" />`, sizes S 12 · M 16 · L 20 · XL 24 (`s` · `m` · `l` · `xl`); regular weight by default, `filled` (fill weight) for active/selected states. Every icon is registered in `components/Icon/icons.ts`.
 5. When a component changes, its `*.stories.tsx` is updated in the same change.
 
-Use the **Theme** toolbar button to switch every story between the dark (App) and light (Gallery) semantic sets.
+Use the **Theme** toolbar button to switch every story between the dark (DS v2 · App) and light (Store V3) semantic sets. In the app, the sun / moon button in the header does the same.

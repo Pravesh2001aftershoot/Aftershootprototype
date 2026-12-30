@@ -38,13 +38,13 @@ export function NewAlbumDialog() {
   const total = cards.reduce((n, x) => n + x.count, 0);
 
   return (
-    <Dialog open={open} onClose={close} width="wide" tone="deep" bare>
+    <Dialog open={open} onClose={close} size="xl" tone="deep" bare>
       <Box sx={{ p: { xs: space(16), sm: space(24) }, display: 'flex', flexDirection: 'column', gap: space(20) }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: space(12), minHeight: 36 }}>
           <Box sx={{ flex: 1, minWidth: 0 }}>
-            {open && <EditableName value={name} onChange={setName} readOnly={!!addTo} startEditing={!addTo} maxLength={80} variant="heading-20sb" />}
+            {open && <EditableName value={name} onChange={setName} readOnly={!!addTo} startEditing={!addTo} maxLength={80} variant="20-sb" />}
           </Box>
-          <IconButton icon="x" label="Close" size={32} onClick={close} />
+          <IconButton icon="x" label="Close" size="md" onClick={close} />
         </Box>
 
         <ButtonBase
@@ -62,15 +62,15 @@ export function NewAlbumDialog() {
               </Box>
             ))}
           </Box>
-          <Text variant="subheading-12sb" color="ui-type-3">RAW / JPEG / TIFF</Text>
-          <Text variant="heading-16sb" color="ui-type-0" sx={{ px: space(16), textAlign: 'center' }}>Import your albums to cull, edit, and retouch with AI</Text>
+          <Text variant="12-sb" uppercase color="tertiary">RAW / JPEG / TIFF</Text>
+          <Text variant="16-sb" color="full" sx={{ px: space(16), textAlign: 'center' }}>Import your albums to cull, edit, and retouch with AI</Text>
         </ButtonBase>
 
         <ButtonBase
           ref={cardRow}
           onClick={openCardMenu}
           onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), openCardMenu(e))}
-          sx={{ height: 64, borderRadius: radius('xl'), gap: space(8), backgroundColor: t('ui-surface-1'), color: t('ui-type-2'), ...textStyle('body-14r'), '&:hover': { backgroundColor: t('ui-surface-2'), color: t('ui-type-1') } }}
+          sx={{ height: 64, borderRadius: radius('xl'), gap: space(8), backgroundColor: t('ui-surface-1'), color: t('ui-type-2'), ...textStyle('14-r'), '&:hover': { backgroundColor: t('ui-surface-2'), color: t('ui-type-1') } }}
         >
           or <Icon name="sim-card" size="l" /> <Box component="span" sx={{ color: t('ui-type-0') }}>Ingest Images from a memory card</Box>
         </ButtonBase>

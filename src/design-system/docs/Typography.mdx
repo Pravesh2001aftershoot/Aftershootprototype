@@ -6,6 +6,6 @@ import { TypeScale } from './TokenTables';
 # Typography
 
 Geist, applied through named text styles (`--ui-text-{category}-{size}{weight}-{size|weight|line-height|tracking}`).
-Always apply all four with `textStyle('body-14r')`. Subheadings are uppercase.
+Names follow the v2 Typography scale `{size}-{weight}` (sb semibold · m medium · r regular). Always apply all four with `textStyle('14-r')`. Section labels add `textStyle('11-sb', { uppercase: true })` (or `<Text uppercase>`): uppercase + 0.5px tracking.
 
 <TypeScale />

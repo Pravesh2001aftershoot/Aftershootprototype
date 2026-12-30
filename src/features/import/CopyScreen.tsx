@@ -18,7 +18,7 @@ function ImportHeader() {
   if (!session) return null;
   return (
     <Box component="header" sx={{ height: 48, flexShrink: 0, display: 'flex', alignItems: 'center', gap: space(8), px: space(12), backgroundColor: c('c-appbar-surface'), borderBottom: `${stroke(2)} solid ${c('c-divider')}` }}>
-      <IconButton icon="house" label="Home" size={28} onClick={leave} />
+      <IconButton icon="house" label="Home" size="sm" onClick={leave} />
       <Box sx={{ width: '1px', height: 16, backgroundColor: c('c-divider') }} />
       <EditableName
         value={session.addingTo ?? session.albumName}
@@ -26,11 +26,11 @@ function ImportHeader() {
         readOnly={!!session.addingTo}
         maxWidth={144}
         inputWidth={220}
-        variant="label-13m"
+        variant="13-m"
       />
       <Box sx={{ flex: 1 }} />
-      <IconButton icon="chat-circle" label="Chat" size={28} tooltip={false} />
-      <IconButton icon="dots-three-vertical" label="More" size={28} tooltip={false} />
+      <IconButton icon="chat-circle" label="Chat" size="sm" tooltip={false} />
+      <IconButton icon="dots-three-vertical" label="More" size="sm" tooltip={false} />
     </Box>
   );
 }
@@ -52,7 +52,7 @@ function PhotoToolbar({ onSources, onDestination }: { onSources?: () => void; on
   const close = () => setMenu(null);
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: space(6), px: space(12), height: 44, flexShrink: 0, borderBottom: `${stroke(2)} solid ${c('c-divider')}`, overflowX: 'auto' }}>
-      {onSources && <IconButton icon="sim-card" label="Sources" size={28} onClick={onSources} />}
+      {onSources && <IconButton icon="sim-card" label="Sources" size="sm" onClick={onSources} />}
       <Checkbox checked={!!shown.length && sel === shown.length} indeterminate={sel > 0 && sel < shown.length} disabled={!shown.length} onChange={(v) => selectWhere(v ? 'all' : 'none')} ariaLabel="Select all photos" />
       <IconButton ref={refs.select} icon="caret-down" label="Selection" onClick={() => setMenu('select')} />
       {!s.isInPlace && (
@@ -60,7 +60,7 @@ function PhotoToolbar({ onSources, onDestination }: { onSources?: () => void; on
           value={viewMode}
           onChange={setViewMode}
           variant="icon"
-          size={28}
+          size="s"
           ariaLabel="Layout"
           options={[{ value: 'list', icon: 'list-bullets', tooltip: 'List' }, { value: 'grid', icon: 'squares-four', tooltip: 'Grid' }]}
         />
@@ -71,9 +71,9 @@ function PhotoToolbar({ onSources, onDestination }: { onSources?: () => void; on
       <Box sx={{ flex: 1 }} />
       <Box sx={{ display: 'flex', alignItems: 'center', gap: space(6), color: t('ui-type-2'), whiteSpace: 'nowrap' }}>
         <Icon name="image" size="m" />
-        <Text variant="body-12r" color="ui-type-2" sx={{ fontVariantNumeric: 'tabular-nums' }}>{sel} / {shown.length}</Text>
+        <Text variant="12-r" color="secondary" sx={{ fontVariantNumeric: 'tabular-nums' }}>{sel} / {shown.length}</Text>
       </Box>
-      {onDestination && <IconButton icon="folder-simple" label="Destination" size={28} onClick={onDestination} />}
+      {onDestination && <IconButton icon="folder-simple" label="Destination" size="sm" onClick={onDestination} />}
 
       <Menu open={menu === 'select'} anchorEl={refs.select.current} onClose={close} width={220} align="left">
         <MenuItem label="All" onClick={() => (selectWhere('all'), close())} />
@@ -123,12 +123,12 @@ function CopyFooter() {
       <Box sx={{ display: 'flex', alignItems: 'center', gap: space(12), flexWrap: 'wrap' }}>
         <Box sx={{ flex: 1, minWidth: 200, display: 'flex', flexDirection: 'column', gap: space(6) }}>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: space(8) }}>
-            <Text variant="label-12m" color="ui-type-1">Ingesting {progress.done} of {progress.total} photos</Text>
-            <Text variant="body-12r" color="ui-type-3">{left >= 60 ? `About ${Math.round(left / 60)} min left` : `About ${Math.max(1, left)} sec left`}</Text>
+            <Text variant="12-m" color="primary">Ingesting {progress.done} of {progress.total} photos</Text>
+            <Text variant="12-r" color="tertiary">{left >= 60 ? `About ${Math.round(left / 60)} min left` : `About ${Math.max(1, left)} sec left`}</Text>
           </Box>
           <ProgressBar value={progress.done / progress.total} label="Ingest progress" />
         </Box>
-        <Button variant="secondary" size={32} onClick={cancel}>Cancel</Button>
+        <Button variant="secondary" size="md" onClick={cancel}>Cancel</Button>
       </Box>
     );
   }
@@ -136,13 +136,13 @@ function CopyFooter() {
     <Box sx={{ display: 'flex', alignItems: 'center', gap: space(8), flexWrap: 'wrap', rowGap: space(8) }}>
       <Checkbox checked={share} onChange={setShare} label="Share images to help improve Aftershoot" />
       <Box sx={{ flex: 1 }} />
-      {selected === 0 && <Text variant="body-12r" color="ui-type-3">{s.isInPlace ? 'Select photos to add' : 'Select photos to ingest'}</Text>}
+      {selected === 0 && <Text variant="12-r" color="tertiary">{s.isInPlace ? 'Select photos to add' : 'Select photos to ingest'}</Text>}
       {!s.isInPlace && (
         <Tooltip title={pending ? '' : 'Add another source to ingest again'}>
-          <span><Button variant="secondary" size={32} disabled={!pending} onClick={() => runCopy('add')}>Ingest & Add Source</Button></span>
+          <span><Button variant="secondary" size="md" disabled={!pending} onClick={() => runCopy('add')}>Ingest & Add Source</Button></span>
         </Tooltip>
       )}
-      <Button variant="primary" size={32} disabled={selected === 0} onClick={primary}>{label}</Button>
+      <Button variant="primary" size="md" disabled={selected === 0} onClick={primary}>{label}</Button>
     </Box>
   );
 }

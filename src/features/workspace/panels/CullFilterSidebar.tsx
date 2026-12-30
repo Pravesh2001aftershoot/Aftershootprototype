@@ -15,7 +15,7 @@ function Row({ children, onClick, active, indent }: { children: ReactNode; onCli
       onClick={onClick}
       sx={{
         display: 'flex', alignItems: 'center', gap: space(8), minHeight: 28, pl: indent ? space(24) : space(4), pr: space(8),
-        borderRadius: radius('md'), cursor: onClick ? 'pointer' : 'default', ...textStyle('body-12r'),
+        borderRadius: radius('md'), cursor: onClick ? 'pointer' : 'default', ...textStyle('12-r'),
         color: active ? t('ui-type-0') : t('ui-type-1'), bgcolor: active ? t('ui-surface-3') : 'transparent',
         '&:hover': { bgcolor: t('ui-surface-transparent--overlay2') },
       }}
@@ -105,14 +105,14 @@ export function CullFilterSidebar() {
           <span style={{ display: 'inline-flex', color: t('ui-type-3') }}><Icon name="info" size="s" /></span>
         </Tooltip>
       }
-      actions={<Button variant="ghost" size={24} startIcon="arrow-clockwise" onClick={() => openModal('cullSettings')}>Restart</Button>}
+      actions={<Button variant="text" size="xs" prefixIcon="arrow-clockwise" onClick={() => openModal('cullSettings')}>Restart</Button>}
     >
       <Row active={filters.picked} onClick={() => setFilters({ picked: !filters.picked }, 'cull')}>
         <Icon name="flag" size="m" filled={filters.picked} />
         <Box sx={{ flex: 1 }}>My Selections</Box>
         <Box sx={{ color: t('ui-type-3') }}>{Object.keys(flagged).length}</Box>
       </Row>
-      {group('ai', 'AI Selections', AI_SELECTIONS, <Tag size={16} tone="success">5 ★</Tag>)}
+      {group('ai', 'AI Selections', AI_SELECTIONS, <Tag size="xs" variant="success" backgroundStyle="color">5 ★</Tag>)}
       {group('review', 'For Review', FOR_REVIEW)}
       <Row onClick={() => clearFilters('cull')}>
         <Icon name="images" size="m" />

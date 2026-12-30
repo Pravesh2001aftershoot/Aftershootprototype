@@ -2,18 +2,18 @@ import preview from '../../../../.storybook/preview';
 import { useRef, useState } from 'react';
 import { expect, screen, waitFor } from 'storybook/test';
 import { Button } from '../Button/Button';
-import { Menu, MenuDivider, MenuHeading, MenuItem } from './Menu';
+import { Menu, MenuDivider, MenuHeading, MenuItem, type MenuItemSize } from './Menu';
 
 const meta = preview.meta({ component: Menu, args: { open: false, width: 240 } });
 
-function Demo({ width = 240 }: { width?: number }) {
+function Demo({ width = 240, itemSize = 'sm' }: { width?: number; itemSize?: MenuItemSize }) {
   const ref = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button ref={ref} onClick={() => setOpen(true)} endIcon="caret-down">Open menu</Button>
-      <Menu open={open} anchorEl={ref.current} onClose={() => setOpen(false)} width={width} align="left">
-        <MenuHeading action={<Button variant="ghost" size={24}>Clear</Button>}>Export to</MenuHeading>
+      <Button ref={ref} onClick={() => setOpen(true)} suffixIcon="caret-down">Open menu</Button>
+      <Menu open={open} anchorEl={ref.current} onClose={() => setOpen(false)} width={width} itemSize={itemSize} align="left">
+        <MenuHeading action={<Button variant="text" size="xs">Clear</Button>}>Export to</MenuHeading>
         <MenuItem
           label="Export Image"
           icon="export"
@@ -51,4 +51,13 @@ export const OpenAtPosition = meta.story({
       <MenuItem label="Reveal in Finder" />
     </Menu>
   ),
+});
+
+/** v2 DropdownMenu `md` items: 44px rows with 14px text. */
+export const MediumItems = meta.story({
+  render: () => <Demo itemSize="md" width={280} />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: /open menu/i }));
+    await waitFor(() => expect(screen.getByRole('menuitem', { name: /flag image/i })).toBeVisible());
+  },
 });

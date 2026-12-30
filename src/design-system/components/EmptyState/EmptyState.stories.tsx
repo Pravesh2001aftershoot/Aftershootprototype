@@ -8,5 +8,5 @@ const meta = preview.meta({
 });
 export const Default = meta.story({});
 export const WithAction = meta.story({
-  args: { icon: 'camera', title: 'Waiting for your first shot', body: 'Press your camera shutter or click Capture', action: <Button variant="primary" startIcon="camera">Capture</Button> },
+  args: { icon: 'camera', title: 'Waiting for your first shot', body: 'Press your camera shutter or click Capture', action: <Button variant="primary" prefixIcon="camera">Capture</Button> },
 });

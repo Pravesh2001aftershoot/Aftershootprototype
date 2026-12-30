@@ -14,7 +14,7 @@ const toggle = <T,>(arr: T[], v: T) => (arr.includes(v) ? arr.filter((x) => x !=
 
 function ClearLink({ onClick }: { onClick: () => void }) {
   return (
-    <ButtonBase onClick={onClick} sx={{ ...textStyle('label-11m'), color: t('ui-type-2'), textDecoration: 'underline', textUnderlineOffset: 3, textTransform: 'none', letterSpacing: 0 }}>
+    <ButtonBase onClick={onClick} sx={{ ...textStyle('11-m'), color: t('ui-type-2'), textDecoration: 'underline', textUnderlineOffset: 3, textTransform: 'none', letterSpacing: 0 }}>
       Clear
     </ButtonBase>
   );
@@ -59,12 +59,12 @@ function Tile({ selected, onClick, children, count, swatch }: { selected: boolea
         flexDirection: 'column', gap: space(4), py: space(8), borderRadius: radius('lg'),
         backgroundColor: selected ? t('ui-surface-3') : 'transparent',
         boxShadow: `inset 0 0 0 ${stroke(2)} ${selected ? t('ui-edge-4') : t('ui-edge-6')}`,
-        color: t('ui-type-1'), ...textStyle('label-11m'),
+        color: t('ui-type-1'), ...textStyle('11-m'),
         '&:hover': { backgroundColor: t('ui-surface-3') },
       }}
     >
       {swatch ? <Box sx={{ width: 16, height: 16, borderRadius: '50%', bgcolor: swatch, boxShadow: `inset 0 0 0 ${stroke(2)} ${t('ui-edge-5')}` }} /> : children}
-      <Box sx={{ color: t('ui-type-3'), ...textStyle('label-10m') }}>{count}</Box>
+      <Box sx={{ color: t('ui-type-3'), ...textStyle('10-m') }}>{count}</Box>
     </ButtonBase>
   );
 }
@@ -76,9 +76,9 @@ function CheckRow({ label, checked, onChange, count, trailing }: { label: ReactN
       sx={{ display: 'flex', alignItems: 'center', gap: space(8), minHeight: 28, px: space(8), borderRadius: radius('md'), cursor: 'pointer', '&:hover': { bgcolor: 'var(--c-menu-item-surface-hover)' } }}
     >
       <Checkbox checked={checked} onChange={onChange} />
-      <Box sx={{ flex: 1, ...textStyle('body-12r'), color: t('ui-type-1') }}>{label}</Box>
+      <Box sx={{ flex: 1, ...textStyle('12-r'), color: t('ui-type-1') }}>{label}</Box>
       {trailing}
-      {count != null && <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-3') }}>{count}</Box>}
+      {count != null && <Box sx={{ ...textStyle('12-r'), color: t('ui-type-3') }}>{count}</Box>}
     </Box>
   );
 }
@@ -169,13 +169,13 @@ export function FilterBar() {
             {people.slice(0, 3).map((x, i) => (
               <Box key={x} sx={{ ml: i ? '-6px' : 0 }}><PersonAvatar person={x} size={18} /></Box>
             ))}
-            {people.length > 3 && <Box sx={{ ml: space(4), ...textStyle('label-10m'), color: t('ui-type-3') }}>+{people.length - 3}</Box>}
+            {people.length > 3 && <Box sx={{ ml: space(4), ...textStyle('10-m'), color: t('ui-type-3') }}>+{people.length - 3}</Box>}
           </Box>
         }
       >
         <MenuHeading action={<ClearLink onClick={() => set({ people: [] })} />}>People</MenuHeading>
         {people.length === 0 ? (
-          <Box sx={{ p: space(12), ...textStyle('body-12r'), color: t('ui-type-3') }}>No people detected in this album.</Box>
+          <Box sx={{ p: space(12), ...textStyle('12-r'), color: t('ui-type-3') }}>No people detected in this album.</Box>
         ) : (
           <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(68px, 1fr))', gap: space(8), p: space(8), maxHeight: 348, overflowY: 'auto' }}>
             {people.map((x) => {
@@ -183,8 +183,8 @@ export function FilterBar() {
               return (
                 <ButtonBase key={x} onClick={() => set({ people: toggle(f.people, x) })} sx={{ flexDirection: 'column', gap: space(4), borderRadius: radius('lg'), p: space(4), '&:hover': { bgcolor: t('ui-surface-3') } }}>
                   <PersonAvatar person={x} size={52} selected={sel} />
-                  <Box sx={{ ...textStyle('label-11m'), color: sel ? t('ui-type-0') : t('ui-type-2') }}>{personName(x)}</Box>
-                  <Box sx={{ ...textStyle('label-10m'), color: t('ui-type-3') }}>{count({ people: [x], peopleMode: 'any' }, { people: true })}</Box>
+                  <Box sx={{ ...textStyle('11-m'), color: sel ? t('ui-type-0') : t('ui-type-2') }}>{personName(x)}</Box>
+                  <Box sx={{ ...textStyle('10-m'), color: t('ui-type-3') }}>{count({ people: [x], peopleMode: 'any' }, { people: true })}</Box>
                 </ButtonBase>
               );
             })}

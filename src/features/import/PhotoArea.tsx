@@ -73,7 +73,7 @@ export function PhotoArea() {
               onKeyDown={(e) => (e.key === ' ' || e.key === 'Enter') && (e.preventDefault(), onItem(p, e))}
               sx={{
                 display: 'grid', gridTemplateColumns: { xs: '24px 1fr 80px', sm: '24px 1fr 140px 80px' }, alignItems: 'center', height: 32, px: space(10), gap: space(8),
-                ...textStyle('body-12r'), color: sel ? t('ui-type-1') : t('ui-type-3'), cursor: 'default', userSelect: 'none',
+                ...textStyle('12-r'), color: sel ? t('ui-type-1') : t('ui-type-3'), cursor: 'default', userSelect: 'none',
                 '&:hover': { backgroundColor: t('ui-surface-transparent--overlay2') },
               }}
             >
@@ -118,8 +118,8 @@ export function PhotoArea() {
                 <Icon name="caret-down" size="m" style={{ transform: collapsed ? 'rotate(-90deg)' : 'none', transition: 'transform .15s' }} />
               </ButtonBase>
               <Checkbox checked={sel === g.photos.length} indeterminate={sel > 0 && sel < g.photos.length} onChange={(v) => setSelected(g.photos.map((p) => p.id), v)} ariaLabel={`Select all in ${g.title}`} />
-              <Box sx={{ flex: 1, minWidth: 0, ...textStyle('label-12m'), color: t('ui-type-1'), overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{g.title}</Box>
-              <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-3'), whiteSpace: 'nowrap' }}>{sel} / {g.photos.length} photos</Box>
+              <Box sx={{ flex: 1, minWidth: 0, ...textStyle('12-m'), color: t('ui-type-1'), overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{g.title}</Box>
+              <Box sx={{ ...textStyle('12-r'), color: t('ui-type-3'), whiteSpace: 'nowrap' }}>{sel} / {g.photos.length} photos</Box>
             </Box>
             {!collapsed && body(g.photos)}
           </Box>

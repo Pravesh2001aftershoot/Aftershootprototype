@@ -38,10 +38,10 @@ export function CreateAlbumDialog() {
     <Dialog
       open={open && !!session}
       onClose={close}
-      width="compact"
-      title={<Box component="span" sx={{ display: 'inline-flex', alignItems: 'baseline', gap: space(8) }}>Create Album <Text variant="body-13r" color="ui-type-3">{plural(count, 'photo')}</Text></Box>}
+      size="sm"
+      title={<Box component="span" sx={{ display: 'inline-flex', alignItems: 'baseline', gap: space(8) }}>Create Album <Text variant="13-r" color="tertiary">{plural(count, 'photo')}</Text></Box>}
       footer={
-        <Button variant="primary" size={32} disabled={!genre || !mode} onClick={() => genre && mode && finish(genre, mode)}>
+        <Button variant="primary" size="md" disabled={!genre || !mode} onClick={() => genre && mode && finish(genre, mode)}>
           Create Album
         </Button>
       }
@@ -50,14 +50,14 @@ export function CreateAlbumDialog() {
         <Select<Genre>
           label="Genre"
           fullWidth
-          size={32}
+          size="md"
           placeholder="Select a genre"
           value={genre}
           onChange={setGenre}
           options={GENRES.map((g) => ({ value: g.value, label: g.label, icon: g.icon }))}
         />
         <Box>
-          <Text variant="label-12m" color="ui-type-2" component="div" sx={{ mb: space(8) }}>What do you want to do</Text>
+          <Text variant="12-m" color="secondary" component="div" sx={{ mb: space(8) }}>What do you want to do</Text>
           <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(4, 1fr)' }, gap: space(8) }}>
             {MODES.map((m) => (
               <Box key={m.value} sx={{ height: 92, display: 'flex' }}>
@@ -67,7 +67,7 @@ export function CreateAlbumDialog() {
           </Box>
         </Box>
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: space(10) }}>
-          <Text variant="label-12m" color="ui-type-2">Auto Flag photos that are:</Text>
+          <Text variant="12-m" color="secondary">Auto Flag photos that are:</Text>
           <Switch checked={rated} onChange={setRated} label="Rated" labelPlacement="start" />
           <Switch checked={locked} onChange={setLocked} label="Locked" labelPlacement="start" />
         </Box>

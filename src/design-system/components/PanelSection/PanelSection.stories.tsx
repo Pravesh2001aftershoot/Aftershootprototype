@@ -9,7 +9,7 @@ const meta = preview.meta({
   component: PanelSection,
   args: {
     title: 'Light',
-    children: <Text color="ui-type-2">Exposure, Contrast, Highlights, Shadows…</Text>,
+    children: <Text color="secondary">Exposure, Contrast, Highlights, Shadows…</Text>,
     actions: (
       <>
         <IconButton icon="eye" label="Toggle visibility" />
@@ -27,4 +27,4 @@ export const Open = meta.story({
   },
 });
 export const Collapsed = meta.story({ args: { defaultOpen: false } });
-export const WithAdornment = meta.story({ args: { title: 'Subject Sync', adornment: <Tag tone="info" size={16}>New</Tag>, actions: undefined } });
+export const WithAdornment = meta.story({ args: { title: 'Subject Sync', adornment: <Tag variant="info" backgroundStyle="color" size="xs">New</Tag>, actions: undefined } });

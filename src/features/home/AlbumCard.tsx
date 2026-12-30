@@ -35,33 +35,33 @@ export function AlbumCard({ name, cover, count, state, progress, onOpen }: Album
         ) : (
           <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: space(6), color: t('ui-type-3') }}>
             <Icon name="image" size="xl" />
-            <Text variant="label-12m" color="ui-type-3">Add Photos</Text>
+            <Text variant="12-m" color="tertiary">Add Photos</Text>
           </Box>
         )}
         <Box sx={{ position: 'absolute', top: space(8), left: space(8) }}>
-          <Tag tone="count" icon="images">{count}</Tag>
+          <Tag prefixIcon="images">{count}</Tag>
         </Box>
         {ingesting && (
           <Box sx={{ position: 'absolute', inset: 0, backgroundColor: t('ui-surface-transparent--overlay0'), display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: space(12) }}>
             <Spinner size={48} />
-            <Text variant="label-12m" color="ui-type-1">Ingesting in progress</Text>
+            <Text variant="12-m" color="primary">Ingesting in progress</Text>
           </Box>
         )}
       </ButtonBase>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: space(8), minWidth: 0 }}>
-        <Text variant="label-13m" color="ui-type-1" truncate sx={{ flex: 1 }} title={name}>{name}</Text>
+        <Text variant="13-m" color="primary" truncate sx={{ flex: 1 }} title={name}>{name}</Text>
         {ingesting ? (
-          <Text variant="body-12r" color="ui-type-2" sx={{ fontVariantNumeric: 'tabular-nums' }}>
+          <Text variant="12-r" color="secondary" sx={{ fontVariantNumeric: 'tabular-nums' }}>
             {progress ? `${progress.done} / ${progress.total}` : ''}
           </Text>
         ) : state === 'continue' ? (
-          <Button size={24} variant="secondary" onClick={onOpen}>Continue</Button>
+          <Button size="xs" variant="secondary" onClick={onOpen}>Continue</Button>
         ) : (
           <Box sx={{ display: 'inline-flex', borderRadius: radius('lg'), overflow: 'hidden', gap: '1px', backgroundColor: c('c-divider') }}>
-            <Button size={24} variant="secondary" onClick={onOpen} sx={{ borderRadius: 0 }}>{LABEL[state]}</Button>
+            <Button size="xs" variant="secondary" onClick={onOpen} sx={{ borderRadius: 0 }}>{LABEL[state]}</Button>
             <ButtonBase
               aria-label="More actions"
-              sx={{ width: 22, backgroundColor: c('c-button-secondary-surface'), color: c('c-button-secondary-type'), ...textStyle('label-12m'), '&:hover': { backgroundColor: c('c-button-secondary-surface-hover') } }}
+              sx={{ width: 22, backgroundColor: c('c-button-secondary-surface'), color: c('c-button-secondary-type'), ...textStyle('12-m'), '&:hover': { backgroundColor: c('c-button-secondary-surface-hover') } }}
             >
               <Icon name="caret-down" size="m" />
             </ButtonBase>

@@ -124,7 +124,7 @@ export function KeyFacesGrid({ photo, onFaceClick, onFaceHover, defaultColumns =
                   </Box>
                 )}
                 {cols <= 2 && (
-                  <Box sx={{ position: 'absolute', right: space(6), bottom: space(4), ...textStyle('label-10m'), color: t('ui-type-white'), textShadow: '0 1px 2px rgba(0,0,0,.6)' }}>
+                  <Box sx={{ position: 'absolute', right: space(6), bottom: space(4), ...textStyle('10-m'), color: t('ui-type-white'), textShadow: '0 1px 2px rgba(0,0,0,.6)' }}>
                     {personName(f.person)}
                   </Box>
                 )}

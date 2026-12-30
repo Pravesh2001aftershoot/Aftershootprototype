@@ -1,7 +1,7 @@
 import {
   Box, ButtonBase, Divider, Menu as MuiMenu, type MenuProps as MuiMenuProps, type PopoverPosition,
 } from '@mui/material';
-import { useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useRef, useState, type ReactNode } from 'react';
 import { c, radius, space, textStyle } from '../../tokens';
 import { Icon, type IconName } from '../Icon/Icon';
 import { Kbd } from '../Kbd/Kbd';
@@ -16,11 +16,17 @@ export interface MenuProps extends Omit<MuiMenuProps, 'open'> {
   align?: 'left' | 'right';
   paperSx?: object;
   onListMouseLeave?: () => void;
+  /** v2 DropdownMenu item size: sm (32px rows, 12px text) · md (44px rows, 14px text). */
+  itemSize?: MenuItemSize;
 }
 
-/** Portalled menu. Flips when there's no room, closes on outside click / Escape. */
-export function Menu({ width = 240, position, align = 'right', children, paperSx, onListMouseLeave, ...rest }: MenuProps) {
+export type MenuItemSize = 'sm' | 'md';
+const ItemSizeContext = createContext<MenuItemSize>('sm');
+
+/** Portalled menu (Aftershoot DS v2 DropdownMenu). Flips when there's no room, closes on outside click / Escape. */
+export function Menu({ width = 240, position, align = 'right', children, paperSx, onListMouseLeave, itemSize = 'sm', ...rest }: MenuProps) {
   return (
+    <ItemSizeContext.Provider value={itemSize}>
     <MuiMenu
       anchorReference={position ? 'anchorPosition' : 'anchorEl'}
       anchorPosition={position ?? undefined}
@@ -36,6 +42,7 @@ export function Menu({ width = 240, position, align = 'right', children, paperSx
     >
       {children}
     </MuiMenu>
+    </ItemSizeContext.Provider>
   );
 }
 
@@ -66,6 +73,7 @@ export function MenuItem({
 }: MenuItemProps) {
   const ref = useRef<HTMLButtonElement>(null);
   const [subOpen, setSubOpen] = useState(false);
+  const md = useContext(ItemSizeContext) === 'md';
   return (
     <>
       <ButtonBase
@@ -81,24 +89,30 @@ export function MenuItem({
         }}
         sx={{
           width: '100%',
-          minHeight: 28,
+          minHeight: md ? 44 : 32,
           px: space(8),
+          py: space(md ? 12 : 8),
           gap: space(8),
           justifyContent: 'flex-start',
           borderRadius: radius('md'),
           color: negative ? c('c-menu-item-type-negative') : c('c-menu-item-type'),
           backgroundColor: selected || subOpen ? c('c-menu-item-surface-hover') : 'transparent',
-          ...textStyle('body-12r'),
+          ...textStyle(md ? '14-r' : '12-r'),
           textAlign: 'left',
-          '&:hover': { backgroundColor: c('c-menu-item-surface-hover') },
-          '&.Mui-disabled': { opacity: 0.45 },
+          '& .ds-icon': { color: negative ? undefined : c('c-menu-item-icon') },
+          '&:hover': {
+            backgroundColor: c('c-menu-item-surface-hover'),
+            color: negative ? c('c-menu-item-type-negative') : c('c-menu-item-type-hover'),
+            '& .ds-icon': { color: negative ? undefined : c('c-menu-item-icon-hover') },
+          },
+          '&.Mui-disabled': { color: c('c-menu-item-type-disable'), '& .ds-icon': { color: c('c-menu-item-icon-disable') } },
         }}
       >
         {checkable && <Icon name="check" size="m" style={{ visibility: checked ? 'visible' : 'hidden' }} />}
         {leading}
         {icon && <Icon name={icon} size="m" />}
         <Box component="span" sx={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{label}</Box>
-        {meta != null && <Box component="span" sx={{ color: c('c-menu-heading-type') }}>{meta}</Box>}
+        {meta != null && <Box component="span" sx={{ color: c('c-menu-item-meta') }}>{meta}</Box>}
         {shortcut && <Kbd>{shortcut}</Kbd>}
         {submenu && <Icon name="caret-right" size="m" />}
       </ButtonBase>
@@ -126,7 +140,7 @@ export function MenuItem({
 /** Uppercase section heading inside a menu, with optional action (e.g. "Clear"). */
 export function MenuHeading({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
-    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: space(8), pt: space(8), pb: space(4), color: c('c-menu-heading-type'), ...textStyle('subheading-11sb') }}>
+    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: space(8), pt: space(8), pb: space(4), color: c('c-menu-heading-type'), ...textStyle('11-sb', { uppercase: true }) }}>
       <span>{children}</span>
       {action}
     </Box>

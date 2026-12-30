@@ -20,10 +20,9 @@ export function Spinner({ size = 16, color = c('c-spinner'), label = 'Loading' }
         height: size,
         borderRadius: '50%',
         border: `${Math.max(1.5, size / 12)}px solid ${color}`,
-        borderTopColor: 'transparent',
+        borderTopColor: c('c-spinner-track'),
         animation: 'ds-spin .8s linear infinite',
         flexShrink: 0,
-        opacity: 0.9,
       }}
     />
   );

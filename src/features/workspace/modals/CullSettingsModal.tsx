@@ -11,9 +11,9 @@ function ScaleSlider({ label, value, onChange, words }: { label: string; value: 
   const idx = value < 33 ? 0 : value > 66 ? 2 : 1;
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: space(8) }}>
-      <Box sx={{ ...textStyle('label-12m'), color: t('ui-type-1') }}>{label}</Box>
+      <Box sx={{ ...textStyle('12-m'), color: t('ui-type-1') }}>{label}</Box>
       <Slider value={value} onChange={onChange} accent aria-label={label} />
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', ...textStyle('subheading-11sb') }}>
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', ...textStyle('11-sb', { uppercase: true }) }}>
         {words.map((w, i) => (
           <Box key={w} component="span" sx={{ color: i === idx ? t('ui-type-0') : t('ui-type-3') }}>{w}</Box>
         ))}
@@ -31,12 +31,12 @@ function ModeCard({ kicker, title, body, cta, primary, recommended, onClick, art
         <Icon name={art} size="xl" />
       </Box>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: space(8) }}>
-        <Box sx={{ ...textStyle('subheading-11sb'), color: t('ui-type-3') }}>{kicker}</Box>
-        {recommended && <Tag size={16} tone="success">Recommended</Tag>}
+        <Box sx={{ ...textStyle('11-sb', { uppercase: true }), color: t('ui-type-3') }}>{kicker}</Box>
+        {recommended && <Tag size="xs" variant="success" backgroundStyle="color">Recommended</Tag>}
       </Box>
-      <Box sx={{ ...textStyle('heading-14sb'), color: t('ui-type-0') }}>{title}</Box>
-      <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-2'), flex: 1 }}>{body}</Box>
-      <Button variant={primary ? 'primary' : 'secondary'} size={32} fullWidth onClick={onClick}>{cta}</Button>
+      <Box sx={{ ...textStyle('14-sb'), color: t('ui-type-0') }}>{title}</Box>
+      <Box sx={{ ...textStyle('12-r'), color: t('ui-type-2'), flex: 1 }}>{body}</Box>
+      <Button variant={primary ? 'primary' : 'secondary'} size="md" fullWidth onClick={onClick}>{cta}</Button>
     </Box>
   );
 }
@@ -66,7 +66,7 @@ export function CullSettingsModal() {
 
   if (step === 'choose') {
     return (
-      <Dialog open={open} onClose={onClose} title="Choose how to cull" width={640} escapeCloses={false}>
+      <Dialog open={open} onClose={onClose} title="Choose how to cull" size="md" closeOnEscape={false}>
         <Box sx={{ display: 'flex', flexDirection: { xs: 'column', sm: 'row' }, gap: space(12) }}>
           <ModeCard
             kicker="AI Assisted Cull"
@@ -101,8 +101,8 @@ export function CullSettingsModal() {
       onClose={onClose}
       onBack={() => setStep('choose')}
       title={automated ? 'AI Automated Cull Settings' : 'AI Assisted Cull Preferences'}
-      width={440}
-      escapeCloses={false}
+      size="xs"
+      closeOnEscape={false}
       footer={<Button variant="primary" onClick={() => startCull(step)}>{automated ? 'Start Culling' : 'Start Cull'}</Button>}
     >
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: space(20) }}>
@@ -115,15 +115,15 @@ export function CullSettingsModal() {
         />
         {automated && (
           <Box>
-            <ButtonBase onClick={() => setCustomise((v) => !v)} sx={{ gap: space(4), ...textStyle('label-12m'), color: t('ui-type-1') }}>
+            <ButtonBase onClick={() => setCustomise((v) => !v)} sx={{ gap: space(4), ...textStyle('12-m'), color: t('ui-type-1') }}>
               <Icon name="caret-down" size="m" style={{ transform: customise ? 'none' : 'rotate(-90deg)', transition: 'transform .2s' }} />
               Customise
             </ButtonBase>
             <Collapse in={customise}>
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: space(12), pt: space(12) }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-2') }}>Stars & Colors</Box>
-                  <Button variant="ghost" size={24} endIcon="caret-right">Update</Button>
+                  <Box sx={{ ...textStyle('12-r'), color: t('ui-type-2') }}>Stars & Colors</Box>
+                  <Button variant="text" size="xs" suffixIcon="caret-right">Update</Button>
                 </Box>
                 <Switch checked={xmp} onChange={setXmp} label="Overwrite image ratings XMP" labelPlacement="start" />
               </Box>

@@ -16,15 +16,15 @@ export function ObjectRemovalPanel() {
   return (
     <Box>
       <PanelSection title="Manual Patch">
-        <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-3') }}>Click on the photo to remove an object.</Box>
-        <Box sx={{ display: 'grid', gridTemplateColumns: '96px 1fr 40px', alignItems: 'center', columnGap: space(10), ...textStyle('body-12r'), color: t('ui-type-3') }}>
+        <Box sx={{ ...textStyle('12-r'), color: t('ui-type-3') }}>Click on the photo to remove an object.</Box>
+        <Box sx={{ display: 'grid', gridTemplateColumns: '96px 1fr 40px', alignItems: 'center', columnGap: space(10), ...textStyle('12-r'), color: t('ui-type-3') }}>
           <span>Brush Size</span>
           <Slider value={brush} min={5} max={200} onChange={setBrush} aria-label="Brush size" />
           <Box sx={{ textAlign: 'right' }}>{brush}</Box>
         </Box>
-        <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-2') }}>{patches} patch{patches === 1 ? '' : 'es'} on this photo</Box>
+        <Box sx={{ ...textStyle('12-r'), color: t('ui-type-2') }}>{patches} patch{patches === 1 ? '' : 'es'} on this photo</Box>
       </PanelSection>
-      <PanelSection title="Auto Remove Distractions" adornment={<Tag size={16} tone="warning">Beta</Tag>} last>
+      <PanelSection title="Auto Remove Distractions" adornment={<Tag size="xs" variant="warning" backgroundStyle="color">Beta</Tag>} last>
         {TYPES.map(([k, l]) => {
           const found = hash(`${id}:${k}`) % 4;
           return (
@@ -35,7 +35,7 @@ export function ObjectRemovalPanel() {
                 disabled={!found}
                 onChange={(v) => setEdit([id], `removal:${k}`, v ? 1 : undefined, `Remove : ${l}`)}
               />
-              <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-3') }}>{found || '–'}</Box>
+              <Box sx={{ ...textStyle('12-r'), color: t('ui-type-3') }}>{found || '–'}</Box>
             </Box>
           );
         })}

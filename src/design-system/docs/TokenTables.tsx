@@ -6,7 +6,7 @@ import { Box } from '@mui/material';
 import type { ReactNode } from 'react';
 import { DesignSystemProvider } from '../theme/DesignSystemProvider';
 import {
-  l0, l1Components, l1Themes, resolveSemantic, textStyle,
+  l0, l1ComponentThemeOverrides, l1Components, l1Themes, resolveSemantic, textStyle,
   type L0Token, type L1Token, type TextStyleName,
 } from '../tokens';
 
@@ -48,7 +48,7 @@ export function ColorScales() {
     <Frame>
       {[...hues.entries()].map(([hue, list]) => (
         <Box key={hue} sx={{ mb: 2 }}>
-          <Box sx={{ ...textStyle('subheading-11sb'), color: 'var(--ui-type-2)', mb: 1 }}>{hue}</Box>
+          <Box sx={{ ...textStyle('11-sb', { uppercase: true }), color: 'var(--ui-type-2)', mb: 1 }}>{hue}</Box>
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
             {list.map(([k, v]) => (
               <Box key={k} sx={{ width: 84 }} title={`--${k}: ${v}`}>
@@ -94,7 +94,7 @@ export function SemanticTable() {
   };
   return (
     <Frame>
-      <Box sx={{ display: 'grid', gridTemplateColumns: 'minmax(260px,1fr) 1fr 1fr', gap: 1, ...textStyle('subheading-11sb'), color: 'var(--ui-type-3)', mb: 1 }}>
+      <Box sx={{ display: 'grid', gridTemplateColumns: 'minmax(260px,1fr) 1fr 1fr', gap: 1, ...textStyle('11-sb', { uppercase: true }), color: 'var(--ui-type-3)', mb: 1 }}>
         <span>Token</span><span>Dark</span><span>Light</span>
       </Box>
       {keys.map((k) => (
@@ -128,7 +128,7 @@ export function ComponentTable() {
     <Frame>
       {[...groups.entries()].map(([g, rows]) => (
         <Box key={g} sx={{ mb: 2 }}>
-          <Box sx={{ ...textStyle('subheading-11sb'), color: 'var(--ui-type-2)', mb: 1 }}>{g}</Box>
+          <Box sx={{ ...textStyle('11-sb', { uppercase: true }), color: 'var(--ui-type-2)', mb: 1 }}>{g}</Box>
           {rows.map(([k, ref]) => (
             <Box key={k} sx={{ display: 'grid', gridTemplateColumns: '40px minmax(280px,1fr) 1fr', gap: 1, alignItems: 'center', py: 0.5, borderTop: '1px solid var(--ui-edge-6)' }}>
               {ref.includes('rounded') ? <Box sx={{ width: 28, height: 20, borderRadius: `var(--${k})`, background: 'var(--ui-surface-3)' }} /> : <Swatch color={`var(--${k})`} />}
@@ -142,11 +142,33 @@ export function ComponentTable() {
   );
 }
 
+const refName = (r: unknown) =>
+  typeof r === 'string' ? r : r && typeof r === 'object' && 'l1' in r ? `--${(r as { l1: string }).l1}` : `--${(r as { l0: string }).l0}`;
+
+/** Component tokens that point at a different L1 token in the light theme (handover §5 "theme mapping"). */
+export function ThemeMappingTable() {
+  const rows = Object.entries(l1ComponentThemeOverrides.light);
+  return (
+    <Frame>
+      <Box sx={{ display: 'grid', gridTemplateColumns: 'minmax(240px,1fr) 1fr 1fr', gap: 1, ...mono, color: 'var(--ui-type-3)', pb: 0.5 }}>
+        <span>Component token</span><span>Dark (base)</span><span>Light</span>
+      </Box>
+      {rows.map(([k, r]) => (
+        <Box key={k} sx={{ display: 'grid', gridTemplateColumns: 'minmax(240px,1fr) 1fr 1fr', gap: 1, py: 0.5, borderTop: '1px solid var(--ui-edge-6)', ...mono }}>
+          <span>--{k}</span>
+          <span>{refName(l1Components[k as keyof typeof l1Components])}</span>
+          <span>{refName(r)}</span>
+        </Box>
+      ))}
+    </Frame>
+  );
+}
+
 const STYLES: TextStyleName[] = [
-  'heading-48sb', 'heading-36sb', 'heading-30sb', 'heading-20sb', 'heading-16sb', 'heading-14sb', 'heading-13sb',
-  'body-16r', 'body-14r', 'body-13r', 'body-12r',
-  'label-14m', 'label-13m', 'label-12m', 'label-11m', 'label-10m',
-  'subheading-12sb', 'subheading-11sb',
+  '48-sb', '36-sb', '30-sb', '20-sb', '16-sb', '14-sb', '13-sb',
+  '16-r', '14-r', '13-r', '12-r',
+  '14-m', '13-m', '12-m', '11-m', '10-m',
+  '12-sb', '11-sb', '10-sb',
 ];
 
 /** Each named text style rendered with its token name. */

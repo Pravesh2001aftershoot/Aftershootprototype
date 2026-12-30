@@ -47,7 +47,7 @@ export function LoupeView() {
           icon="camera"
           title="Waiting for your first shot"
           body="Press your camera shutter or click Capture"
-          action={<Button variant="primary" size={32} startIcon="aperture" onClick={capture}>Capture</Button>}
+          action={<Button variant="primary" size="md" prefixIcon="aperture" onClick={capture}>Capture</Button>}
         />
       </Box>
     );

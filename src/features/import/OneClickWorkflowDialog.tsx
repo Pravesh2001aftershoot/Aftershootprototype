@@ -32,20 +32,20 @@ export function OneClickWorkflowDialog() {
     <Dialog
       open={open}
       onClose={close}
-      width="compact"
+      size="sm"
       title={<Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: space(8) }}><Icon name="lightning" size="l" filled color={t('ui-brand-gradient-start')} />One Click Workflow</Box>}
       subtitle="Cull, edit, retouch and export the whole album in one go."
       footer={
         <>
-          <Button variant="secondary" size={32} onClick={close}>Cancel</Button>
-          <Button variant="primary" size={32} startIcon="play" disabled={!anyOn} onClick={() => { close(); showToast('One Click started'); }}>
+          <Button variant="secondary" size="md" onClick={close}>Cancel</Button>
+          <Button variant="primary" size="md" prefixIcon="play" disabled={!anyOn} onClick={() => { close(); showToast('One Click started'); }}>
             Start Now
           </Button>
         </>
       }
     >
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: space(12), pt: space(4) }}>
-        <Select<Genre> label="Genre" fullWidth size={32} value={genre} onChange={setGenre} options={GENRES.map((g) => ({ value: g.value, label: g.label, icon: g.icon }))} />
+        <Select<Genre> label="Genre" fullWidth size="md" value={genre} onChange={setGenre} options={GENRES.map((g) => ({ value: g.value, label: g.label, icon: g.icon }))} />
         <Box sx={{ border: `${stroke(2)} solid ${c('c-divider')}`, borderRadius: radius('xl'), overflow: 'hidden' }}>
           {STEPS.map((s, i) => (
             <Box
@@ -59,8 +59,8 @@ export function OneClickWorkflowDialog() {
                 <Icon name={s.icon} size="m" />
               </Box>
               <Box sx={{ flex: 1, minWidth: 0 }}>
-                <Text variant="label-13m" color="ui-type-0" component="div">{s.key}</Text>
-                <Text variant="body-12r" color="ui-type-3" component="div" truncate>{s.summary}</Text>
+                <Text variant="13-m" color="full" component="div">{s.key}</Text>
+                <Text variant="12-r" color="tertiary" component="div" truncate>{s.summary}</Text>
               </Box>
               <IconButton icon="pencil-simple" label={`${s.key} settings`} onClick={() => showToast(`Opens ${s.key} settings`)} />
               <Switch checked={!!on[s.key]} onChange={(v) => setOn({ ...on, [s.key]: v })} ariaLabel={`${s.key} step`} />

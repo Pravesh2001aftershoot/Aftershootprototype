@@ -55,7 +55,7 @@ function SyncResetFooter({ tool }: { tool: LoupeTool }) {
   const showPaste = !!clipboard && others.length === 0;
 
   const pill = {
-    height: 32, px: space(12), gap: space(6), bgcolor: t('ui-surface-3'), color: t('ui-type-1'), ...textStyle('label-12m'),
+    height: 32, px: space(12), gap: space(6), bgcolor: t('ui-surface-3'), color: t('ui-type-1'), ...textStyle('12-m'),
     '&:hover': { bgcolor: t('ui-surface-secondary--default--hover') }, '&.Mui-disabled': { color: t('ui-type-4') },
   } as const;
 

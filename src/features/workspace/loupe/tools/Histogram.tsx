@@ -58,7 +58,7 @@ export function Histogram({ photo, edits }: { photo: Photo | undefined; edits: E
   const m = photo ? metaFor(photo) : null;
   return (
     <Box sx={{ borderBottom: `var(--ui-stroke-2) solid ${c('c-divider')}`, pb: space(8) }}>
-      <ButtonBase onClick={() => setOpen(!open)} sx={{ width: '100%', height: 39, justifyContent: 'flex-start', gap: space(4), color: c('c-panel-section-title'), ...textStyle('subheading-11sb') }}>
+      <ButtonBase onClick={() => setOpen(!open)} sx={{ width: '100%', height: 39, justifyContent: 'flex-start', gap: space(4), color: c('c-panel-section-title'), ...textStyle('11-sb', { uppercase: true }) }}>
         <Icon name="caret-down" size="m" style={{ transform: open ? 'none' : 'rotate(-90deg)', transition: 'transform .2s' }} />
         Histogram
       </ButtonBase>
@@ -67,7 +67,7 @@ export function Histogram({ photo, edits }: { photo: Photo | undefined; edits: E
           <canvas ref={ref} style={{ width: '100%', height: '100%', display: 'block' }} />
         </Box>
         {m && (
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: space(6), ...textStyle('body-12r'), color: t('ui-type-3') }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', mt: space(6), ...textStyle('12-r'), color: t('ui-type-3') }}>
             <span>{m.iso}</span><span>{m.focal}</span><span>{m.aperture}</span><span>{m.shutter}</span>
           </Box>
         )}

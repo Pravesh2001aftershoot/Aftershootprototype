@@ -19,17 +19,17 @@ export interface EditableNameProps {
 
 /** Album name shown as text with a pencil; click to edit in place, Enter or blur to finish. */
 export function EditableName({
-  value, onChange, readOnly, startEditing, placeholder = 'Enter Album Name', emptyLabel = 'Untitled Album', maxLength, maxWidth = 300, inputWidth = 300, variant = 'heading-16sb',
+  value, onChange, readOnly, startEditing, placeholder = 'Enter Album Name', emptyLabel = 'Untitled Album', maxLength, maxWidth = 300, inputWidth = 300, variant = '16-sb',
 }: EditableNameProps) {
   const [editing, setEditing] = useState(!!startEditing && !readOnly);
   if (editing) {
     return (
       <Box sx={{ width: inputWidth, maxWidth: '100%' }}>
         <TextField
-          appearance="underlined"
+          variant="underlined"
           autoFocus
           fullWidth
-          size={32}
+          size="md"
           value={value}
           placeholder={placeholder}
           inputProps={{ maxLength, 'aria-label': 'Album name' }}
