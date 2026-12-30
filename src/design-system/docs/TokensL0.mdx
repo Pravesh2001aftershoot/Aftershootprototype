@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ColorScales, PrimitiveTable } from './TokenTables';
+
+<Meta title="Foundations/L0 Primitives" />
+
+# L0: Primitive tokens
+
+Raw values, the source of truth for every value in the system. Defined in `src/design-system/tokens/l0.ts`.
+Use them directly **only** for decoration or status that has no semantic mapping.
+
+## Colour
+
+<ColorScales />
+
+## Spacing
+
+<PrimitiveTable prefix="ui-spacing-" preview="spacing" />
+
+## Radius
+
+<PrimitiveTable prefix="ui-rounded-" preview="radius" />
+
+## Stroke
+
+<PrimitiveTable prefix="ui-stroke-" preview="stroke" />
+
+## Font size
+
+<PrimitiveTable prefix="ui-font-size-" preview="text" />

@@ -1,0 +1,12 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ComponentTable } from './TokenTables';
+
+<Meta title="Foundations/L1 Component Tokens" />
+
+# L1: Component tokens
+
+One token per visual decision of each component (`c-{component}-{variant}-{part}-{state}`), pointing at an L1 semantic token.
+Components read only these for colour, so re-skinning a component never touches its code. Defined in `src/design-system/tokens/l1.components.ts`.
+Swatches below are live CSS variables rendered in the dark theme.
+
+<ComponentTable />
