@@ -21,15 +21,15 @@ export const BUNDLED_ALBUMS: Album[] = [
 ];
 
 export const GENRES = [
-  { value: 'weddings', label: 'Weddings', icon: 'favorite' },
+  { value: 'weddings', label: 'Weddings', icon: 'heart' },
   { value: 'engagements', label: 'Engagements', icon: 'diamond' },
-  { value: 'portraits', label: 'Portraits & Headshots', icon: 'portrait' },
-  { value: 'family', label: 'Family Portraits', icon: 'family_restroom' },
-  { value: 'school-portrait', label: 'School Portrait', icon: 'school' },
-  { value: 'newborn', label: 'Newborn Photography', icon: 'child_care' },
-  { value: 'sports', label: 'Sports Photography', icon: 'sports_soccer' },
-  { value: 'school-events', label: 'School Events', icon: 'celebration' },
-  { value: 'boudoir', label: 'Boudoir Photography', icon: 'spa' },
-  { value: 'other', label: 'Other', icon: 'more_horiz' },
+  { value: 'portraits', label: 'Portraits & Headshots', icon: 'user-square' },
+  { value: 'family', label: 'Family Portraits', icon: 'users-three' },
+  { value: 'school-portrait', label: 'School Portrait', icon: 'graduation-cap' },
+  { value: 'newborn', label: 'Newborn Photography', icon: 'baby' },
+  { value: 'sports', label: 'Sports Photography', icon: 'soccer-ball' },
+  { value: 'school-events', label: 'School Events', icon: 'confetti' },
+  { value: 'boudoir', label: 'Boudoir Photography', icon: 'flower-lotus' },
+  { value: 'other', label: 'Other', icon: 'dots-three' },
 ] as const;
 export type Genre = (typeof GENRES)[number]['value'];

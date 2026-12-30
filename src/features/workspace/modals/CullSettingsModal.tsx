@@ -1,7 +1,7 @@
 import { Box, ButtonBase, Collapse } from '@mui/material';
 import { useEffect, useState } from 'react';
 import {
-  Button, Checkbox, Dialog, Icon, radius, Select, Slider, space, stroke, Switch, t, Tag, textStyle,
+  Button, Checkbox, Dialog, Icon, radius, Select, Slider, space, stroke, Switch, t, Tag, textStyle, type IconName,
 } from '../../../design-system';
 import { useWorkspaceStore, type CullMode } from '../../../app/store/useWorkspaceStore';
 
@@ -23,7 +23,7 @@ function ScaleSlider({ label, value, onChange, words }: { label: string; value: 
 }
 
 function ModeCard({ kicker, title, body, cta, primary, recommended, onClick, art }: {
-  kicker: string; title: string; body: string; cta: string; primary?: boolean; recommended?: boolean; onClick: () => void; art: string;
+  kicker: string; title: string; body: string; cta: string; primary?: boolean; recommended?: boolean; onClick: () => void; art: IconName;
 }) {
   return (
     <Box sx={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: space(10), p: space(16), borderRadius: radius('xl'), bgcolor: t('ui-surface-2'), border: `${stroke(2)} solid ${t('ui-edge-6')}` }}>
@@ -73,7 +73,7 @@ export function CullSettingsModal() {
             title="You Make Selections With AI Assistance"
             body="Aftershoot identifies Key Faces and groups duplicates, while you make the selections yourself."
             cta="Start AI Assisted Cull"
-            art="group_work"
+            art="circles-three-plus"
             onClick={() => pick('assisted')}
           />
           <ModeCard
@@ -83,7 +83,7 @@ export function CullSettingsModal() {
             title="AI Selects Your Best Shots"
             body="Aftershoot filters blurs, closed eyes, and duplicates, then rates images so you can review and select them faster."
             cta="Start AI Automated Cull"
-            art="auto_awesome"
+            art="sparkle"
             onClick={() => pick('automated')}
           />
         </Box>
@@ -116,14 +116,14 @@ export function CullSettingsModal() {
         {automated && (
           <Box>
             <ButtonBase onClick={() => setCustomise((v) => !v)} sx={{ gap: space(4), ...textStyle('label-12m'), color: t('ui-type-1') }}>
-              <Icon name="keyboard_arrow_down" size="md" style={{ transform: customise ? 'none' : 'rotate(-90deg)', transition: 'transform .2s' }} />
+              <Icon name="caret-down" size="m" style={{ transform: customise ? 'none' : 'rotate(-90deg)', transition: 'transform .2s' }} />
               Customise
             </ButtonBase>
             <Collapse in={customise}>
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: space(12), pt: space(12) }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-2') }}>Stars & Colors</Box>
-                  <Button variant="ghost" size={24} endIcon="chevron_right">Update</Button>
+                  <Button variant="ghost" size={24} endIcon="caret-right">Update</Button>
                 </Box>
                 <Switch checked={xmp} onChange={setXmp} label="Overwrite image ratings XMP" labelPlacement="start" />
               </Box>

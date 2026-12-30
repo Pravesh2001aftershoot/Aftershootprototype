@@ -6,9 +6,9 @@ import { MenuItem } from '../Menu/Menu';
 import { Select, type SelectOption } from './Select';
 
 const genres: SelectOption[] = [
-  { value: 'weddings', label: 'Weddings', icon: 'favorite' },
-  { value: 'portraits', label: 'Portraits & Headshots', icon: 'portrait' },
-  { value: 'sports', label: 'Sports Photography', icon: 'sports_soccer' },
+  { value: 'weddings', label: 'Weddings', icon: 'heart' },
+  { value: 'portraits', label: 'Portraits & Headshots', icon: 'user-square' },
+  { value: 'sports', label: 'Sports Photography', icon: 'soccer-ball' },
 ];
 
 const meta = preview.meta({
@@ -33,7 +33,7 @@ export const Grouped = meta.story({
   },
 });
 export const WithFooter = meta.story({
-  args: { value: 'weddings', footer: <MenuItem label="Choose Folder…" icon="folder_open" /> },
+  args: { value: 'weddings', footer: <MenuItem label="Choose Folder…" icon="folder-open" /> },
 });
 export const Interactive = meta.story({
   render: (args) => {

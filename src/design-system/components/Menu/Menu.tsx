@@ -3,7 +3,7 @@ import {
 } from '@mui/material';
 import { useRef, useState, type ReactNode } from 'react';
 import { c, radius, space, textStyle } from '../../tokens';
-import { Icon } from '../Icon/Icon';
+import { Icon, type IconName } from '../Icon/Icon';
 import { Kbd } from '../Kbd/Kbd';
 
 export interface MenuProps extends Omit<MuiMenuProps, 'open'> {
@@ -41,7 +41,7 @@ export function Menu({ width = 240, position, align = 'right', children, paperSx
 
 export interface MenuItemProps {
   label: ReactNode;
-  icon?: string;
+  icon?: IconName;
   /** Shortcut key badge on the right. */
   shortcut?: string;
   /** Secondary text on the right (counts, values). */
@@ -94,13 +94,13 @@ export function MenuItem({
           '&.Mui-disabled': { opacity: 0.45 },
         }}
       >
-        {checkable && <Icon name="check" size="md" style={{ visibility: checked ? 'visible' : 'hidden' }} />}
+        {checkable && <Icon name="check" size="m" style={{ visibility: checked ? 'visible' : 'hidden' }} />}
         {leading}
-        {icon && <Icon name={icon} size="md" />}
+        {icon && <Icon name={icon} size="m" />}
         <Box component="span" sx={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{label}</Box>
         {meta != null && <Box component="span" sx={{ color: c('c-menu-heading-type') }}>{meta}</Box>}
         {shortcut && <Kbd>{shortcut}</Kbd>}
-        {submenu && <Icon name="chevron_right" size="md" />}
+        {submenu && <Icon name="caret-right" size="m" />}
       </ButtonBase>
       {submenu && (
         <Menu

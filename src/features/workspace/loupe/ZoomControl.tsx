@@ -29,7 +29,7 @@ export function ZoomControl({ percent, onFit, onFill, onPreset, persist, onPersi
       {!compact && (
         <ButtonBase ref={ref} onClick={() => setOpen(true)} aria-label="Zoom level" sx={{ ...btn, color: t('ui-type-2'), gap: '2px' }}>
           {shown}%
-          <Icon name="keyboard_arrow_down" size="sm" />
+          <Icon name="caret-down" size="s" />
         </ButtonBase>
       )}
       <Menu open={open} anchorEl={ref.current} onClose={() => setOpen(false)} width={160} anchorOrigin={{ vertical: 'top', horizontal: 'right' }} transformOrigin={{ vertical: 'bottom', horizontal: 'right' }}>

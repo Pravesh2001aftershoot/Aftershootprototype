@@ -12,7 +12,8 @@ A client-side single-page app. There is no backend, router, login or persistence
 | Build / dev | Vite 8 (`npm run dev`, port 5180, strict; 5173 is used by another local app) |
 | UI kit | MUI (`@mui/material` v9) + Emotion, wrapped by `src/design-system` |
 | State | Zustand 5 |
-| Icons / font | Material Symbols Outlined + Geist (Google Fonts CDN, in `index.html` and `.storybook/preview-head.html`) |
+| Icons | Phosphor (`@phosphor-icons/react`, bundled SVG components), registered in `src/design-system/components/Icon/icons.ts` |
+| Font | Geist (Google Fonts CDN, in `index.html` and `.storybook/preview-head.html`) |
 | Images | `picsum.photos`, seeded (needs a network connection) |
 | Component docs | Storybook 11 (`@storybook/react-vite`, CSF Factories) with addon-docs, a11y, vitest and **addon-mcp** |
 | Hosting | Static `dist/`: `vercel.json` (SPA rewrite) and `amplify.yml` are included |
@@ -120,3 +121,4 @@ useImportStore (import session) ◄── import features         useWorkspaceSt
 
 - 2026-12-30 — First version: stack, repo map, stores, data flow, conventions, scripts, deploy.
 - 2026-12-30 — Dev server pinned to port 5180 (`strictPort`), preview to 5181, to avoid clashing with another local app on 5173.
+- 2026-12-30 — Added dependency `@phosphor-icons/react`; removed the Material Symbols font link from `index.html` and `.storybook/preview-head.html`. New file `src/design-system/components/Icon/icons.ts` (icon registry). `RailItem.icon` in `features/workspace/contracts.ts` is now `IconName`.

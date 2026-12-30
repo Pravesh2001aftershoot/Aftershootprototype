@@ -1,12 +1,12 @@
 import { Box, useMediaQuery, useTheme } from '@mui/material';
 import { useRef, useState } from 'react';
 import {
-  Button, Icon, IconButton, Menu, MenuItem, Text, c, radius, space, stroke, t, textStyle,
+  Button, Icon, IconButton, Menu, MenuItem, Text, c, radius, space, stroke, t, textStyle, type IconName,
 } from '../../design-system';
 
-const NAV = [
-  { label: 'Home', icon: 'home', active: true },
-  { label: 'AI Profiles', icon: 'auto_awesome' },
+const NAV: { label: string; icon: IconName; active?: boolean }[] = [
+  { label: 'Home', icon: 'house', active: true },
+  { label: 'AI Profiles', icon: 'sparkle' },
   { label: 'Marketplace', icon: 'storefront' },
 ];
 
@@ -25,9 +25,9 @@ export function HomeHeader() {
         backgroundColor: c('c-appbar-surface'), borderBottom: `${stroke(2)} solid ${c('c-divider')}`,
       }}
     >
-      {compact && <IconButton ref={menuRef} icon="menu" label="Menu" size={28} onClick={() => setMenuOpen(true)} />}
+      {compact && <IconButton ref={menuRef} icon="list" label="Menu" size={28} onClick={() => setMenuOpen(true)} />}
       <Box sx={{ display: 'flex', alignItems: 'center', gap: space(8) }}>
-        <Icon name="camera" size="lg" filled color={t('ui-type-0')} />
+        <Icon name="aperture" size="l" filled color={t('ui-type-0')} />
         {!phone && <Text variant="heading-14sb" color="ui-type-0">aftershoot</Text>}
         <Box sx={{ p: '1px', borderRadius: radius('md'), background: `linear-gradient(90deg, ${t('ui-brand-gradient-start')}, ${t('ui-brand-gradient-end')}, ${t('ui-type-accent')})` }}>
           <Box sx={{ px: space(6), height: 18, display: 'flex', alignItems: 'center', borderRadius: radius('md'), backgroundColor: c('c-appbar-surface'), ...textStyle('subheading-11sb'), color: t('ui-type-1') }}>
@@ -48,17 +48,17 @@ export function HomeHeader() {
       <Box sx={{ flex: 1 }} />
       <Box sx={{ display: 'flex', alignItems: 'center', gap: space(4) }}>
         <Box sx={{ position: 'relative', display: 'inline-flex' }}>
-          <IconButton icon="chat_bubble" label="Chat" size={28} tooltip={false} />
+          <IconButton icon="chat-circle" label="Chat" size={28} tooltip={false} />
           <Box sx={{ position: 'absolute', top: 5, right: 5, width: 6, height: 6, borderRadius: '50%', backgroundColor: t('ui-type-accent--default--success'), pointerEvents: 'none' }} />
         </Box>
-        {!phone && <IconButton icon="school" label="Tutorials" size={28} tooltip={false} />}
-        {!phone && <IconButton icon="settings" label="Settings" size={28} tooltip={false} />}
+        {!phone && <IconButton icon="graduation-cap" label="Tutorials" size={28} tooltip={false} />}
+        {!phone && <IconButton icon="gear" label="Settings" size={28} tooltip={false} />}
         {!phone ? (
-          <Button variant="ghost" size={28} startIcon="bolt" sx={{ '& .material-symbols-outlined': { color: t('ui-type-accent--default--warning') } }}>Upgrade</Button>
+          <Button variant="ghost" size={28} startIcon="lightning" sx={{ '& .ds-icon': { color: t('ui-type-accent--default--warning') } }}>Upgrade</Button>
         ) : (
-          <IconButton icon="bolt" label="Upgrade" size={28} tooltip={false} color={t('ui-type-accent--default--warning')} />
+          <IconButton icon="lightning" label="Upgrade" size={28} tooltip={false} color={t('ui-type-accent--default--warning')} />
         )}
-        <IconButton icon="more_vert" label="More" size={28} tooltip={false} />
+        <IconButton icon="dots-three-vertical" label="More" size={28} tooltip={false} />
         <Box aria-hidden sx={{ width: 28, height: 28, borderRadius: '50%', ml: space(4), display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: t('ui-surface-primary'), color: t('ui-type-white'), ...textStyle('label-12m') }}>
           S
         </Box>
@@ -67,8 +67,8 @@ export function HomeHeader() {
         {NAV.map((n) => (
           <MenuItem key={n.label} label={n.label} icon={n.icon} selected={n.active} onClick={() => setMenuOpen(false)} />
         ))}
-        {phone && <MenuItem label="Tutorials" icon="school" onClick={() => setMenuOpen(false)} />}
-        {phone && <MenuItem label="Settings" icon="settings" onClick={() => setMenuOpen(false)} />}
+        {phone && <MenuItem label="Tutorials" icon="graduation-cap" onClick={() => setMenuOpen(false)} />}
+        {phone && <MenuItem label="Settings" icon="gear" onClick={() => setMenuOpen(false)} />}
       </Menu>
     </Box>
   );

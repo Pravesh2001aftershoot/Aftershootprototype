@@ -1,12 +1,12 @@
 import { Box, ButtonBase } from '@mui/material';
 import type { ReactNode } from 'react';
 import { c, radius, space, stroke, t, textStyle } from '../../tokens';
-import { Icon } from '../Icon/Icon';
+import { Icon, type IconName } from '../Icon/Icon';
 
 export interface SelectableCardProps {
   title: ReactNode;
   description?: ReactNode;
-  icon?: string;
+  icon?: IconName;
   selected?: boolean;
   onClick?: () => void;
   /** Top-right tag (e.g. "Recommended"). */

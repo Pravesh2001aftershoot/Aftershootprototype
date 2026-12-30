@@ -40,19 +40,19 @@ export function HomeScreen() {
           borderBottom: `${stroke(2)} solid ${c('c-divider')}`, flexWrap: 'wrap',
         }}
       >
-        <IconButton icon="grid_view" label="Grid view" selected size={28} />
+        <IconButton icon="squares-four" label="Grid view" selected size={28} />
         <Box inert sx={{ display: 'flex', alignItems: 'center', gap: space(8), ...disabled }}>
-          <IconButton icon="view_list" label="List view" size={28} tooltip={false} />
+          <IconButton icon="list-bullets" label="List view" size={28} tooltip={false} />
           <Box sx={{ display: { xs: 'none', sm: 'flex' } }}>
-            <Button variant="ghost" size={28} endIcon="keyboard_arrow_down">Date Created</Button>
+            <Button variant="ghost" size={28} endIcon="caret-down">Date Created</Button>
           </Box>
         </Box>
         <Box sx={{ flex: 1 }} />
         <Box inert sx={{ display: 'flex', alignItems: 'center', gap: space(4), ...disabled }}>
-          <IconButton icon="search" label="Search albums" size={28} tooltip={false} />
-          <IconButton icon="delete" label="Deleted albums" size={28} tooltip={false} />
+          <IconButton icon="magnifying-glass" label="Search albums" size={28} tooltip={false} />
+          <IconButton icon="trash" label="Deleted albums" size={28} tooltip={false} />
         </Box>
-        <Button variant="primary" size={28} startIcon="add" onClick={onNewAlbum}>New Album</Button>
+        <Button variant="primary" size={28} startIcon="plus" onClick={onNewAlbum}>New Album</Button>
       </Box>
       <Box sx={{ flex: 1, overflowY: 'auto', p: { xs: space(12), sm: space(20) } }}>
         <Box

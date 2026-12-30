@@ -21,6 +21,7 @@ export function Checkbox({ checked, indeterminate, onChange, label, size = 16, d
   const on = checked || indeterminate;
   return (
     <ButtonBase
+      component="span"
       role="checkbox"
       aria-checked={indeterminate ? 'mixed' : checked}
       aria-label={ariaLabel}
@@ -46,7 +47,7 @@ export function Checkbox({ checked, indeterminate, onChange, label, size = 16, d
           transition: 'background-color .15s ease',
         }}
       >
-        {on && <Icon name={indeterminate ? 'remove' : 'check'} size="sm" style={{ fontWeight: 700, fontSize: size - 2 }} />}
+        {on && <Icon name={indeterminate ? 'minus' : 'check'} size="s" bold style={{ width: size - 2, height: size - 2 }} />}
       </Box>
       {label && <span>{label}</span>}
     </ButtonBase>

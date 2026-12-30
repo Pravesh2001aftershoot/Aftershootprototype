@@ -1,13 +1,13 @@
 import { Box, InputBase, type InputBaseProps } from '@mui/material';
 import type { ReactNode } from 'react';
 import { c, radius, space, stroke, textStyle } from '../../tokens';
-import { Icon } from '../Icon/Icon';
+import { Icon, type IconName } from '../Icon/Icon';
 
 export interface TextFieldProps extends Omit<InputBaseProps, 'size'> {
   label?: ReactNode;
   appearance?: 'boxed' | 'underlined';
-  /** Material Symbols name shown inside the field on the left. */
-  startIcon?: string;
+  /** Phosphor icon name shown inside the field on the left. */
+  startIcon?: IconName;
   size?: 24 | 28 | 32 | 40;
   helper?: ReactNode;
 }
@@ -20,7 +20,7 @@ export function TextField({ label, appearance = 'boxed', startIcon, size = 28, h
       {label && <Box component="label" sx={{ ...textStyle('label-12m'), color: c('c-input-label') }}>{label}</Box>}
       <InputBase
         fullWidth={fullWidth}
-        startAdornment={startIcon ? <Icon name={startIcon} size="md" color={c('c-input-type-placeholder')} style={{ marginRight: 6 }} /> : undefined}
+        startAdornment={startIcon ? <Icon name={startIcon} size="m" color={c('c-input-type-placeholder')} style={{ marginRight: 6 }} /> : undefined}
         sx={[
           {
             height: size,

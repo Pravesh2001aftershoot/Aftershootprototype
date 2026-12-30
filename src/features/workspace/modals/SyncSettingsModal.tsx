@@ -100,7 +100,7 @@ export function SyncSettingsModal() {
             <Box key={g.id} sx={{ borderRadius: radius('lg'), border: `${stroke(2)} solid ${t('ui-edge-6')}` }}>
               <Box sx={{ display: 'flex', alignItems: 'center', gap: space(8), px: space(8), minHeight: 36 }}>
                 <ButtonBase aria-label={open[g.id] ? 'Collapse' : 'Expand'} onClick={() => setOpen((o) => ({ ...o, [g.id]: !o[g.id] }))} sx={{ color: t('ui-type-2') }}>
-                  <Icon name="keyboard_arrow_down" size="md" style={{ transform: open[g.id] ? 'none' : 'rotate(-90deg)', transition: 'transform .2s' }} />
+                  <Icon name="caret-down" size="m" style={{ transform: open[g.id] ? 'none' : 'rotate(-90deg)', transition: 'transform .2s' }} />
                 </ButtonBase>
                 <Checkbox checked={st.all} indeterminate={st.some} onChange={() => toggleGroup(g.items)} label={g.title.toUpperCase()} />
                 <Box sx={{ flex: 1 }} />

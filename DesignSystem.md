@@ -43,7 +43,7 @@ ui-color-grey-0    ──►  ui-type-0 (dark)              ──►  c-tabs-it
 | `radius(r)` | Radius var | `radius('lg')`: none 0 · xs 2 · sm 4 · md 6 · lg 8 · xl 12 · 2xl 16 · 3xl 24 · 4xl 36 · full |
 | `stroke(n)` | Stroke width | 1 = 0.75px · 2 = 1px · 3 = 1.25px · 4 = 1.5px |
 | `textStyle(name)` | `{fontFamily, fontSize, fontWeight, lineHeight, letterSpacing}` (+ uppercase for subheadings) | `textStyle('body-13r')` |
-| `iconSize` | sm 12 · md 16 · lg 20 · xl 24 | |
+| `iconSize` | s 12 (S) · m 16 (M) · l 20 (L) · xl 24 (XL) | Phosphor icon sizes; no other sizes |
 
 ### 1.1 L0 — Primitives (`tokens/l0.ts`)
 
@@ -124,7 +124,9 @@ All components are exported from `src/design-system/index.ts`. Each has a coloca
 Root provider for the app and Storybook. Props: `mode: 'dark' | 'light'`, `children`. Mounts the token CSS, the MUI `ThemeProvider` and `CssBaseline`, global scrollbar, focus and reduced-motion rules, and sets `data-theme` on `<html>`.
 
 ### Icon
-Material Symbols (Outlined) icon. Props: `name` (snake_case), `size` sm | md | lg | xl (12/16/20/24), `filled`, `color`. Outlined by default; filled for active, selected, primary and status.
+[Phosphor](https://phosphoricons.com) icon (`@phosphor-icons/react`), rendered as an inline `<svg class="ds-icon">`. Props: `name` (`IconName`: a Phosphor name in kebab-case, e.g. `folder-open`), `size` s | m | l | xl (S 12 · M 16 · L 20 · XL 24, default m), `filled`, `bold`, `color` (default `currentColor`). Regular weight by default; `filled` switches to the fill weight for active, selected, primary and status; `bold` is for tiny glyphs such as the checkbox tick. The svg carries `data-weight` (regular | fill | bold) for tests.
+
+**Registry:** only icons listed in `src/design-system/components/Icon/icons.ts` can be used, and `IconName` is typed from it, so an unknown name fails the type-check. To add an icon, import its Phosphor component there and add its kebab-case key. Every prop that takes an icon (`Button.startIcon/endIcon`, `IconButton.icon`, `MenuItem.icon`, `Select`/`SegmentedTabs` option `icon`, `TextField.startIcon`, `Tag`, `Banner`, `EmptyState`, `FilterButton`, `SelectableCard`) is typed `IconName`. The Icon story **Registry** shows them all.
 
 ### Text
 Typography primitive on MUI `Box`. Props: `variant` (named text style), `color` (any `ui-type-*` token), `truncate`, `component`.
@@ -133,7 +135,7 @@ Typography primitive on MUI `Box`. Props: `variant` (named text style), `color` 
 MUI `ButtonBase`. Props: `variant` primary | secondary | ghost | negative; `size` 24 | 28 | 32 | 40; `startIcon` / `endIcon` (icon names); `fullWidth`; `loading`; `disabled`. States: hover, active, focus-visible ring, disabled.
 
 ### IconButton
-Square icon-only button with a built-in tooltip. Props: `icon`, `label` (aria + tooltip), `size` 20 | 24 | 28 | 32 | 36, `iconSize`, `selected` (filled icon, raised surface and border), `tooltip`, `shortcut`, `color`, `filled`. The icon fills on hover.
+Square icon-only button with a built-in tooltip. Props: `icon`, `label` (aria + tooltip), `size` 20 | 24 | 28 | 32 | 36, `iconSize`, `selected` (filled icon, raised surface and border), `tooltip`, `shortcut`, `color`, `filled`. `iconSize` defaults to l for 32px+ boxes and m otherwise. The icon switches to the fill weight on hover (React hover state, since Phosphor weights are separate glyphs).
 
 ### Tooltip
 MUI `Tooltip` on the inverse surface with a 200ms delay. Props: `title`, `shortcut` (renders a `Kbd`), plus MUI tooltip props.
@@ -204,10 +206,13 @@ Choice card for Create Album modes, cull modes and ingest routes. Props: `title`
 1. Features compose DS components and never style raw MUI visual components directly.
 2. No literal colours, spacing, radii or font sizes outside `tokens/`. Use the helpers.
 3. DS components read colour only from **component tokens**. To restyle, change the token mapping, not the component.
-4. Icons come only from `Icon`, in the four sizes.
+4. Icons come only from `Icon` (Phosphor, registered in `icons.ts`), in the four sizes S 12 · M 16 · L 20 · XL 24.
 5. Every component has stories covering each variant and state. Change the component, change its stories (Rule 4 in CLAUDE.md).
-6. Accessibility: interactive components expose roles and labels (`aria-label`, `aria-pressed`, `aria-checked`, `role="tab"`). Focus-visible rings come from `ui-edge-accent--default--focus`.
+6. **Nestable controls**: `Checkbox`, `Switch`, `IconButton` and `RatingChip` stars render as `<span>` with the matching role (`checkbox`, `switch`, `button`, `radio`), keyboard activation from `ButtonBase`, and `tabIndex=0`, so they can sit inside clickable rows, menu items and tiles without invalid nested `<button>`s.
+7. Accessibility: interactive components expose roles and labels (`aria-label`, `aria-pressed`, `aria-checked`, `role="tab"`). Focus-visible rings come from `ui-edge-accent--default--focus`.
 
 ## Changelog
 
 - 2026-12-30 — First version: three token layers, MUI theme, 25 components, Storybook Foundations pages.
+- 2026-12-30 — Checkbox, Switch, IconButton and RatingChip stars now render as role-bearing `<span>`s (fixes nested `<button>` in menu items and tiles). Dialog gets `aria-labelledby` from its title. The MUI backdrop scrim applies only to visible backdrops, so menus no longer dim the page.
+- 2026-12-30 — Icons moved from Material Symbols to Phosphor (`@phosphor-icons/react`). `iconSize` keys renamed to s | m | l | xl (12/16/20/24). New typed icon registry (`icons.ts`, `IconName`, `iconNames`); every icon prop is typed `IconName`. Icon gets `bold` and `data-weight`; IconButton hover fill now uses state. Stories: Icon Bold/Sizes/Registry with play tests, IconButton HoverFill, Dialog WithBack play test.

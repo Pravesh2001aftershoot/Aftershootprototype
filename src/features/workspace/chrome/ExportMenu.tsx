@@ -38,9 +38,9 @@ export function ExportMenu() {
   return (
     <>
       {compact ? (
-        <IconButton ref={ref} icon="ios_share" label="Export" size={28} onClick={() => setOpen(true)} selected={open} />
+        <IconButton ref={ref} icon="export" label="Export" size={28} onClick={() => setOpen(true)} selected={open} />
       ) : (
-        <Button ref={ref} startIcon="ios_share" onClick={() => setOpen(true)} sx={open ? { bgcolor: 'var(--c-button-secondary-surface-hover)' } : undefined}>
+        <Button ref={ref} startIcon="export" onClick={() => setOpen(true)} sx={open ? { bgcolor: 'var(--c-button-secondary-surface-hover)' } : undefined}>
           Export
         </Button>
       )}
@@ -48,7 +48,7 @@ export function ExportMenu() {
         {showNudge && (
           <Box sx={{ p: space(4), pb: space(8) }}>
             <Banner
-              icon="auto_awesome"
+              icon="sparkle"
               title="You haven't edited these photos yet"
               body="Try AI Editing to bring out the best before exporting."
               actionLabel="Try Editing"
@@ -65,22 +65,22 @@ export function ExportMenu() {
         )}
         <MenuHeading>{plural(count, 'Photo')} Selected</MenuHeading>
         <MenuItem
-          icon="folder_open"
+          icon="folder-open"
           label="Export to Folder…"
           onClick={() => {
             setOpen(false);
             openModal('exportFolder', count);
           }}
         />
-        <MenuItem icon="history" label="Previous Settings" onClick={() => go('Previous Settings')} />
-        <MenuItem icon="verified" label="Final" onClick={() => go('Final JPEG')} />
+        <MenuItem icon="clock-counter-clockwise" label="Previous Settings" onClick={() => go('Previous Settings')} />
+        <MenuItem icon="seal-check" label="Final" onClick={() => go('Final JPEG')} />
         <MenuDivider />
         <MenuHeading>Open in</MenuHeading>
-        <MenuItem label="Lightroom Classic" icon="open_in_new" onClick={() => go('Lightroom Classic')} />
-        <MenuItem label="Photoshop" icon="open_in_new" onClick={() => go('Photoshop')} />
+        <MenuItem label="Lightroom Classic" icon="arrow-square-out" onClick={() => go('Lightroom Classic')} />
+        <MenuItem label="Photoshop" icon="arrow-square-out" onClick={() => go('Photoshop')} />
         <MenuItem
           label="Other Apps"
-          icon="apps"
+          icon="dots-nine"
           submenu={
             <>
               {['Lightroom', 'Capture One', 'Adobe Bridge'].map((a) => (

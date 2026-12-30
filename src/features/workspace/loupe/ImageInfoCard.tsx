@@ -44,9 +44,9 @@ export function ImageInfoCard({ photo, bounds }: { photo: Photo; bounds: { w: nu
     >
       <Box sx={{ display: 'flex', alignItems: 'center', gap: space(6), color: t('ui-type-0'), ...textStyle('label-13m') }}>
         <Box sx={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{photo.name}</Box>
-        <Icon name="open_in_new" size="sm" color={t('ui-type-2')} />
+        <Icon name="arrow-square-out" size="s" color={t('ui-type-2')} />
         <span onPointerDown={(e) => e.stopPropagation()}>
-          <IconButton icon="close" label="Close info" size={20} iconSize="sm" onClick={() => setInfo(false)} tooltip={false} />
+          <IconButton icon="x" label="Close info" size={20} iconSize="s" onClick={() => setInfo(false)} tooltip={false} />
         </span>
       </Box>
       <span>{m.shutter} • {m.aperture} • {m.iso} • {m.focal}</span>

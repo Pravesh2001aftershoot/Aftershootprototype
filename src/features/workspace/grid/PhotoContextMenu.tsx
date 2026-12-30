@@ -37,7 +37,7 @@ export function PhotoContextMenu({ position, photoIds, surface, onClose }: Photo
   const word = plural(n, 'photo');
   const exportTargets = (
     <>
-      <MenuItem label="Export to Folder…" icon="folder_open" onClick={run(() => openExportFolder(n))} />
+      <MenuItem label="Export to Folder…" icon="folder-open" onClick={run(() => openExportFolder(n))} />
       <MenuItem label="Lightroom Classic" onClick={run(() => exportToast(n, 'Lightroom Classic'))} />
       <MenuItem label="Photoshop" onClick={run(() => exportToast(n, 'Photoshop'))} />
       <MenuItem
@@ -51,7 +51,7 @@ export function PhotoContextMenu({ position, photoIds, surface, onClose }: Photo
 
   return (
     <Menu open={!!position} position={position} onClose={onClose} width={240} align="left">
-      <MenuItem label={n > 1 ? `Export ${n} photos` : 'Export Image'} icon="ios_share" submenu={exportTargets} />
+      <MenuItem label={n > 1 ? `Export ${n} photos` : 'Export Image'} icon="export" submenu={exportTargets} />
       <MenuItem
         label="Change Stars"
         icon="star"
@@ -74,17 +74,17 @@ export function PhotoContextMenu({ position, photoIds, surface, onClose }: Photo
         ))}
       />
       <MenuItem label={allFlagged ? 'Unflag Image' : 'Flag Image'} icon="flag" shortcut="D" onClick={run(() => s.toggleFlag(photoIds))} />
-      <MenuItem label={allHi ? 'Remove from Highlights' : 'Add to Highlights'} icon="kid_star" shortcut="Y" onClick={run(() => s.toggleHighlight(photoIds))} />
+      <MenuItem label={allHi ? 'Remove from Highlights' : 'Add to Highlights'} icon="star-four" shortcut="Y" onClick={run(() => s.toggleHighlight(photoIds))} />
       <MenuDivider />
       {surface !== 'loupe' && (
-        <MenuItem label="Open in Loupe View" icon="crop_square" shortcut="L" onClick={run(() => { s.select(photoIds[0]); s.setView('loupe'); })} />
+        <MenuItem label="Open in Loupe View" icon="square" shortcut="L" onClick={run(() => { s.select(photoIds[0]); s.setView('loupe'); })} />
       )}
       {s.tab === 'cull' && surface !== 'survey' && (
-        <MenuItem label="Open in Survey Mode" icon="view_column_2" shortcut="N" disabled={s.cull.status !== 'complete'} onClick={run(() => { s.select(photoIds[0]); s.setView('survey'); })} />
+        <MenuItem label="Open in Survey Mode" icon="columns" shortcut="N" disabled={s.cull.status !== 'complete'} onClick={run(() => { s.select(photoIds[0]); s.setView('survey'); })} />
       )}
-      <MenuItem label="Open in Fullscreen" icon="fullscreen" shortcut="F" onClick={run(() => toast('Open in Fullscreen'))} />
-      <MenuItem label="Rotate Image Left" icon="rotate_left" shortcut="⌘[" onClick={run(() => toast(`Rotated ${word} left`))} />
-      <MenuItem label="Rotate Image Right" icon="rotate_right" shortcut="⌘]" onClick={run(() => toast(`Rotated ${word} right`))} />
+      <MenuItem label="Open in Fullscreen" icon="corners-out" shortcut="F" onClick={run(() => toast('Open in Fullscreen'))} />
+      <MenuItem label="Rotate Image Left" icon="arrow-counter-clockwise" shortcut="⌘[" onClick={run(() => toast(`Rotated ${word} left`))} />
+      <MenuItem label="Rotate Image Right" icon="arrow-clockwise" shortcut="⌘]" onClick={run(() => toast(`Rotated ${word} right`))} />
       <MenuDivider />
       <MenuItem label="Reveal in Finder" icon="folder" onClick={run(() => toast('Revealed in Finder'))} />
       <MenuItem
@@ -96,11 +96,11 @@ export function PhotoContextMenu({ position, photoIds, surface, onClose }: Photo
           toast('Album cover updated');
         })}
       />
-      <MenuItem label="Edit Capture Time" icon="schedule" onClick={run(() => toast('Edit Capture Time'))} />
-      <MenuItem label="Report AI Issues" icon="flag_circle" onClick={run(() => toast(`Report AI issues · ${s.tab === 'cull' ? 'Culling' : 'Editing'}`))} />
-      {s.tab === 'edit' && <MenuItem label={n > 1 ? `Clone ${n} photos` : 'Clone Image'} icon="content_copy" shortcut="⌘'" onClick={run(() => toast(`Cloned ${word}`))} />}
+      <MenuItem label="Edit Capture Time" icon="clock" onClick={run(() => toast('Edit Capture Time'))} />
+      <MenuItem label="Report AI Issues" icon="flag-pennant" onClick={run(() => toast(`Report AI issues · ${s.tab === 'cull' ? 'Culling' : 'Editing'}`))} />
+      {s.tab === 'edit' && <MenuItem label={n > 1 ? `Clone ${n} photos` : 'Clone Image'} icon="copy" shortcut="⌘'" onClick={run(() => toast(`Cloned ${word}`))} />}
       <MenuDivider />
-      <MenuItem label={n > 1 ? `Delete ${n} photos` : 'Delete Image'} icon="delete" negative shortcut="⌫" disabled={running} onClick={run(() => toast(`Delete ${word}`))} />
+      <MenuItem label={n > 1 ? `Delete ${n} photos` : 'Delete Image'} icon="trash" negative shortcut="⌫" disabled={running} onClick={run(() => toast(`Delete ${word}`))} />
     </Menu>
   );
 }

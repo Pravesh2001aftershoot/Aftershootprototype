@@ -27,7 +27,7 @@ export function BottomBar() {
       }}
     >
       <Box sx={{ display: 'flex', alignItems: 'center', gap: space(6), minWidth: 0, flex: 1, color: t('ui-type-2'), ...textStyle('body-12r') }}>
-        <Icon name="visibility" size="md" />
+        <Icon name="eye" size="m" />
         <Box component="span" sx={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
           <Box component="span" sx={{ color: t('ui-type-1') }}>{pos || '–'} / {ids.length} Images</Box>
           {filtered && ` · ${total} in album`}
@@ -35,14 +35,14 @@ export function BottomBar() {
         </Box>
       </Box>
       <Box sx={{ display: { xs: 'none', sm: 'flex' }, alignItems: 'center', gap: space(4) }}>
-        <IconButton icon="remove" label="Smaller tiles" onClick={() => setTileSize(tileSize - 10)} />
+        <IconButton icon="minus" label="Smaller tiles" onClick={() => setTileSize(tileSize - 10)} />
         <Box sx={{ width: 88 }}>
           <Slider value={tileSize} onChange={setTileSize} aria-label="Tile size" />
         </Box>
-        <IconButton icon="add" label="Larger tiles" onClick={() => setTileSize(tileSize + 10)} />
+        <IconButton icon="plus" label="Larger tiles" onClick={() => setTileSize(tileSize + 10)} />
       </Box>
       {tab === 'edit' && (
-        <IconButton icon="compare" label={before ? 'After' : 'Before'} shortcut="\" selected={before} onClick={() => setBefore(!before)} />
+        <IconButton icon="square-split-horizontal" label={before ? 'After' : 'Before'} shortcut="\" selected={before} onClick={() => setBefore(!before)} />
       )}
     </Box>
   );

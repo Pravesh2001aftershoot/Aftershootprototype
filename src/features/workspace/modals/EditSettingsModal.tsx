@@ -1,7 +1,7 @@
 import { Box, ButtonBase } from '@mui/material';
 import { useEffect, useState } from 'react';
 import {
-  Button, Dialog, Icon, IconButton, radius, Select, SegmentedTabs, space, stroke, Switch, t, Tag, TextField, textStyle,
+  Button, Dialog, Icon, IconButton, radius, Select, SegmentedTabs, space, stroke, Switch, t, Tag, TextField, textStyle, type IconName,
 } from '../../../design-system';
 import { useCurrentPhoto } from '../../../app/store/selectors';
 import { useWorkspaceStore } from '../../../app/store/useWorkspaceStore';
@@ -23,7 +23,7 @@ const STYLES = [
   { name: 'Graicard', look: 'grayscale(1) contrast(1.1)', group: 'Creators', premium: false },
 ];
 
-function ChooseCard({ title, body, cta, onClick, recommended, icon }: { title: string; body: string; cta: string; onClick: () => void; recommended?: boolean; icon: string }) {
+function ChooseCard({ title, body, cta, onClick, recommended, icon }: { title: string; body: string; cta: string; onClick: () => void; recommended?: boolean; icon: IconName }) {
   return (
     <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', gap: space(10), p: space(16), borderRadius: radius('xl'), bgcolor: t('ui-surface-2'), border: `${stroke(2)} solid ${t('ui-edge-6')}` }}>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: space(8), color: t('ui-type-0') }}>
@@ -72,9 +72,9 @@ export function EditSettingsModal() {
     return (
       <Dialog open={open} onClose={onClose} title="Start Editing" width={820} escapeCloses={false}>
         <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, gap: space(12) }}>
-          <ChooseCard icon="explore" recommended title="Browse Pre-built Profiles" body="Pick from looks made by Aftershoot and leading photographers, then customise." cta="Explore" onClick={() => setStep('explore')} />
-          <ChooseCard icon="workspace_premium" title="Professional AI profile" body="Upload at least 2,500 of your own edited images from Lightroom or Capture One to train a profile on your style." cta="Create" onClick={onClose} />
-          <ChooseCard icon="bolt" title="Instant AI Profile" body="Upload your favorite Lightroom preset to create an AI Profile in just a couple of minutes." cta="Create" onClick={() => setStep('instant')} />
+          <ChooseCard icon="compass" recommended title="Browse Pre-built Profiles" body="Pick from looks made by Aftershoot and leading photographers, then customise." cta="Explore" onClick={() => setStep('explore')} />
+          <ChooseCard icon="medal" title="Professional AI profile" body="Upload at least 2,500 of your own edited images from Lightroom or Capture One to train a profile on your style." cta="Create" onClick={onClose} />
+          <ChooseCard icon="lightning" title="Instant AI Profile" body="Upload your favorite Lightroom preset to create an AI Profile in just a couple of minutes." cta="Create" onClick={() => setStep('instant')} />
         </Box>
       </Dialog>
     );
@@ -87,15 +87,15 @@ export function EditSettingsModal() {
         <Box sx={{ display: 'flex', flexDirection: { xs: 'column', md: 'row' }, height: '100%', minHeight: 0 }}>
           <Box sx={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', p: space(16), gap: space(12), overflowY: 'auto' }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: space(8) }}>
-              <IconButton icon="arrow_back" label="Back" size={28} onClick={() => setStep('choose')} />
+              <IconButton icon="arrow-left" label="Back" size={28} onClick={() => setStep('choose')} />
               <Box sx={{ ...textStyle('heading-16sb'), color: t('ui-type-0'), flex: 1 }}>Explore Pre-built AI Styles</Box>
-              <IconButton icon="close" label="Close" size={28} onClick={onClose} />
+              <IconButton icon="x" label="Close" size={28} onClick={onClose} />
             </Box>
             {chosen.length === 0 ? (
               <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: space(12) }}>
                 <Preview label="Original image" src={photo?.src} />
                 <Box sx={{ borderRadius: radius('xl'), border: `${stroke(2)} dashed ${t('ui-edge-5')}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', p: space(24), textAlign: 'center', gap: space(8), minHeight: 200 }}>
-                  <Icon name="compare" size="xl" color={t('ui-type-3')} />
+                  <Icon name="square-split-horizontal" size="xl" color={t('ui-type-3')} />
                   <Box sx={{ ...textStyle('heading-14sb'), color: t('ui-type-1') }}>Compare AI Styles</Box>
                   <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-3') }}>Choose up to 3 AI Styles from the panel on the right, to compare against your original photo.</Box>
                 </Box>
@@ -139,10 +139,10 @@ export function EditSettingsModal() {
                           {photo && <img src={photo.thumb} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', filter: s.look }} />}
                           {sel && (
                             <Box sx={{ position: 'absolute', top: 4, right: 4, width: 18, height: 18, borderRadius: '50%', bgcolor: t('ui-surface-primary'), color: t('ui-type-white'), display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                              <Icon name="check" size="sm" />
+                              <Icon name="check" size="s" />
                             </Box>
                           )}
-                          {s.premium && <Box sx={{ position: 'absolute', top: 4, left: 4 }}><Icon name="workspace_premium" size="md" filled color={t('ui-type-accent--default--warning')} /></Box>}
+                          {s.premium && <Box sx={{ position: 'absolute', top: 4, left: 4 }}><Icon name="medal" size="m" filled color={t('ui-type-accent--default--warning')} /></Box>}
                         </Box>
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: space(4) }}>
                           <Box sx={{ ...textStyle('label-11m'), color: t('ui-type-1'), flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{s.name}</Box>
@@ -201,7 +201,7 @@ export function EditSettingsModal() {
       }
     >
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: space(16) }}>
-        <Button variant="ghost" size={24} startIcon="chevron_left" onClick={() => setStep(from)} sx={{ alignSelf: 'flex-start', ml: `-${space(8)}` }}>
+        <Button variant="ghost" size={24} startIcon="caret-left" onClick={() => setStep(from)} sx={{ alignSelf: 'flex-start', ml: `-${space(8)}` }}>
           Back to styles
         </Button>
         <Select
@@ -235,7 +235,7 @@ function Preview({ label, src, filter, onRemove, children }: { label: string; sr
         {src && <img src={src} alt={label} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', filter }} />}
         {onRemove && (
           <Box className="remove" sx={{ position: 'absolute', top: 6, right: 6, opacity: 0, transition: 'opacity .2s', bgcolor: 'var(--c-tag-count-surface)', borderRadius: radius('md') }}>
-            <IconButton icon="close" label="Remove style" onClick={onRemove} />
+            <IconButton icon="x" label="Remove style" onClick={onRemove} />
           </Box>
         )}
       </Box>

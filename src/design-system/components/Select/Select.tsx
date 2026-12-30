@@ -1,13 +1,13 @@
 import { Box, ButtonBase } from '@mui/material';
 import { useRef, useState, type ReactNode } from 'react';
 import { c, radius, space, stroke, textStyle } from '../../tokens';
-import { Icon } from '../Icon/Icon';
+import { Icon, type IconName } from '../Icon/Icon';
 import { Menu, MenuHeading, MenuItem, MenuDivider } from '../Menu/Menu';
 
 export interface SelectOption<V extends string = string> {
   value: V;
   label: string;
-  icon?: string;
+  icon?: IconName;
   disabled?: boolean;
   /** Group heading this option belongs to (consecutive options share a heading). */
   group?: string;
@@ -65,10 +65,10 @@ export function Select<V extends string = string>({
         }}
       >
         <Box component="span" sx={{ display: 'flex', alignItems: 'center', gap: space(6), minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-          {current?.icon && <Icon name={current.icon} size="md" />}
+          {current?.icon && <Icon name={current.icon} size="m" />}
           {current?.label ?? placeholder}
         </Box>
-        {appearance !== 'link' && <Icon name="keyboard_arrow_down" size="md" />}
+        {appearance !== 'link' && <Icon name="caret-down" size="m" />}
       </ButtonBase>
       <Menu open={open} anchorEl={ref.current} onClose={() => setOpen(false)} width={menuWidth ?? ref.current?.offsetWidth ?? 220} align="left">
         {options.map((o) => {

@@ -36,7 +36,7 @@ export function TetheringPanel() {
       </PanelSection>
       <PanelSection title="Session" last>
         <Box sx={{ ...textStyle('body-13r'), color: t('ui-type-2') }}>{shots} shot{shots === 1 ? '' : 's'} captured</Box>
-        <Button variant="primary" size={32} startIcon="camera" fullWidth onClick={capture}>Capture</Button>
+        <Button variant="primary" size={32} startIcon="aperture" fullWidth onClick={capture}>Capture</Button>
       </PanelSection>
     </Box>
   );

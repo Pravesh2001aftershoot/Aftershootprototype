@@ -1,7 +1,7 @@
 import { ButtonBase, type ButtonBaseProps } from '@mui/material';
 import { forwardRef, type ReactNode } from 'react';
 import { c, space, textStyle } from '../../tokens';
-import { Icon } from '../Icon/Icon';
+import { Icon, type IconName } from '../Icon/Icon';
 import { Spinner } from '../Spinner/Spinner';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'negative';
@@ -10,10 +10,10 @@ export type ButtonSize = 24 | 28 | 32 | 40;
 export interface ButtonProps extends Omit<ButtonBaseProps, 'children'> {
   variant?: ButtonVariant;
   size?: ButtonSize;
-  /** Material Symbols name shown before the label. */
-  startIcon?: string;
-  /** Material Symbols name shown after the label. */
-  endIcon?: string;
+  /** Phosphor icon name shown before the label. */
+  startIcon?: IconName;
+  /** Phosphor icon name shown after the label. */
+  endIcon?: IconName;
   fullWidth?: boolean;
   loading?: boolean;
   children?: ReactNode;
@@ -59,7 +59,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
   ref,
 ) {
   const s = surfaces[variant];
-  const iconSz = size >= 32 ? 'md' : 'md';
+  const iconSz = 'm';
   return (
     <ButtonBase
       ref={ref}

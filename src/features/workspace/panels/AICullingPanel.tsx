@@ -1,5 +1,5 @@
 import { Box } from '@mui/material';
-import { Button, Icon, radius, space, Spinner, stroke, t, textStyle } from '../../../design-system';
+import { Button, Icon, radius, space, Spinner, stroke, t, textStyle, type IconName } from '../../../design-system';
 import { useCurrentPhoto, useStacked } from '../../../app/store/selectors';
 import { useWorkspaceStore } from '../../../app/store/useWorkspaceStore';
 import { CullFilterSidebar } from './CullFilterSidebar';
@@ -17,12 +17,12 @@ export function PanelHeading({ children, action }: { children: React.ReactNode; 
 
 /** Card that starts an AI run. */
 export function RunCard({ title, body, cta, running, runningLabel, onStart, icon }: {
-  title: string; body: string; cta: string; running: boolean; runningLabel: string; onStart: () => void; icon: string;
+  title: string; body: string; cta: string; running: boolean; runningLabel: string; onStart: () => void; icon: IconName;
 }) {
   return (
     <Box sx={{ p: space(16), borderRadius: radius('xl'), bgcolor: t('ui-surface-2'), border: `${stroke(2)} solid ${t('ui-edge-6')}`, display: 'flex', flexDirection: 'column', gap: space(8) }}>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: space(8), color: t('ui-type-0') }}>
-        <Icon name={icon} size="lg" filled />
+        <Icon name={icon} size="l" filled />
         <Box sx={{ ...textStyle('heading-14sb') }}>{title}</Box>
       </Box>
       <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-2') }}>{body}</Box>
@@ -50,7 +50,7 @@ export function AICullingPanel() {
       <>
         <PanelHeading>AI Culling</PanelHeading>
         <RunCard
-          icon="content_cut"
+          icon="scissors"
           title="AI Cull"
           body="Let AI rate, select and group duplicates & key faces across the album."
           cta="Start AI Cull"
@@ -66,7 +66,7 @@ export function AICullingPanel() {
       {cull.mode === 'automated' ? (
         <CullFilterSidebar />
       ) : (
-        <PanelHeading action={<Button variant="ghost" size={24} startIcon="refresh" onClick={() => openModal('cullSettings')}>Restart</Button>}>AI Culling</PanelHeading>
+        <PanelHeading action={<Button variant="ghost" size={24} startIcon="arrow-clockwise" onClick={() => openModal('cullSettings')}>Restart</Button>}>AI Culling</PanelHeading>
       )}
       <KeyFacesGrid photo={photo} />
       {stacked && <DuplicatesPanel />}

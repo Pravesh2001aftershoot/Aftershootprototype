@@ -56,8 +56,8 @@ export const textStyle = (name: TextStyleName) => ({
   ...(name.startsWith('subheading') ? { textTransform: 'uppercase' as const } : {}),
 });
 
-/** Icon sizes allowed by the design system (Material Symbols). */
-export const iconSize = { sm: 12, md: 16, lg: 20, xl: 24 } as const;
+/** Icon sizes allowed by the design system (Phosphor): S 12 · M 16 · L 20 · XL 24. */
+export const iconSize = { s: 12, m: 16, l: 20, xl: 24 } as const;
 export type IconSize = keyof typeof iconSize;
 
 // ── Resolution (for MUI palette, which needs real colour strings) ─────────

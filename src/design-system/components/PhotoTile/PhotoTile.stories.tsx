@@ -8,9 +8,9 @@ import { PhotoTile } from './PhotoTile';
 
 const footer = (
   <>
-    <Icon name="star" size="md" />
+    <Icon name="star" size="m" />
     <RatingChip value={4} />
-    <Icon name="flag" size="md" filled />
+    <Icon name="flag" size="m" filled />
   </>
 );
 
@@ -20,7 +20,7 @@ const meta = preview.meta({
     src: 'https://picsum.photos/seed/as-wedding-3/480/320',
     name: 'DSC03014.ARW',
     footer,
-    headerEnd: <Tag size={16} icon="stacks">3</Tag>,
+    headerEnd: <Tag size={16} icon="stack">3</Tag>,
     onClick: fn(),
     onDoubleClick: fn(),
   },

@@ -74,7 +74,7 @@ export function KeyFacesGrid({ photo, onFaceClick, onFaceHover, defaultColumns =
           <Tooltip title="Key face scores">
             <span><Switch checked={scores} onChange={setScores} ariaLabel="Key face scores" /></span>
           </Tooltip>
-          <IconButton ref={menuRef} icon="keyboard_arrow_down" label="Key face options" onClick={() => setMenuOpen(true)} />
+          <IconButton ref={menuRef} icon="caret-down" label="Key face options" onClick={() => setMenuOpen(true)} />
           <Menu open={menuOpen} anchorEl={menuRef.current} onClose={() => setMenuOpen(false)} width={220}>
             <MenuItem label="Show Scores on Image" checkable checked={onImage} onClick={() => setOnImage((x) => !x)} />
           </Menu>
@@ -88,7 +88,7 @@ export function KeyFacesGrid({ photo, onFaceClick, onFaceHover, defaultColumns =
           ))}
         </Box>
       ) : !photo || faces.length === 0 ? (
-        <EmptyState icon="face" title="No Faces Found" />
+        <EmptyState icon="smiley" title="No Faces Found" />
       ) : (
         <Box sx={{ display: 'grid', gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: space(6) }}>
           {faces.map((f, i) => {
@@ -111,7 +111,7 @@ export function KeyFacesGrid({ photo, onFaceClick, onFaceHover, defaultColumns =
                   <Box sx={{ position: 'absolute', left: space(4), bottom: space(4), display: 'flex', gap: space(4) }}>
                     <Tooltip title={f.eyesOpen ? 'Eyes open' : 'Eyes closed'}>
                       <Box sx={{ display: 'flex', alignItems: 'center', px: '3px', height: 16, borderRadius: radius('sm'), bgcolor: 'var(--c-tag-count-surface)' }}>
-                        <Icon name={f.eyesOpen ? 'visibility' : 'visibility_off'} size="sm" filled color={f.eyesOpen ? p('ui-color-green-500') : p('ui-color-red-500')} />
+                        <Icon name={f.eyesOpen ? 'eye' : 'eye-slash'} size="s" filled color={f.eyesOpen ? p('ui-color-green-500') : p('ui-color-red-500')} />
                       </Box>
                     </Tooltip>
                     <Tooltip title={focus.label}>

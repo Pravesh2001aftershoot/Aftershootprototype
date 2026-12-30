@@ -23,13 +23,13 @@ export function ViewBar() {
           value={view}
           onChange={setView}
           options={[
-            { value: 'grid', icon: 'grid_view', tooltip: 'Grid view', shortcut: 'G' },
-            { value: 'loupe', icon: 'crop_square', tooltip: 'Loupe view', shortcut: 'L' },
-            { value: 'survey', icon: 'view_column_2', tooltip: 'Survey mode', shortcut: 'N', hidden: !(tab === 'cull' && cullDone) },
+            { value: 'grid', icon: 'squares-four', tooltip: 'Grid view', shortcut: 'G' },
+            { value: 'loupe', icon: 'square', tooltip: 'Loupe view', shortcut: 'L' },
+            { value: 'survey', icon: 'columns', tooltip: 'Survey mode', shortcut: 'N', hidden: !(tab === 'cull' && cullDone) },
           ]}
         />
       )}
-      <IconButton icon="swap_vert" label="Sort" size={28} />
+      <IconButton icon="arrows-down-up" label="Sort" size={28} />
       <Box
         sx={{
           flex: 1, minWidth: 0, display: 'flex', justifyContent: 'flex-end', overflowX: 'auto', overflowY: 'hidden',

@@ -64,12 +64,12 @@ export function Dialog({
     >
       {!bare && (
         <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: space(8), p: `${space(16)} ${space(16)} ${space(12)} ${space(20)}` }}>
-          {onBack && <IconButton icon="arrow_back" label="Back" onClick={onBack} size={28} />}
+          {onBack && <IconButton icon="arrow-left" label="Back" onClick={onBack} size={28} />}
           <Box sx={{ flex: 1, minWidth: 0, pt: '4px' }}>
             {title && <Text id={titleId} variant="heading-16sb" color="ui-type-0" component="h2">{title}</Text>}
             {subtitle && <Text variant="body-13r" color="ui-type-2" component="p" sx={{ mt: space(4) }}>{subtitle}</Text>}
           </Box>
-          {onClose && <IconButton icon="close" label="Close" size={28} onClick={(e) => onClose(e, 'backdropClick')} />}
+          {onClose && <IconButton icon="x" label="Close" size={28} onClick={(e) => onClose(e, 'backdropClick')} />}
         </Box>
       )}
       <Box sx={{ flex: 1, overflowY: 'auto', px: bare ? 0 : space(20), pb: bare ? 0 : space(16) }}>{children}</Box>

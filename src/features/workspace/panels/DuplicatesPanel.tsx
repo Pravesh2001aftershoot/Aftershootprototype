@@ -31,17 +31,17 @@ export function DuplicatesPanel() {
       last
       actions={
         <>
-          <IconButton icon="sort" label="Sort by rating" selected={sort} onClick={() => setSort((x) => !x)} />
-          <IconButton icon="compare" label="Compare" selected={compare} onClick={() => setCompare((x) => !x)} />
+          <IconButton icon="sort-ascending" label="Sort by rating" selected={sort} onClick={() => setSort((x) => !x)} />
+          <IconButton icon="square-split-horizontal" label="Compare" selected={compare} onClick={() => setCompare((x) => !x)} />
           <SegmentedTabs<Layout>
             variant="icon"
             size={24}
             value={layout}
             onChange={setLayout}
             options={[
-              { value: 'grid', icon: 'grid_view', tooltip: 'Grid' },
-              { value: 'large', icon: 'view_agenda', tooltip: 'Large thumbnails' },
-              { value: 'list', icon: 'view_list', tooltip: 'List' },
+              { value: 'grid', icon: 'squares-four', tooltip: 'Grid' },
+              { value: 'large', icon: 'rows', tooltip: 'Large thumbnails' },
+              { value: 'list', icon: 'list-bullets', tooltip: 'List' },
             ]}
           />
         </>

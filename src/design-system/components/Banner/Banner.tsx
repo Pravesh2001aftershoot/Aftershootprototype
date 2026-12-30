@@ -1,12 +1,12 @@
 import { Box, ButtonBase } from '@mui/material';
 import type { ReactNode } from 'react';
 import { c, radius, space, stroke, t, textStyle } from '../../tokens';
-import { Icon } from '../Icon/Icon';
+import { Icon, type IconName } from '../Icon/Icon';
 
 export interface BannerProps {
   title: ReactNode;
   body?: ReactNode;
-  icon?: string;
+  icon?: IconName;
   actionLabel?: string;
   onAction?: () => void;
   onDismiss?: () => void;
@@ -23,7 +23,7 @@ export function Banner({ title, body, icon = 'info', actionLabel, onAction, onDi
         color: c('c-banner-type'),
       }}
     >
-      <Icon name={icon} size="md" filled color={t('ui-type-accent')} />
+      <Icon name={icon} size="m" filled color={t('ui-type-accent')} />
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <Box sx={{ ...textStyle('label-12m'), color: t('ui-type-0') }}>{title}</Box>
         {body && <Box sx={{ ...textStyle('body-12r'), mt: space(2), color: t('ui-type-2') }}>{body}</Box>}
@@ -35,7 +35,7 @@ export function Banner({ title, body, icon = 'info', actionLabel, onAction, onDi
       </Box>
       {onDismiss && (
         <ButtonBase aria-label="Dismiss" onClick={onDismiss} sx={{ alignSelf: 'flex-start', color: t('ui-type-2'), borderRadius: radius('sm') }}>
-          <Icon name="close" size="md" />
+          <Icon name="x" size="m" />
         </ButtonBase>
       )}
     </Box>

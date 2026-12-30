@@ -238,7 +238,13 @@ Keys are ignored while typing or while a dialog is open.
 - Pictures come from `picsum.photos` (seeded), so a network connection is needed.
 - Responsive layouts are new. The original was desktop-only.
 - Some known original bugs are deliberately **not** reproduced. For example, `D` in Survey works, and the Maybe chip shows the right colour.
+- Clicking a step in the Loupe **History** panel undoes the whole album back to that step. The original rewrote only that photo.
+- **Sync** in the Loupe footer copies all edit and crop values. The Sync settings ticks are shown but do not filter what is copied.
+- The Instant AI Profile flow is one naming step, and ⌥↑/⌥↓ in Grid moves four rows.
+- Not built: pinch-to-zoom on touch, crop-frame drag handles, real mask drawing, the AI Profile / Preset browse flyouts, drag-and-drop import and Finder search.
 
 ## Changelog
 
 - 2026-12-30 — First version: scope, screens, flows and acceptance for the responsive React + MUI prototype.
+- 2026-12-30 — Recorded the behaviours that differ from the original (History, Sync, Instant profile) and what is not built yet.
+- 2026-12-30 — Every icon on every screen now uses the Phosphor set (closest match for each former Material Symbol). No change to flows, copy or behaviour.

@@ -27,9 +27,9 @@ export const IconOnly = meta.story({
     value: 'grid',
     ariaLabel: 'View',
     options: [
-      { value: 'grid', icon: 'grid_view', tooltip: 'Grid view', shortcut: 'G' },
-      { value: 'loupe', icon: 'crop_square', tooltip: 'Loupe view', shortcut: 'L' },
-      { value: 'survey', icon: 'view_column_2', tooltip: 'Survey mode', shortcut: 'N' },
+      { value: 'grid', icon: 'squares-four', tooltip: 'Grid view', shortcut: 'G' },
+      { value: 'loupe', icon: 'square', tooltip: 'Loupe view', shortcut: 'L' },
+      { value: 'survey', icon: 'columns', tooltip: 'Survey mode', shortcut: 'N' },
     ],
   },
 });

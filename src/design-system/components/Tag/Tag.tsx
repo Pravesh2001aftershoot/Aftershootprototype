@@ -1,14 +1,14 @@
 import { Box } from '@mui/material';
 import type { ReactNode } from 'react';
 import { c, radius, space, textStyle, t } from '../../tokens';
-import { Icon } from '../Icon/Icon';
+import { Icon, type IconName } from '../Icon/Icon';
 
 export type TagTone = 'neutral' | 'success' | 'info' | 'warning' | 'count' | 'brand';
 
 export interface TagProps {
   children?: ReactNode;
   tone?: TagTone;
-  icon?: string;
+  icon?: IconName;
   /** 16 compact · 20 default. */
   size?: 16 | 20;
   title?: string;
@@ -36,7 +36,7 @@ export function Tag({ children, tone = 'neutral', icon, size = 20, title }: TagP
         ...textStyle(size === 16 ? 'label-10m' : 'label-11m'), whiteSpace: 'nowrap', flexShrink: 0,
       }}
     >
-      {icon && <Icon name={icon} size="sm" filled />}
+      {icon && <Icon name={icon} size="s" filled />}
       {children}
     </Box>
   );

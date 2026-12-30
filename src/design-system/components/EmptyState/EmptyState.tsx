@@ -1,17 +1,17 @@
 import { Box } from '@mui/material';
 import type { ReactNode } from 'react';
 import { space, t, textStyle } from '../../tokens';
-import { Icon } from '../Icon/Icon';
+import { Icon, type IconName } from '../Icon/Icon';
 
 export interface EmptyStateProps {
-  icon?: string;
+  icon?: IconName;
   title: ReactNode;
   body?: ReactNode;
   action?: ReactNode;
 }
 
 /** Centred empty state: XL icon, title, body, optional action. */
-export function EmptyState({ icon = 'photo_library', title, body, action }: EmptyStateProps) {
+export function EmptyState({ icon = 'images', title, body, action }: EmptyStateProps) {
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: space(8), p: space(32), height: '100%', minHeight: 200 }}>
       <Icon name={icon} size="xl" color={t('ui-type-3')} />

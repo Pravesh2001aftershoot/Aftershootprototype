@@ -6,11 +6,7 @@ import { buildTheme } from './theme';
 const tokenCss = buildTokenCss();
 
 const baseCss = `
-.material-symbols-outlined {
-  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
-  display: inline-flex; align-items: center; justify-content: center;
-  user-select: none; line-height: 1; vertical-align: middle; flex-shrink: 0;
-}
+.ds-icon { flex-shrink: 0; user-select: none; }
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; }
 body { margin: 0; -webkit-font-smoothing: antialiased; overscroll-behavior: none; }

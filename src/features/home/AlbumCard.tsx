@@ -39,7 +39,7 @@ export function AlbumCard({ name, cover, count, state, progress, onOpen }: Album
           </Box>
         )}
         <Box sx={{ position: 'absolute', top: space(8), left: space(8) }}>
-          <Tag tone="count" icon="photo_library">{count}</Tag>
+          <Tag tone="count" icon="images">{count}</Tag>
         </Box>
         {ingesting && (
           <Box sx={{ position: 'absolute', inset: 0, backgroundColor: t('ui-surface-transparent--overlay0'), display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: space(12) }}>
@@ -63,7 +63,7 @@ export function AlbumCard({ name, cover, count, state, progress, onOpen }: Album
               aria-label="More actions"
               sx={{ width: 22, backgroundColor: c('c-button-secondary-surface'), color: c('c-button-secondary-type'), ...textStyle('label-12m'), '&:hover': { backgroundColor: c('c-button-secondary-surface-hover') } }}
             >
-              <Icon name="keyboard_arrow_down" size="md" />
+              <Icon name="caret-down" size="m" />
             </ButtonBase>
           </Box>
         )}

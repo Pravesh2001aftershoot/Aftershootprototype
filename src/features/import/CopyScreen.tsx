@@ -18,7 +18,7 @@ function ImportHeader() {
   if (!session) return null;
   return (
     <Box component="header" sx={{ height: 48, flexShrink: 0, display: 'flex', alignItems: 'center', gap: space(8), px: space(12), backgroundColor: c('c-appbar-surface'), borderBottom: `${stroke(2)} solid ${c('c-divider')}` }}>
-      <IconButton icon="home" label="Home" size={28} onClick={leave} />
+      <IconButton icon="house" label="Home" size={28} onClick={leave} />
       <Box sx={{ width: '1px', height: 16, backgroundColor: c('c-divider') }} />
       <EditableName
         value={session.addingTo ?? session.albumName}
@@ -29,8 +29,8 @@ function ImportHeader() {
         variant="label-13m"
       />
       <Box sx={{ flex: 1 }} />
-      <IconButton icon="chat_bubble" label="Chat" size={28} tooltip={false} />
-      <IconButton icon="more_vert" label="More" size={28} tooltip={false} />
+      <IconButton icon="chat-circle" label="Chat" size={28} tooltip={false} />
+      <IconButton icon="dots-three-vertical" label="More" size={28} tooltip={false} />
     </Box>
   );
 }
@@ -52,9 +52,9 @@ function PhotoToolbar({ onSources, onDestination }: { onSources?: () => void; on
   const close = () => setMenu(null);
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: space(6), px: space(12), height: 44, flexShrink: 0, borderBottom: `${stroke(2)} solid ${c('c-divider')}`, overflowX: 'auto' }}>
-      {onSources && <IconButton icon="sd_card" label="Sources" size={28} onClick={onSources} />}
+      {onSources && <IconButton icon="sim-card" label="Sources" size={28} onClick={onSources} />}
       <Checkbox checked={!!shown.length && sel === shown.length} indeterminate={sel > 0 && sel < shown.length} disabled={!shown.length} onChange={(v) => selectWhere(v ? 'all' : 'none')} ariaLabel="Select all photos" />
-      <IconButton ref={refs.select} icon="keyboard_arrow_down" label="Selection" onClick={() => setMenu('select')} />
+      <IconButton ref={refs.select} icon="caret-down" label="Selection" onClick={() => setMenu('select')} />
       {!s.isInPlace && (
         <SegmentedTabs
           value={viewMode}
@@ -62,18 +62,18 @@ function PhotoToolbar({ onSources, onDestination }: { onSources?: () => void; on
           variant="icon"
           size={28}
           ariaLabel="Layout"
-          options={[{ value: 'list', icon: 'view_list', tooltip: 'List' }, { value: 'grid', icon: 'grid_view', tooltip: 'Grid' }]}
+          options={[{ value: 'list', icon: 'list-bullets', tooltip: 'List' }, { value: 'grid', icon: 'squares-four', tooltip: 'Grid' }]}
         />
       )}
-      <FilterButton ref={refs.filter} icon="filter_alt" tooltip="File types" active={menu === 'filter' || !s.fileTypes.raw || !s.fileTypes.jpeg} onClick={() => setMenu('filter')} />
-      <FilterButton ref={refs.sort} icon="swap_vert" tooltip="Sort" active={menu === 'sort'} onClick={() => setMenu('sort')} />
-      <FilterButton ref={refs.group} label={<Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>Group By: {groupLabel}</Box>} icon="workspaces" tooltip="Group by" caret active={menu === 'group'} onClick={() => setMenu('group')} />
+      <FilterButton ref={refs.filter} icon="funnel" tooltip="File types" active={menu === 'filter' || !s.fileTypes.raw || !s.fileTypes.jpeg} onClick={() => setMenu('filter')} />
+      <FilterButton ref={refs.sort} icon="arrows-down-up" tooltip="Sort" active={menu === 'sort'} onClick={() => setMenu('sort')} />
+      <FilterButton ref={refs.group} label={<Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>Group By: {groupLabel}</Box>} icon="circles-three" tooltip="Group by" caret active={menu === 'group'} onClick={() => setMenu('group')} />
       <Box sx={{ flex: 1 }} />
       <Box sx={{ display: 'flex', alignItems: 'center', gap: space(6), color: t('ui-type-2'), whiteSpace: 'nowrap' }}>
-        <Icon name="image" size="md" />
+        <Icon name="image" size="m" />
         <Text variant="body-12r" color="ui-type-2" sx={{ fontVariantNumeric: 'tabular-nums' }}>{sel} / {shown.length}</Text>
       </Box>
-      {onDestination && <IconButton icon="drive_file_move" label="Destination" size={28} onClick={onDestination} />}
+      {onDestination && <IconButton icon="folder-simple" label="Destination" size={28} onClick={onDestination} />}
 
       <Menu open={menu === 'select'} anchorEl={refs.select.current} onClose={close} width={220} align="left">
         <MenuItem label="All" onClick={() => (selectWhere('all'), close())} />

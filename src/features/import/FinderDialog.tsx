@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { FINDER_FAVORITES, FINDER_LOCATIONS, finderList, type FinderItem } from '../../app/data/mockImport';
 import { useImportStore, type FinderMode } from '../../app/store/useImportStore';
 import { plural } from '../../app/lib/hash';
-import { Button, Dialog, Icon, IconButton, Select, Text, c, radius, space, stroke, t, textStyle } from '../../design-system';
+import { Button, Dialog, Icon, IconButton, Select, Text, c, radius, space, stroke, t, textStyle, type IconName, type SelectOption } from '../../design-system';
 
 const START: Record<FinderMode, string> = {
   import: '~/Pictures',
@@ -82,7 +82,7 @@ export function FinderDialog() {
   else if (folders) label = folders === 1 ? 'Import Folder' : `Import ${folders} Folders`;
   const importDisabled = filesMode && !files;
 
-  const sideItem = (label: string, p: string, icon: string, eject?: boolean) => (
+  const sideItem = (label: string, p: string, icon: IconName, eject?: boolean) => (
     <ButtonBase
       key={p}
       onClick={() => go(p)}
@@ -93,9 +93,9 @@ export function FinderDialog() {
         '&:hover': { backgroundColor: t('ui-surface-transparent--overlay2') },
       }}
     >
-      <Icon name={icon} size="md" />
+      <Icon name={icon} size="m" />
       <Box component="span" sx={{ flex: 1, textAlign: 'left', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{label}</Box>
-      {eject && <Icon name="eject" size="sm" />}
+      {eject && <Icon name="eject" size="s" />}
     </ButtonBase>
   );
 
@@ -110,12 +110,12 @@ export function FinderDialog() {
     >
       <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: space(8), px: space(12), height: 44, borderBottom: `${stroke(2)} solid ${c('c-divider')}`, flexShrink: 0 }}>
-          <IconButton icon="chevron_left" label="Back" size={28} disabled={!history.length} onClick={back} />
+          <IconButton icon="caret-left" label="Back" size={28} disabled={!history.length} onClick={back} />
           <Text variant="heading-13sb" color="ui-type-0" truncate sx={{ flex: 1 }}>{nameOf(path)}</Text>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: space(4), color: t('ui-type-3'), ...textStyle('body-12r') }}>
-            <Icon name="search" size="md" /> {!phone && 'Search'}
+            <Icon name="magnifying-glass" size="m" /> {!phone && 'Search'}
           </Box>
-          {phone && <IconButton icon="close" label="Close" size={28} onClick={close} />}
+          {phone && <IconButton icon="x" label="Close" size={28} onClick={close} />}
         </Box>
         {phone && (
           <Box sx={{ p: space(8), borderBottom: `${stroke(2)} solid ${c('c-divider')}` }}>
@@ -124,10 +124,10 @@ export function FinderDialog() {
               value={path}
               onChange={(v) => go(v)}
               options={[
-                ...FINDER_FAVORITES.map((n) => ({ value: favPath(n), label: n, group: 'Favorites', icon: 'folder' })),
-                ...FINDER_LOCATIONS.map((n) => ({ value: locPath(n), label: n, group: 'Locations', icon: n === 'Macintosh HD' ? 'hard_drive' : 'sd_card' })),
-                ...(FINDER_FAVORITES.map(favPath).concat(FINDER_LOCATIONS.map(locPath)).includes(path) ? [] : [{ value: path, label: nameOf(path), icon: 'folder_open' }]),
-              ]}
+                ...FINDER_FAVORITES.map((n) => ({ value: favPath(n), label: n, group: 'Favorites', icon: 'folder' as const })),
+                ...FINDER_LOCATIONS.map((n) => ({ value: locPath(n), label: n, group: 'Locations', icon: n === 'Macintosh HD' ? ('hard-drive' as const) : ('sim-card' as const) })),
+                ...(FINDER_FAVORITES.map(favPath).concat(FINDER_LOCATIONS.map(locPath)).includes(path) ? [] : [{ value: path, label: nameOf(path), icon: 'folder-open' as const }]),
+              ] satisfies SelectOption<string>[]}
             />
           </Box>
         )}
@@ -135,9 +135,9 @@ export function FinderDialog() {
           {!phone && (
             <Box sx={{ width: 168, flexShrink: 0, p: space(8), borderRight: `${stroke(2)} solid ${c('c-divider')}`, overflowY: 'auto', backgroundColor: t('ui-surface-1') }}>
               <Text variant="subheading-11sb" color="ui-type-3" component="div" sx={{ px: space(8), py: space(6) }}>Favorites</Text>
-              {FINDER_FAVORITES.map((n) => sideItem(n, favPath(n), n === 'Downloads' ? 'download' : n === 'Desktop' ? 'desktop_mac' : 'folder'))}
+              {FINDER_FAVORITES.map((n) => sideItem(n, favPath(n), n === 'Downloads' ? 'download-simple' : n === 'Desktop' ? 'desktop' : 'folder'))}
               <Text variant="subheading-11sb" color="ui-type-3" component="div" sx={{ px: space(8), pt: space(12), pb: space(6) }}>Locations</Text>
-              {FINDER_LOCATIONS.map((n) => sideItem(n, locPath(n), n === 'Macintosh HD' ? 'hard_drive' : 'sd_card', n !== 'Macintosh HD'))}
+              {FINDER_LOCATIONS.map((n) => sideItem(n, locPath(n), n === 'Macintosh HD' ? 'hard-drive' : 'sim-card', n !== 'Macintosh HD'))}
             </Box>
           )}
           <Box sx={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
@@ -166,7 +166,7 @@ export function FinderDialog() {
                     }}
                   >
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: space(8), minWidth: 0 }}>
-                      <Icon name={i.kind === 'folder' ? 'folder' : i.kind === 'image' ? 'image' : 'description'} size="md" filled={i.kind === 'folder'} color={sel ? undefined : i.kind === 'folder' ? t('ui-type-accent') : undefined} />
+                      <Icon name={i.kind === 'folder' ? 'folder' : i.kind === 'image' ? 'image' : 'file-text'} size="m" filled={i.kind === 'folder'} color={sel ? undefined : i.kind === 'folder' ? t('ui-type-accent') : undefined} />
                       <Box component="span" sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{i.name}</Box>
                     </Box>
                     <Box component="span" sx={{ color: sel ? t('ui-type-white') : t('ui-type-3') }}>

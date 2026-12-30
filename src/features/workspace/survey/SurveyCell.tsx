@@ -138,19 +138,19 @@ export const SurveyCell = memo(function SurveyCell(p: SurveyCellProps) {
           <Box sx={{ position: 'absolute', top: 6, left: 6, display: 'flex', gap: '4px' }}>
             {p.flagged && (
               <Box sx={{ width: 20, height: 20, borderRadius: '4px', bgcolor: t('ui-surface-transparent--overlay0'), display: 'flex', alignItems: 'center', justifyContent: 'center', color: t('ui-type-0') }}>
-                <Icon name="flag" size="sm" filled />
+                <Icon name="flag" size="s" filled />
               </Box>
             )}
             {face && (
               <Box sx={{ height: 20, px: '4px', borderRadius: '4px', bgcolor: t('ui-surface-transparent--overlay0'), display: 'flex', alignItems: 'center', gap: '4px' }}>
-                <Icon name={face.eyesOpen ? 'visibility' : 'visibility_off'} size="sm" filled color={face.eyesOpen ? t('ui-type-accent--default--success') : t('ui-type-accent--default--warning')} />
+                <Icon name={face.eyesOpen ? 'eye' : 'eye-slash'} size="s" filled color={face.eyesOpen ? t('ui-type-accent--default--success') : t('ui-type-accent--default--warning')} />
                 <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: face.focus === 'sharp' ? t('ui-type-accent--default--success') : face.focus === 'soft' ? t('ui-type-accent--default--warning') : t('ui-type-accent--default--error') }} />
               </Box>
             )}
           </Box>
           {p.canHide && hover && (
             <Box sx={{ position: 'absolute', top: 4, right: 4 }} onPointerDown={(e) => e.stopPropagation()} onPointerUp={(e) => e.stopPropagation()}>
-              <IconButton icon="visibility_off" label="Hide from view" shortcut="⌘ Click" onClick={p.onHide} sx={{ bgcolor: t('ui-surface-transparent--overlay0') }} />
+              <IconButton icon="eye-slash" label="Hide from view" shortcut="⌘ Click" onClick={p.onHide} sx={{ bgcolor: t('ui-surface-transparent--overlay0') }} />
             </Box>
           )}
         </Box>
@@ -169,7 +169,7 @@ export const SurveyCell = memo(function SurveyCell(p: SurveyCellProps) {
             {p.photo.name}
           </Box>
           <RatingChip value={p.rating} onChange={p.onRate} />
-          <IconButton icon="flag" label={p.flagged ? 'Unflag' : 'Flag'} shortcut="D" selected={p.flagged} onClick={p.onFlag} size={20} iconSize="sm" />
+          <IconButton icon="flag" label={p.flagged ? 'Unflag' : 'Flag'} shortcut="D" selected={p.flagged} onClick={p.onFlag} size={20} iconSize="s" />
         </Box>
       </Box>
     </Box>

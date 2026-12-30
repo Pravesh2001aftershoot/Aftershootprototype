@@ -32,7 +32,7 @@ If a change touches more than one area, update every matching doc. Each doc has 
 - All UI is composed from `src/design-system` (import from `design-system`, never from a component file path in features).
 - Every DS component is built on **MUI (Material UI, `@mui/material`)** — not Microsoft Fluent / any other kit.
 - Never hard-code colours, spacing, radii or font sizes in features. Use the token helpers: `t()` semantic, `c()` component, `space()`, `radius()`, `stroke()`, `textStyle()`.
-- Icons: only `<Icon name="…">` (Material Symbols). Sizes sm 12 · md 16 · lg 20 · xl 24. Outlined by default, `filled` for active/selected/primary/status.
+- Icons: only `<Icon name="…">` (Phosphor, kebab-case names registered in `src/design-system/components/Icon/icons.ts`). Sizes S 12 · M 16 · L 20 · XL 24 (`size="s" | "m" | "l" | "xl"`). Regular weight by default, `filled` for active/selected/primary/status. Need a new icon? Add it to `icons.ts`.
 - MUI layout primitives (`Box`, `Stack`, `Drawer`, `useMediaQuery`, `Collapse`) are fine in features. Visual MUI components (Button, Dialog, Menu, Slider…) must go through a DS wrapper.
 - Need something the DS lacks? Add a DS component (see Rule 3) rather than styling one-off UI in a feature.
 

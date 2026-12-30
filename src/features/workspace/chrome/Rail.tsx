@@ -68,11 +68,11 @@ export function Rail({ items, selectedKey, onSelect, orientation = 'vertical' }:
             backgroundColor: selected ? c('c-icon-button-surface-selected') : hovered ? c('c-icon-button-surface-hover') : 'transparent',
             border: `${stroke(1)} solid ${selected ? c('c-icon-button-edge-selected') : 'transparent'}`,
             transition: 'background-color .2s, color .2s',
-            '& .material-symbols-outlined': { transition: 'transform .35s ease, font-variation-settings .3s ease' },
-            '&:hover .material-symbols-outlined': { transform: 'rotate(-8deg) scale(1.08)' },
+            '& .ds-icon': { transition: 'transform .35s ease' },
+            '&:hover .ds-icon': { transform: 'rotate(-8deg) scale(1.08)' },
           }}
         >
-          <Icon name={item.icon} size="lg" filled={selected || hovered} color={item.tone === 'brand' && hovered ? t('ui-type-accent') : undefined} />
+          <Icon name={item.icon} size="l" filled={selected || hovered} color={item.tone === 'brand' && hovered ? t('ui-type-accent') : undefined} />
         </ButtonBase>
         {vertical && showLabel === item.key && (
           <Box

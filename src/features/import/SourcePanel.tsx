@@ -6,7 +6,7 @@ import {
   Button, Checkbox, Icon, IconButton, Menu, MenuDivider, MenuItem, Text, Tooltip, c, radius, space, stroke, t, textStyle,
 } from '../../design-system';
 
-const KIND_ICON = { card: 'sd_card', drive: 'hard_drive', computer: 'laptop_mac' } as const;
+const KIND_ICON = { card: 'sim-card', drive: 'hard-drive', computer: 'laptop' } as const;
 
 function FolderTree({ src }: { src: ImportSource }) {
   const hidden = useImportStore((s) => s.session?.hidden ?? []);
@@ -32,7 +32,7 @@ function FolderTree({ src }: { src: ImportSource }) {
             onClick={() => setOpen(expanded ? open.filter((x) => x !== f) : [...open, f])}
             sx={{ width: 16, height: 16, visibility: kids.length ? 'visible' : 'hidden', color: t('ui-type-3'), borderRadius: radius('xs') }}
           >
-            <Icon name="arrow_right" size="md" style={{ transform: expanded ? 'rotate(90deg)' : 'none', transition: 'transform .15s' }} />
+            <Icon name="caret-right" size="m" style={{ transform: expanded ? 'rotate(90deg)' : 'none', transition: 'transform .15s' }} />
           </ButtonBase>
           <Checkbox size={12} checked={!hid} indeterminate={!hid && partly(f)} onChange={(v) => setFolderVisible(src.id, f, v)} ariaLabel={`Show ${f}`} />
           <Box component="span" sx={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', color: hid ? t('ui-type-3') : t('ui-type-1') }}>{f.split('/').pop()}</Box>
@@ -55,7 +55,7 @@ function SourceCard({ src }: { src: ImportSource }) {
   return (
     <Box sx={{ p: space(10), borderRadius: radius('lg'), backgroundColor: t('ui-surface-2'), border: `${stroke(2)} solid ${c('c-divider')}` }}>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: space(8) }}>
-        <Icon name={KIND_ICON[src.kind]} size="md" color={t('ui-type-2')} />
+        <Icon name={KIND_ICON[src.kind]} size="m" color={t('ui-type-2')} />
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Text variant="label-12m" color="ui-type-0" truncate component="div">{src.name}</Text>
           {src.pickedFrom && <Text variant="body-12r" color="ui-type-3" truncate component="div">from {src.pickedFrom}</Text>}
@@ -69,25 +69,25 @@ function SourceCard({ src }: { src: ImportSource }) {
             </Tooltip>
           )
         ) : (
-          <IconButton ref={ref} icon="more_vert" label="Source options" onClick={() => setMenu(true)} />
+          <IconButton ref={ref} icon="dots-three-vertical" label="Source options" onClick={() => setMenu(true)} />
         )}
       </Box>
       {src.ingested ? (
         <Box sx={{ display: 'flex', alignItems: 'center', gap: space(6), mt: space(6), ...textStyle('body-12r'), color: t('ui-type-2') }}>
           <Box component="span" sx={{ flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>Ingested • {src.ingestedTo?.split('/').pop()}</Box>
           <span>{src.photos.length}</span>
-          <Icon name="verified" size="md" filled color={t('ui-surface-selected')} />
+          <Icon name="seal-check" size="m" filled color={t('ui-surface-selected')} />
         </Box>
       ) : (
         <FolderTree src={src} />
       )}
       <Menu open={menu} anchorEl={ref.current} onClose={() => setMenu(false)} width={220}>
-        <MenuItem label="Show in Finder" icon="folder_open" onClick={() => (setMenu(false), toast(`Opens Finder at ${src.path}`))} />
+        <MenuItem label="Show in Finder" icon="folder-open" onClick={() => (setMenu(false), toast(`Opens Finder at ${src.path}`))} />
         {!src.isFiles && (
           <MenuItem label="Include subfolders" leading={<Checkbox checked={src.includeSubfolders} />} onClick={() => setSub(src.id, !src.includeSubfolders)} />
         )}
         <MenuDivider />
-        <MenuItem label="Remove" icon="delete" negative onClick={() => (setMenu(false), remove(src.id))} />
+        <MenuItem label="Remove" icon="trash" negative onClick={() => (setMenu(false), remove(src.id))} />
       </Menu>
     </Box>
   );
@@ -109,14 +109,14 @@ export function SourcePanel() {
         {ordered.map((s) => <SourceCard key={s.id} src={s} />)}
       </Box>
       <Box sx={{ p: space(12), borderTop: `${stroke(2)} solid ${c('c-divider')}`, position: 'sticky', bottom: 0, backgroundColor: c('c-panel-surface') }}>
-        <Button fullWidth variant="secondary" startIcon="add" onClick={(e) => setPos({ left: e.clientX, top: e.clientY })}>Add Source</Button>
+        <Button fullWidth variant="secondary" startIcon="plus" onClick={(e) => setPos({ left: e.clientX, top: e.clientY })}>Add Source</Button>
       </Box>
       <Menu open={!!pos} position={pos} onClose={() => setPos(null)} width={200} align="left">
-        <MenuItem label="CANON 720D" icon="sd_card" onClick={() => (setPos(null), addCard('CANON 720D'))} />
-        <MenuItem label="SANDISK" icon="sd_card" onClick={() => (setPos(null), addCard('SANDISK'))} />
+        <MenuItem label="CANON 720D" icon="sim-card" onClick={() => (setPos(null), addCard('CANON 720D'))} />
+        <MenuItem label="SANDISK" icon="sim-card" onClick={() => (setPos(null), addCard('SANDISK'))} />
         <MenuDivider />
-        <MenuItem label="Add Folder" icon="create_new_folder" onClick={() => (setPos(null), openFinder('addFolder'))} />
-        <MenuItem label="Add Files" icon="note_add" onClick={() => (setPos(null), openFinder('addFiles'))} />
+        <MenuItem label="Add Folder" icon="folder-plus" onClick={() => (setPos(null), openFinder('addFolder'))} />
+        <MenuItem label="Add Files" icon="file-plus" onClick={() => (setPos(null), openFinder('addFiles'))} />
       </Menu>
     </Box>
   );

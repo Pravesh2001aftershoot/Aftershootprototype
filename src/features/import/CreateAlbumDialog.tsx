@@ -4,14 +4,14 @@ import { GENRES, type Genre } from '../../app/data/albums';
 import { selectedShown, useImportStore } from '../../app/store/useImportStore';
 import type { Section } from '../../app/store/useAppStore';
 import { plural } from '../../app/lib/hash';
-import { Button, Dialog, Select, SelectableCard, Switch, Text, space } from '../../design-system';
+import { Button, Dialog, Select, SelectableCard, Switch, Text, space, type IconName } from '../../design-system';
 
 type Mode = Section | 'oneclick';
-const MODES: { value: Mode; title: string; icon: string; aria: string; brand?: boolean }[] = [
-  { value: 'cull', title: 'Cull', icon: 'content_cut', aria: 'Cull — Pick the keepers' },
-  { value: 'edit', title: 'Edit', icon: 'tune', aria: 'Edit — Apply your AI style' },
-  { value: 'retouch', title: 'Retouch', icon: 'face_retouching_natural', aria: 'Retouch — Polish skin and remove distractions' },
-  { value: 'oneclick', title: 'One Click', icon: 'bolt', aria: 'One Click — Cull, edit, retouch and export in one go', brand: true },
+const MODES: { value: Mode; title: string; icon: IconName; aria: string; brand?: boolean }[] = [
+  { value: 'cull', title: 'Cull', icon: 'scissors', aria: 'Cull — Pick the keepers' },
+  { value: 'edit', title: 'Edit', icon: 'sliders-horizontal', aria: 'Edit — Apply your AI style' },
+  { value: 'retouch', title: 'Retouch', icon: 'user-focus', aria: 'Retouch — Polish skin and remove distractions' },
+  { value: 'oneclick', title: 'One Click', icon: 'lightning', aria: 'One Click — Cull, edit, retouch and export in one go', brand: true },
 ];
 
 /** Last step for a new album: genre and where to start. */

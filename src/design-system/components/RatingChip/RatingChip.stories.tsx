@@ -1,5 +1,5 @@
 import preview from '../../../../.storybook/preview';
-import { Box } from '@mui/material';
+import { Box, ButtonBase } from '@mui/material';
 import { useState } from 'react';
 import { expect, fn } from 'storybook/test';
 import { RatingChip, type Rating } from './RatingChip';
@@ -32,5 +32,24 @@ export const Interactive = meta.story({
     await expect(canvas.getByRole('radio', { name: '4 stars' })).toHaveAttribute('aria-checked', 'true');
     await userEvent.click(canvas.getByRole('radio', { name: '4 stars' }));
     await expect(args.onChange).toHaveBeenLastCalledWith(0);
+  },
+});
+
+const rowClick = fn();
+
+/** Sits inside a clickable row (a real <button>) without nesting buttons; clicking it does not click the row. */
+export const InsideClickableRow = meta.story({
+  args: { value: 3, onChange: fn() },
+  render: (args) => (
+    <ButtonBase onClick={rowClick} sx={{ gap: 1, p: 1, justifyContent: 'space-between', width: 280, border: '1px dashed', borderColor: 'divider', borderRadius: 1 }}>
+      <span>Clickable row</span>
+      <RatingChip {...args} />
+    </ButtonBase>
+  ),
+  play: async ({ canvas, canvasElement, userEvent, args }) => {
+    await expect(canvasElement.querySelectorAll('button button')).toHaveLength(0);
+    await userEvent.click(canvas.getByRole('radio', { name: '5 stars' }));
+    await expect(args.onChange).toHaveBeenCalled();
+    await expect(rowClick).not.toHaveBeenCalled();
   },
 });

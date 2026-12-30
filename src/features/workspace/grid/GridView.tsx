@@ -44,14 +44,14 @@ const GridTile = memo(function GridTile({
           <>
             {showStack && photo.stackSize > 1 && (
               <Tooltip title={`${photo.stackSize} duplicates`}>
-                <span><Tag size={16} icon="stacks">{photo.stackSize}</Tag></span>
+                <span><Tag size={16} icon="stack">{photo.stackSize}</Tag></span>
               </Tooltip>
             )}
             {status.includes('edited') && (
-              <Tooltip title="Edited"><span style={{ display: 'inline-flex', color: t('ui-type-2') }}><Icon name="palette" size="md" /></span></Tooltip>
+              <Tooltip title="Edited"><span style={{ display: 'inline-flex', color: t('ui-type-2') }}><Icon name="palette" size="m" /></span></Tooltip>
             )}
             {status.includes('retouched') && (
-              <Tooltip title="Retouched"><span style={{ display: 'inline-flex', color: t('ui-type-2') }}><Icon name="healing" size="md" /></span></Tooltip>
+              <Tooltip title="Retouched"><span style={{ display: 'inline-flex', color: t('ui-type-2') }}><Icon name="bandaids" size="m" /></span></Tooltip>
             )}
           </>
         }
@@ -64,9 +64,9 @@ const GridTile = memo(function GridTile({
         }
         footer={
           <>
-            <Icon name="kid_star" size="md" filled={highlighted} color={highlighted ? t('ui-type-0') : t('ui-type-4')} aria-label={highlighted ? 'Highlighted' : undefined} />
+            <Icon name="star-four" size="m" filled={highlighted} color={highlighted ? t('ui-type-0') : t('ui-type-4')} aria-label={highlighted ? 'Highlighted' : undefined} />
             <RatingChip value={rating} onChange={(r) => onRate(photo, r)} />
-            <Icon name="flag" size="md" filled={flagged} color={flagged ? t('ui-type-0') : t('ui-type-4')} />
+            <Icon name="flag" size="m" filled={flagged} color={flagged ? t('ui-type-0') : t('ui-type-4')} />
           </>
         }
       />
@@ -134,7 +134,7 @@ export function GridView() {
   if (tethered) {
     return (
       <Box sx={{ flex: 1, position: 'relative', bgcolor: c('c-canvas-surface') }}>
-        <EmptyState icon="photo_camera" title="Waiting for your first shot" body="Press your camera shutter or click Capture" />
+        <EmptyState icon="camera" title="Waiting for your first shot" body="Press your camera shutter or click Capture" />
         <CaptureButton />
       </Box>
     );
@@ -184,7 +184,7 @@ export function CaptureButton() {
           '&:hover': { bgcolor: c('c-button-primary-surface-hover') },
         }}
       >
-        <Icon name="photo_camera" size="xl" filled />
+        <Icon name="camera" size="xl" filled />
       </ButtonBase>
     </Tooltip>
   );

@@ -3,12 +3,13 @@
  * Keep these stable; both sides import from here.
  */
 import type { ReactNode } from 'react';
+import type { IconName } from '../../design-system';
 import type { Photo } from '../../app/data/photos';
 
 /** An icon in the right-hand rail. */
 export interface RailItem {
   key: string;
-  icon: string;
+  icon: IconName;
   label: string;
   shortcut?: string;
   /** 'bottom' items sit at the bottom of the rail (Spray Can, Keyboard shortcuts). */

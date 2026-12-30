@@ -11,12 +11,12 @@ function Demo({ width = 240 }: { width?: number }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button ref={ref} onClick={() => setOpen(true)} endIcon="keyboard_arrow_down">Open menu</Button>
+      <Button ref={ref} onClick={() => setOpen(true)} endIcon="caret-down">Open menu</Button>
       <Menu open={open} anchorEl={ref.current} onClose={() => setOpen(false)} width={width} align="left">
         <MenuHeading action={<Button variant="ghost" size={24}>Clear</Button>}>Export to</MenuHeading>
         <MenuItem
           label="Export Image"
-          icon="ios_share"
+          icon="export"
           submenu={
             <>
               <MenuItem label="Export to Folder…" />
@@ -26,11 +26,11 @@ function Demo({ width = 240 }: { width?: number }) {
           }
         />
         <MenuItem label="Flag Image" icon="flag" shortcut="D" />
-        <MenuItem label="Open in Loupe View" icon="crop_square" shortcut="L" />
+        <MenuItem label="Open in Loupe View" icon="square" shortcut="L" />
         <MenuItem label="Show scores" checkable checked />
         <MenuItem label="Set as Album Cover" disabled />
         <MenuDivider />
-        <MenuItem label="Delete Image" icon="delete" shortcut="⌫" negative />
+        <MenuItem label="Delete Image" icon="trash" shortcut="⌫" negative />
       </Menu>
     </>
   );

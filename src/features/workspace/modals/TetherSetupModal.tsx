@@ -51,7 +51,7 @@ export function TetherSetupModal() {
         </Box>
         <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: space(8) }}>
           <TextField label="Destination Folder" fullWidth placeholder="~/Pictures/Client Preview" value={dest} onChange={(e) => setDest(e.target.value)} />
-          <IconButton icon="folder_open" label="Choose folder" size={28} onClick={pickFolder} />
+          <IconButton icon="folder-open" label="Choose folder" size={28} onClick={pickFolder} />
         </Box>
         <Select label="File Naming" fullWidth value={naming} onChange={setNaming} options={NAMING} />
         {naming === 'prefix' && (

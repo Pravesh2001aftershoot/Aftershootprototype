@@ -32,9 +32,9 @@ export function CropPanel() {
       </PanelSection>
       <PanelSection title="Rotate & Flip" last>
         <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: space(6) }}>
-          <Button startIcon="rotate_left" onClick={() => rotate(-90)}>Left</Button>
-          <Button startIcon="rotate_right" onClick={() => rotate(90)}>Right</Button>
-          <Button startIcon="flip" onClick={() => setEdit([id], 'crop:flip', edits?.['crop:flip'] === 1 ? undefined : 1, 'Flip Horizontal')}>Flip</Button>
+          <Button startIcon="arrow-counter-clockwise" onClick={() => rotate(-90)}>Left</Button>
+          <Button startIcon="arrow-clockwise" onClick={() => rotate(90)}>Right</Button>
+          <Button startIcon="flip-horizontal" onClick={() => setEdit([id], 'crop:flip', edits?.['crop:flip'] === 1 ? undefined : 1, 'Flip Horizontal')}>Flip</Button>
         </Box>
       </PanelSection>
     </Box>

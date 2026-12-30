@@ -53,7 +53,7 @@ export function DuplicatesStrip() {
               })
             )}
           </Box>
-          <IconButton ref={gear} icon="settings" label="Duplicate options" onClick={() => setMenuOpen(true)} />
+          <IconButton ref={gear} icon="gear" label="Duplicate options" onClick={() => setMenuOpen(true)} />
           <Menu open={menuOpen} anchorEl={gear.current} onClose={() => setMenuOpen(false)} width={220}>
             <MenuItem label="Sort by Importance" checkable checked={dupPrefs.sortByImportance} onClick={() => setDupPrefs({ sortByImportance: !dupPrefs.sortByImportance })} />
             <MenuItem label="Cycle through Duplicates" checkable checked={dupPrefs.cycle} onClick={() => setDupPrefs({ cycle: !dupPrefs.cycle })} />

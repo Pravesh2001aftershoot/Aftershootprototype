@@ -14,7 +14,7 @@ function Row({ label, children, info }: { label: string; children: ReactNode; in
         {label}
         {info && (
           <Tooltip title={info}>
-            <span style={{ display: 'inline-flex' }}><Icon name="info" size="sm" /></span>
+            <span style={{ display: 'inline-flex' }}><Icon name="info" size="s" /></span>
           </Tooltip>
         )}
       </Box>

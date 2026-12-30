@@ -73,7 +73,7 @@ export function CullFilterSidebar() {
             }}
             sx={{ color: t('ui-type-2'), borderRadius: radius('sm') }}
           >
-            <Icon name="keyboard_arrow_down" size="md" style={{ transform: open[key] ? 'none' : 'rotate(-90deg)', transition: 'transform .2s' }} />
+            <Icon name="caret-down" size="m" style={{ transform: open[key] ? 'none' : 'rotate(-90deg)', transition: 'transform .2s' }} />
           </ButtonBase>
           <Checkbox checked={st.all} indeterminate={st.some} onChange={() => toggleGroup(items)} ariaLabel={label} />
           <Box sx={{ flex: 1 }}>{label}</Box>
@@ -86,7 +86,7 @@ export function CullFilterSidebar() {
               <Checkbox checked={filters.cull.includes(v)} onChange={() => toggleOne(v)} ariaLabel={VERDICT_LABEL[v]} />
               <Box sx={{ flex: 1 }}>{VERDICT_LABEL[v]}</Box>
               {v === 'highlights' ? (
-                <Icon name="auto_awesome" size="sm" filled color={t('ui-type-2')} />
+                <Icon name="sparkle" size="s" filled color={t('ui-type-2')} />
               ) : (
                 <Box sx={{ width: 10, height: 10, borderRadius: radius('xs'), bgcolor: ratingSurface(VERDICT_RATING[v]) }} />
               )}
@@ -102,20 +102,20 @@ export function CullFilterSidebar() {
       title="Cull Filters"
       adornment={
         <Tooltip title="AI groups photos into selections and photos to review">
-          <span style={{ display: 'inline-flex', color: t('ui-type-3') }}><Icon name="info" size="sm" /></span>
+          <span style={{ display: 'inline-flex', color: t('ui-type-3') }}><Icon name="info" size="s" /></span>
         </Tooltip>
       }
-      actions={<Button variant="ghost" size={24} startIcon="refresh" onClick={() => openModal('cullSettings')}>Restart</Button>}
+      actions={<Button variant="ghost" size={24} startIcon="arrow-clockwise" onClick={() => openModal('cullSettings')}>Restart</Button>}
     >
       <Row active={filters.picked} onClick={() => setFilters({ picked: !filters.picked }, 'cull')}>
-        <Icon name="flag" size="md" filled={filters.picked} />
+        <Icon name="flag" size="m" filled={filters.picked} />
         <Box sx={{ flex: 1 }}>My Selections</Box>
         <Box sx={{ color: t('ui-type-3') }}>{Object.keys(flagged).length}</Box>
       </Row>
       {group('ai', 'AI Selections', AI_SELECTIONS, <Tag size={16} tone="success">5 ★</Tag>)}
       {group('review', 'For Review', FOR_REVIEW)}
       <Row onClick={() => clearFilters('cull')}>
-        <Icon name="photo_library" size="md" />
+        <Icon name="images" size="m" />
         <Box sx={{ flex: 1 }}>All Photos</Box>
         <Box sx={{ color: t('ui-type-3') }}>{photos.length}</Box>
       </Row>

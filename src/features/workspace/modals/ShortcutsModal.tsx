@@ -61,7 +61,7 @@ export function ShortcutsModal() {
   return (
     <Dialog open={open} onClose={() => close('shortcuts')} title="Keyboard Shortcuts" width={760}>
       <Box sx={{ position: 'sticky', top: 0, zIndex: 1, bgcolor: 'var(--c-dialog-surface)', pb: space(12) }}>
-        <TextField fullWidth startIcon="search" placeholder="Search shortcuts" value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
+        <TextField fullWidth startIcon="magnifying-glass" placeholder="Search shortcuts" value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
       </Box>
       {groups.length === 0 && <Box sx={{ ...textStyle('body-13r'), color: t('ui-type-3'), py: space(24), textAlign: 'center' }}>No shortcuts match “{q}”.</Box>}
       <Box sx={{ columns: { xs: 1, md: 2 }, columnGap: space(24) }}>

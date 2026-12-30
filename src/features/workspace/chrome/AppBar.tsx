@@ -44,7 +44,7 @@ export function AppBar() {
       }}
     >
       <Box sx={side}>
-        <IconButton icon="home" label="Home" size={28} onClick={goHome} />
+        <IconButton icon="house" label="Home" size={28} onClick={goHome} />
         <ButtonBase
           aria-label="Album name"
           sx={{
@@ -55,14 +55,14 @@ export function AppBar() {
           <Box component="span" sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{albumName}</Box>
           {!compact && (
             <Box component="span" className="pencil" sx={{ display: 'inline-flex', color: t('ui-type-3') }}>
-              <Icon name="edit" size="sm" />
+              <Icon name="pencil-simple" size="s" />
             </Box>
           )}
         </ButtonBase>
         {compact ? (
-          <IconButton icon="add_photo_alternate" label="Add photos" size={28} onClick={() => openNewAlbum(albumName)} />
+          <IconButton icon="image-square" label="Add photos" size={28} onClick={() => openNewAlbum(albumName)} />
         ) : (
-          <Button variant="ghost" startIcon="add" size={28} onClick={() => openNewAlbum(albumName)}>Add</Button>
+          <Button variant="ghost" startIcon="plus" size={28} onClick={() => openNewAlbum(albumName)}>Add</Button>
         )}
       </Box>
 
@@ -74,11 +74,11 @@ export function AppBar() {
         <ExportMenu />
         {!compact && (
           <Box sx={{ position: 'relative', display: 'inline-flex' }}>
-            <IconButton icon="chat_bubble" label="Chat" size={28} tooltip={false} />
+            <IconButton icon="chat-circle" label="Chat" size={28} tooltip={false} />
             <Box sx={{ position: 'absolute', top: 5, right: 5, width: 6, height: 6, borderRadius: '50%', bgcolor: p('ui-color-green-500'), pointerEvents: 'none' }} />
           </Box>
         )}
-        <IconButton ref={flagsRef} icon="more_vert" label="Prototype flags" size={28} onClick={() => setFlagsOpen(true)} selected={flagsOpen} />
+        <IconButton ref={flagsRef} icon="dots-three-vertical" label="Prototype flags" size={28} onClick={() => setFlagsOpen(true)} selected={flagsOpen} />
         <Menu open={flagsOpen} anchorEl={flagsRef.current} onClose={() => setFlagsOpen(false)} width={300}>
           <MenuHeading>Prototype flags</MenuHeading>
           <Box sx={{ px: space(8), py: space(8), display: 'flex', flexDirection: 'column', gap: space(6) }}>

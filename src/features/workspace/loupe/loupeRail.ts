@@ -3,16 +3,16 @@ import type { RailItem } from '../contracts';
 
 /** Loupe rail icons per tab. Keys equal LoupeTool values. */
 export function loupeRailItems(tab: Tab): RailItem[] {
-  if (tab === 'cull') return [{ key: 'aiCulling', icon: 'content_cut', label: 'AI Culling' }];
-  if (tab === 'tether') return [{ key: 'tethering', icon: 'photo_camera', label: 'Tethering' }];
+  if (tab === 'cull') return [{ key: 'aiCulling', icon: 'scissors', label: 'AI Culling' }];
+  if (tab === 'tether') return [{ key: 'tethering', icon: 'camera', label: 'Tethering' }];
   return [
-    { key: 'editing', icon: 'tune', label: 'Manual Editing', shortcut: 'E' },
-    { key: 'crop', icon: 'crop_rotate', label: 'Crop & Rotate', shortcut: 'R' },
-    { key: 'masking', icon: 'layers', label: 'Masking', shortcut: 'M' },
-    { key: 'retouching', icon: 'face_retouching_natural', label: 'Retouching', shortcut: '⇧F', dividerBefore: true },
-    { key: 'background', icon: 'wallpaper', label: 'Background Changer', shortcut: '⇧B' },
-    { key: 'objectRemoval', icon: 'ink_eraser', label: 'Object Removal', shortcut: '⇧J' },
-    { key: 'history', icon: 'history', label: 'History', dividerBefore: true },
+    { key: 'editing', icon: 'sliders-horizontal', label: 'Manual Editing', shortcut: 'E' },
+    { key: 'crop', icon: 'crop', label: 'Crop & Rotate', shortcut: 'R' },
+    { key: 'masking', icon: 'stack-simple', label: 'Masking', shortcut: 'M' },
+    { key: 'retouching', icon: 'user-focus', label: 'Retouching', shortcut: '⇧F', dividerBefore: true },
+    { key: 'background', icon: 'mountains', label: 'Background Changer', shortcut: '⇧B' },
+    { key: 'objectRemoval', icon: 'eraser', label: 'Object Removal', shortcut: '⇧J' },
+    { key: 'history', icon: 'clock-counter-clockwise', label: 'History', dividerBefore: true },
   ];
 }
 

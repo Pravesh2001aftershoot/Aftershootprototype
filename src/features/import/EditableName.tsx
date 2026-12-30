@@ -53,7 +53,7 @@ export function EditableName({
       sx={{ gap: space(6), color: t('ui-type-0'), ...textStyle(variant), maxWidth, minWidth: 0, '& .pencil': { color: t('ui-type-3') }, '&:hover .pencil': { color: t('ui-type-1') } }}
     >
       <Box component="span" sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>{label}</Box>
-      <span className="pencil" style={{ display: 'inline-flex' }}><Icon name="edit" size="md" /></span>
+      <span className="pencil" style={{ display: 'inline-flex' }}><Icon name="pencil-simple" size="m" /></span>
     </ButtonBase>
   );
 }

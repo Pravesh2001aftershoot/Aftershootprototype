@@ -31,11 +31,12 @@ export function RatingChip({ value, onChange, size = 'sm' }: RatingChipProps) {
       {([1, 2, 3, 4, 5] as const).map((n) => {
         const on = n <= value;
         const icon = (
-          <Icon name="star" filled size="sm" style={{ fontSize: star, width: star, height: star }} color={on ? c('c-rating-star-on') : c('c-rating-star-off')} />
+          <Icon name="star" filled size="s" style={{ width: star, height: star }} color={on ? c('c-rating-star-on') : c('c-rating-star-off')} />
         );
         return onChange ? (
           <ButtonBase
             key={n}
+            component="span"
             role="radio"
             aria-checked={n === value}
             aria-label={`${n} star${n === 1 ? '' : 's'}`}

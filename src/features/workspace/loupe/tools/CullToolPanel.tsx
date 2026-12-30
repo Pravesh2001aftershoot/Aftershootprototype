@@ -48,7 +48,7 @@ export function CullToolPanel({ onFaceClick }: { onFaceClick?: (i: number) => vo
                     }}
                     sx={{ display: 'flex', color: flagged[p.id] ? t('ui-type-0') : t('ui-type-3') }}
                   >
-                    <Icon name="flag" size="md" filled={!!flagged[p.id]} />
+                    <Icon name="flag" size="m" filled={!!flagged[p.id]} />
                   </Box>
                 </Box>
               </ButtonBase>

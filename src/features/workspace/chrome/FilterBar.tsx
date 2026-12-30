@@ -1,7 +1,7 @@
 import { Box, ButtonBase, useMediaQuery, useTheme } from '@mui/material';
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import {
-  Checkbox, FilterButton, Icon, Menu, MenuHeading, radius, RATING_COLOR_NAME, ratingSurface, space, stroke, t, textStyle, type Rating,
+  Checkbox, FilterButton, Icon, Menu, MenuHeading, radius, RATING_COLOR_NAME, ratingSurface, space, stroke, t, textStyle, type Rating, type IconName,
 } from '../../../design-system';
 import { CAMERAS } from '../../../app/data/photos';
 import { activeFilterCount, emptyFilters, photoPasses, type FilterSet, type ImageStatus } from '../../../app/store/filters';
@@ -21,7 +21,7 @@ function ClearLink({ onClick }: { onClick: () => void }) {
 }
 
 /** A filter trigger with its own menu. */
-function FilterMenu(props: { label: string; icon: string; count?: number; active?: boolean; width: number; showLabel: boolean; children: ReactNode; caret?: boolean; iconNode?: ReactNode }) {
+function FilterMenu(props: { label: string; icon: IconName; count?: number; active?: boolean; width: number; showLabel: boolean; children: ReactNode; caret?: boolean; iconNode?: ReactNode }) {
   const ref = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   return (
@@ -133,14 +133,14 @@ export function FilterBar() {
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: space(2), flexShrink: 0 }}>
       <FilterButton icon="flag" iconFilled label={showLabel ? 'Picked' : undefined} tooltip={showLabel ? undefined : 'Picked'} active={f.picked} onClick={() => set({ picked: !f.picked })} />
-      <FilterButton icon="outlined_flag" iconFilled={false} label={showLabel ? 'Rejected' : undefined} tooltip={showLabel ? undefined : 'Rejected'} active={f.rejected} onClick={() => set({ rejected: !f.rejected })} />
+      <FilterButton icon="flag" iconFilled={false} label={showLabel ? 'Rejected' : undefined} tooltip={showLabel ? undefined : 'Rejected'} active={f.rejected} onClick={() => set({ rejected: !f.rejected })} />
 
       <FilterMenu label="Ratings" icon="star" count={f.ratings.length} active={f.ratings.length > 0} width={264} showLabel={showLabel} caret>
         <MenuHeading action={<ClearLink onClick={() => set({ ratings: [] })} />}>Ratings</MenuHeading>
         <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: space(4), p: space(4) }}>
           {([0, 1, 2, 3, 4, 5] as Rating[]).map((r) => (
             <Tile key={r} selected={f.ratings.includes(r)} onClick={() => set({ ratings: toggle(f.ratings, r) })} count={count({ ratings: [r] }, { ratings: true, cull: true })}>
-              {r === 0 ? <Icon name="star" size="md" /> : <Box sx={{ display: 'flex', alignItems: 'center' }}>{r}<Icon name="star" size="sm" filled /></Box>}
+              {r === 0 ? <Icon name="star" size="m" /> : <Box sx={{ display: 'flex', alignItems: 'center' }}>{r}<Icon name="star" size="s" filled /></Box>}
             </Tile>
           ))}
         </Box>
@@ -159,7 +159,7 @@ export function FilterBar() {
 
       <FilterMenu
         label="People"
-        icon="face"
+        icon="smiley"
         width={Math.min(479, typeof window !== 'undefined' ? window.innerWidth - 16 : 479)}
         active={f.people.length > 0}
         count={f.people.length}
@@ -197,7 +197,7 @@ export function FilterBar() {
       </FilterMenu>
 
       {tab !== 'cull' && cullDone && (
-        <FilterMenu label="Cull Filters" icon="auto_awesome" count={f.cull.length} active={f.cull.length > 0} width={213} showLabel={showLabel} caret>
+        <FilterMenu label="Cull Filters" icon="sparkle" count={f.cull.length} active={f.cull.length > 0} width={213} showLabel={showLabel} caret>
           <MenuHeading action={<ClearLink onClick={() => set({ cull: [] })} />}>Cull Filters</MenuHeading>
           <MenuHeading>AI Selections</MenuHeading>
           {AI_SELECTIONS.map((v) => (
@@ -212,11 +212,11 @@ export function FilterBar() {
         </FilterMenu>
       )}
 
-      <FilterMenu label="Image Status" icon="tune" count={f.status.length} active={f.status.length > 0} width={213} showLabel={showLabel} caret>
+      <FilterMenu label="Image Status" icon="sliders-horizontal" count={f.status.length} active={f.status.length > 0} width={213} showLabel={showLabel} caret>
         {statusMenu}
       </FilterMenu>
 
-      <FilterMenu label="More" icon="filter_list" count={moreCount} active={moreCount > 0} width={Math.min(419, typeof window !== 'undefined' ? window.innerWidth - 16 : 419)} showLabel={showLabel} caret>
+      <FilterMenu label="More" icon="funnel-simple" count={moreCount} active={moreCount > 0} width={Math.min(419, typeof window !== 'undefined' ? window.innerWidth - 16 : 419)} showLabel={showLabel} caret>
         <MenuHeading action={<ClearLink onClick={() => set({ more: emptyFilters().more, status: [] })} />}>More Filters</MenuHeading>
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, columnGap: space(8) }}>
           <Box>

@@ -29,8 +29,8 @@ function SectionActions({ keys }: { keys: string[] }) {
   const has = useWorkspaceStore((s) => keys.some((k) => s.edits[s.currentId]?.[k] !== undefined));
   return (
     <>
-      <IconButton icon="visibility" label="Toggle visibility" size={20} iconSize="sm" />
-      <IconButton icon="restart_alt" label="Reset section" size={20} iconSize="sm" disabled={!has} sx={{ opacity: has ? 1 : 0.4 }} onClick={() => useWorkspaceStore.getState().resetKeys([id], keys)} />
+      <IconButton icon="eye" label="Toggle visibility" size={20} iconSize="s" />
+      <IconButton icon="arrow-counter-clockwise" label="Reset section" size={20} iconSize="s" disabled={!has} sx={{ opacity: has ? 1 : 0.4 }} onClick={() => useWorkspaceStore.getState().resetKeys([id], keys)} />
     </>
   );
 }

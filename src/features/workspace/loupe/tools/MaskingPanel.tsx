@@ -9,8 +9,8 @@ import { useWorkspaceStore } from '../../../../app/store/useWorkspaceStore';
 import { EditSlider } from '../EditSlider';
 
 const TOOLS = [
-  ['Subject', 'person'], ['Sky', 'cloud'], ['Background', 'landscape'], ['People', 'groups'],
-  ['Object', 'category'], ['Brush', 'brush'], ['Linear', 'gradient'], ['Radial', 'radio_button_checked'],
+  ['Subject', 'user'], ['Sky', 'cloud'], ['Background', 'mountains'], ['People', 'users-three'],
+  ['Object', 'shapes'], ['Brush', 'paint-brush'], ['Linear', 'gradient'], ['Radial', 'radio-button'],
 ] as const;
 const SLIDERS = [['exposure', 'Exposure'], ['contrast', 'Contrast'], ['highlights', 'Highlights'], ['shadows', 'Shadows'], ['temp', 'Temperature'], ['saturation', 'Saturation'], ['clarity', 'Clarity']] as const;
 
@@ -40,7 +40,7 @@ export function MaskingPanel() {
           onClick={() => add(label)}
           sx={{ flexDirection: 'column', gap: space(4), py: space(10), borderRadius: radius('lg'), bgcolor: t('ui-surface-2'), color: t('ui-type-2'), ...textStyle('label-11m'), '&:hover': { color: t('ui-type-0'), bgcolor: t('ui-surface-3') } }}
         >
-          <Icon name={icon} size="lg" />
+          <Icon name={icon} size="l" />
           {label}
         </ButtonBase>
       ))}
@@ -64,13 +64,13 @@ export function MaskingPanel() {
                     '&:hover': { bgcolor: c('c-tile-surface-hover') },
                   }}
                 >
-                  <Icon name={TOOLS.find(([l]) => l === m.tool)?.[1] ?? 'layers'} size="md" />
+                  <Icon name={TOOLS.find(([l]) => l === m.tool)?.[1] ?? 'stack-simple'} size="m" />
                   <Box sx={{ flex: 1 }}>Mask {m.n} · {m.tool}</Box>
                   <IconButton
-                    icon="delete"
+                    icon="trash"
                     label="Delete mask"
                     size={20}
-                    iconSize="sm"
+                    iconSize="s"
                     onClick={(e) => {
                       e.stopPropagation();
                       resetKeys([id], Object.keys(edits ?? {}).filter((k) => k === m.key || k.startsWith(`${m.key}:`)), `Delete Mask ${m.n}`);

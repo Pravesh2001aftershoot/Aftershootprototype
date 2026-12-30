@@ -12,8 +12,8 @@ const meta = preview.meta({
     children: <Text color="ui-type-2">Exposure, Contrast, Highlights, Shadows…</Text>,
     actions: (
       <>
-        <IconButton icon="visibility" label="Toggle visibility" />
-        <IconButton icon="restart_alt" label="Reset section" />
+        <IconButton icon="eye" label="Toggle visibility" />
+        <IconButton icon="arrow-counter-clockwise" label="Reset section" />
       </>
     ),
   },

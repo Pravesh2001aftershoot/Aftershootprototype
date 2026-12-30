@@ -9,7 +9,7 @@ const meta = preview.meta({
 });
 
 export const Primary = meta.story({
-  args: { variant: 'primary', startIcon: 'add' },
+  args: { variant: 'primary', startIcon: 'plus' },
   play: async ({ canvas, userEvent, args }) => {
     await userEvent.click(canvas.getByRole('button', { name: /new album/i }));
     await expect(args.onClick).toHaveBeenCalledOnce();
@@ -17,7 +17,7 @@ export const Primary = meta.story({
 });
 export const Secondary = meta.story({ args: { variant: 'secondary', children: 'Cancel' } });
 export const Ghost = meta.story({ args: { variant: 'ghost', children: 'Clear' } });
-export const Negative = meta.story({ args: { variant: 'negative', children: 'Delete 3 photos', startIcon: 'delete' } });
+export const Negative = meta.story({ args: { variant: 'negative', children: 'Delete 3 photos', startIcon: 'trash' } });
 export const Sizes = meta.story({
   render: (args) => (
     <Box sx={{ display: 'flex', gap: 1, alignItems: 'center' }}>
@@ -27,7 +27,7 @@ export const Sizes = meta.story({
     </Box>
   ),
 });
-export const WithIcons = meta.story({ args: { variant: 'secondary', startIcon: 'ios_share', endIcon: 'keyboard_arrow_down', children: 'Export' } });
+export const WithIcons = meta.story({ args: { variant: 'secondary', startIcon: 'export', endIcon: 'caret-down', children: 'Export' } });
 export const Loading = meta.story({ args: { variant: 'primary', loading: true, children: 'Editing…' } });
 export const Disabled = meta.story({
   args: { variant: 'primary', disabled: true, children: 'Create Album' },

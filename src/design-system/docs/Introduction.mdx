@@ -25,7 +25,7 @@ L0 primitive  ──►  L1 semantic (dark | light)  ──►  L1 component tok
 1. Components read **component tokens** (`c('c-…')`) for colour; layout uses `space()`, `radius()`, `stroke()`.
 2. Screens read **semantic tokens** (`t('ui-…')`) and compose design-system components. No hex values outside `tokens/`.
 3. Typography always uses a named text style via `textStyle('body-13r')` (all four properties together).
-4. Icons are Material Symbols via `<Icon />`, sizes sm 12 · md 16 · lg 20 · xl 24; filled for active/selected states.
+4. Icons are [Phosphor](https://phosphoricons.com) via `<Icon name="kebab-case" />`, sizes S 12 · M 16 · L 20 · XL 24 (`s` · `m` · `l` · `xl`); regular weight by default, `filled` (fill weight) for active/selected states. Every icon is registered in `components/Icon/icons.ts`.
 5. When a component changes, its `*.stories.tsx` is updated in the same change.
 
 Use the **Theme** toolbar button to switch every story between the dark (App) and light (Gallery) semantic sets.

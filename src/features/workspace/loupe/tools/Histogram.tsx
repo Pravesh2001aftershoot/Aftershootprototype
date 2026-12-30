@@ -59,7 +59,7 @@ export function Histogram({ photo, edits }: { photo: Photo | undefined; edits: E
   return (
     <Box sx={{ borderBottom: `var(--ui-stroke-2) solid ${c('c-divider')}`, pb: space(8) }}>
       <ButtonBase onClick={() => setOpen(!open)} sx={{ width: '100%', height: 39, justifyContent: 'flex-start', gap: space(4), color: c('c-panel-section-title'), ...textStyle('subheading-11sb') }}>
-        <Icon name="keyboard_arrow_down" size="md" style={{ transform: open ? 'none' : 'rotate(-90deg)', transition: 'transform .2s' }} />
+        <Icon name="caret-down" size="m" style={{ transform: open ? 'none' : 'rotate(-90deg)', transition: 'transform .2s' }} />
         Histogram
       </ButtonBase>
       <Collapse in={open}>

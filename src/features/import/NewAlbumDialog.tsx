@@ -44,7 +44,7 @@ export function NewAlbumDialog() {
           <Box sx={{ flex: 1, minWidth: 0 }}>
             {open && <EditableName value={name} onChange={setName} readOnly={!!addTo} startEditing={!addTo} maxLength={80} variant="heading-20sb" />}
           </Box>
-          <IconButton icon="close" label="Close" size={32} onClick={close} />
+          <IconButton icon="x" label="Close" size={32} onClick={close} />
         </Box>
 
         <ButtonBase
@@ -56,7 +56,7 @@ export function NewAlbumDialog() {
           }}
         >
           <Box className="art" sx={{ display: 'flex', gap: space(8), color: t('ui-type-1') }}>
-            {['photo', 'add_photo_alternate', 'photo_library'].map((i, k) => (
+            {(['image', 'image-square', 'images'] as const).map((i, k) => (
               <Box key={i} sx={{ width: 56, height: 56, borderRadius: radius('xl'), backgroundColor: t('ui-surface-3'), display: 'flex', alignItems: 'center', justifyContent: 'center', transform: `rotate(${(k - 1) * 8}deg) translateY(${k === 1 ? -6 : 0}px)` }}>
                 <Icon name={i} size="xl" filled={k === 1} />
               </Box>
@@ -72,18 +72,18 @@ export function NewAlbumDialog() {
           onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), openCardMenu(e))}
           sx={{ height: 64, borderRadius: radius('xl'), gap: space(8), backgroundColor: t('ui-surface-1'), color: t('ui-type-2'), ...textStyle('body-14r'), '&:hover': { backgroundColor: t('ui-surface-2'), color: t('ui-type-1') } }}
         >
-          or <Icon name="sd_card" size="lg" /> <Box component="span" sx={{ color: t('ui-type-0') }}>Ingest Images from a memory card</Box>
+          or <Icon name="sim-card" size="l" /> <Box component="span" sx={{ color: t('ui-type-0') }}>Ingest Images from a memory card</Box>
         </ButtonBase>
 
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' }, gap: space(12) }}>
           <SelectableCard
             layout="row"
-            icon="photo_camera"
+            icon="camera"
             title={<Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: space(6) }}>Tethered Shooting <Box component="span" sx={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: t('ui-type-accent--default--success') }} /></Box>}
             description="Live capture with real-time edits"
             onClick={() => startTethered(name)}
           />
-          <SelectableCard layout="row" icon="description" title="Edit Lr / C1 Catalog" description="Edit your existing Lr/C1 catalogs with AI" disabled />
+          <SelectableCard layout="row" icon="file-text" title="Edit Lr / C1 Catalog" description="Edit your existing Lr/C1 catalogs with AI" disabled />
         </Box>
       </Box>
 
@@ -105,7 +105,7 @@ export function NewAlbumDialog() {
         ))}
         <MenuDivider />
         <MenuItem
-          icon="download"
+          icon="download-simple"
           label={cards.length ? `Import ${plural(cards.length, 'card')} · ${plural(total, 'photo')}` : 'Select a card to import'}
           onClick={() => {
             if (!cards.length) return;
@@ -114,8 +114,8 @@ export function NewAlbumDialog() {
           }}
         />
         <MenuDivider />
-        <MenuItem icon="folder_open" label="Choose Folder..." onClick={() => (setMenuPos(null), openFinder('copyFolder', { albumName, addTo }))} />
-        <MenuItem icon="draft" label="Choose Files..." onClick={() => (setMenuPos(null), openFinder('copyFiles', { albumName, addTo }))} />
+        <MenuItem icon="folder-open" label="Choose Folder..." onClick={() => (setMenuPos(null), openFinder('copyFolder', { albumName, addTo }))} />
+        <MenuItem icon="file" label="Choose Files..." onClick={() => (setMenuPos(null), openFinder('copyFiles', { albumName, addTo }))} />
       </Menu>
     </Dialog>
   );

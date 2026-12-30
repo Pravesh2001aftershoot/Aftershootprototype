@@ -64,7 +64,7 @@ function SyncResetFooter({ tool }: { tool: LoupeTool }) {
       <Box sx={{ flex: 1, display: 'flex', borderRadius: radius('lg'), overflow: 'hidden', gap: '1px' }}>
         {showPaste ? (
           <ButtonBase sx={{ ...pill, flex: 1 }} disabled={clipboard!.fromId === photo.id} onClick={() => pasteEdits([photo.id])}>
-            <Icon name="content_paste" size="md" /> Paste
+            <Icon name="clipboard" size="m" /> Paste
           </ButtonBase>
         ) : (
           <ButtonBase
@@ -75,21 +75,21 @@ function SyncResetFooter({ tool }: { tool: LoupeTool }) {
               pasteEdits(others);
             }}
           >
-            <Icon name="sync" size="md" /> {others.length ? `Sync ${plural(others.length, 'photo')}` : 'Sync'}
+            <Icon name="arrows-clockwise" size="m" /> {others.length ? `Sync ${plural(others.length, 'photo')}` : 'Sync'}
           </ButtonBase>
         )}
         <ButtonBase sx={{ ...pill, px: space(8) }} aria-label="Sync settings" onClick={() => openModal('sync', 'sync')}>
-          <Icon name="settings" size="md" />
+          <Icon name="gear" size="m" />
         </ButtonBase>
       </Box>
       <Box sx={{ display: 'flex', borderRadius: radius('lg'), overflow: 'hidden', gap: '1px' }}>
         <ButtonBase sx={pill} disabled={!canReset} onClick={() => resetEdits(targets, prefix)}>Reset</ButtonBase>
         <ButtonBase ref={chevron} sx={{ ...pill, px: space(6) }} aria-label="More reset options" onClick={() => setMenu(true)}>
-          <Icon name="keyboard_arrow_up" size="md" />
+          <Icon name="caret-up" size="m" />
         </ButtonBase>
       </Box>
       <Menu open={menu} anchorEl={chevron.current} onClose={() => setMenu(false)} width={180} anchorOrigin={{ vertical: 'top', horizontal: 'right' }} transformOrigin={{ vertical: 'bottom', horizontal: 'right' }}>
-        <MenuItem label="Reset All" icon="restart_alt" onClick={() => { resetEdits(targets); setMenu(false); }} />
+        <MenuItem label="Reset All" icon="arrow-counter-clockwise" onClick={() => { resetEdits(targets); setMenu(false); }} />
       </Menu>
     </Box>
   );

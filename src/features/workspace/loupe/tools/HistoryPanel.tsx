@@ -42,7 +42,7 @@ export function HistoryPanel() {
       <Box sx={{ ...textStyle('subheading-11sb'), color: c('c-panel-section-title'), px: space(4), pb: space(6) }}>History</Box>
       {undone.length > 0 && (
         <Box sx={{ mb: space(6) }}>
-          <Button size={24} startIcon="redo" onClick={() => undone.forEach(() => redo())}>Back to latest</Button>
+          <Button size={24} startIcon="arrow-u-up-right" onClick={() => undone.forEach(() => redo())}>Back to latest</Button>
         </Box>
       )}
       {[...undone].map((st, i) => (

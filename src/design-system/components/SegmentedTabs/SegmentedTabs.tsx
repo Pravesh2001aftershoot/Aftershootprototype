@@ -1,12 +1,12 @@
 import { Box, ButtonBase } from '@mui/material';
 import { c, radius, space, textStyle } from '../../tokens';
-import { Icon } from '../Icon/Icon';
+import { Icon, type IconName } from '../Icon/Icon';
 import { Tooltip } from '../Tooltip/Tooltip';
 
 export interface SegmentedOption<V extends string> {
   value: V;
   label?: string;
-  icon?: string;
+  icon?: IconName;
   tooltip?: string;
   shortcut?: string;
   disabled?: boolean;
@@ -61,7 +61,7 @@ export function SegmentedTabs<V extends string>({ value, options, onChange, vari
               '&.Mui-disabled': { opacity: 0.4 },
             }}
           >
-            {o.icon && <Icon name={o.icon} size="md" filled={sel} />}
+            {o.icon && <Icon name={o.icon} size="m" filled={sel} />}
             {o.label}
           </ButtonBase>
         );

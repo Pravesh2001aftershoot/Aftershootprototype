@@ -354,7 +354,7 @@ export function SurveyView() {
               <span>Preview</span>
               <Box component="span" sx={{ color: t('ui-type-1') }}>{current.name}</Box>
               <Box sx={{ flex: 1 }} />
-              <IconButton icon="close" label="Close preview" onClick={() => ui.set({ preview: false })} />
+              <IconButton icon="x" label="Close preview" onClick={() => ui.set({ preview: false })} />
             </Box>
             <Box sx={{ flex: 1, minHeight: 0, overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Box
@@ -399,20 +399,20 @@ export function SurveyView() {
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: space(6), whiteSpace: 'nowrap' }}>
-          <Icon name="visibility" size="md" />
+          <Icon name="eye" size="m" />
           <span>{activeIdx + 1} / {members.length} Photos</span>
         </Box>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: space(6) }}>
-          <IconButton icon="grid_view" label="More photos in view" onClick={() => ui.set({ photosInView: Math.min(8, photosInView + 1) })} />
+          <IconButton icon="squares-four" label="More photos in view" onClick={() => ui.set({ photosInView: Math.min(8, photosInView + 1) })} />
           {!xs && (
             <Box sx={{ width: 88 }}>
               <Slider value={9 - photosInView} min={1} max={8} step={1} onChange={(v) => ui.set({ photosInView: 9 - v })} aria-label="Photos in view" />
             </Box>
           )}
-          <IconButton icon="crop_square" label="Fewer photos in view" onClick={() => ui.set({ photosInView: Math.max(1, photosInView - 1) })} />
+          <IconButton icon="square" label="Fewer photos in view" onClick={() => ui.set({ photosInView: Math.max(1, photosInView - 1) })} />
         </Box>
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: space(4) }}>
-          {!xs && <IconButton icon="sync" label={`Cycle through duplicates: ${cycle ? 'on' : 'off'}`} selected={cycle} onClick={() => ui.set({ cycle: !cycle })} />}
+          {!xs && <IconButton icon="arrows-clockwise" label={`Cycle through duplicates: ${cycle ? 'on' : 'off'}`} selected={cycle} onClick={() => ui.set({ cycle: !cycle })} />}
           <IconButton
             icon="link"
             label={`Sync zoom: ${sync ? 'on' : 'off'}`}
@@ -437,7 +437,7 @@ export function SurveyView() {
           />
           {!xs && (
             <ButtonBase aria-label="Before / After" sx={{ color: t('ui-type-3'), borderRadius: 'var(--ui-rounded-md)', p: '4px' }}>
-              <Icon name="compare" size="md" />
+              <Icon name="square-split-horizontal" size="m" />
             </ButtonBase>
           )}
         </Box>

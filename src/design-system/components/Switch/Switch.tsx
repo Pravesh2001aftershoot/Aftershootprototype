@@ -32,6 +32,7 @@ export function Switch({ checked, onChange, label, labelPlacement = 'end', disab
   );
   return (
     <ButtonBase
+      component="span"
       role="switch"
       aria-checked={checked}
       aria-label={ariaLabel}

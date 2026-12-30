@@ -11,7 +11,7 @@ export const WithAction = meta.story({
   args: {
     title: "You haven't edited these photos yet",
     body: 'Try AI Editing to bring out the best before exporting.',
-    icon: 'auto_awesome',
+    icon: 'sparkle',
     actionLabel: 'Try Editing',
     onAction: fn(),
     onDismiss: fn(),

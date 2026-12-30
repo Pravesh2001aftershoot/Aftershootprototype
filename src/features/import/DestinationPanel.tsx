@@ -6,7 +6,7 @@ import {
 } from '../../app/store/useImportStore';
 import { Banner, Button, MenuItem, Select, Switch, Text, TextField, Tooltip, space, t, textStyle } from '../../design-system';
 
-const dirOptions = WORKING_DIRS.map((d) => ({ value: d, label: d, icon: 'folder' }));
+const dirOptions = WORKING_DIRS.map((d) => ({ value: d, label: d, icon: 'folder' as const }));
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -24,7 +24,7 @@ function DestinationForm() {
   const last = useImportStore((s) => s.lastSettings);
   const setEditing = useImportStore((s) => s.setEditingDestination);
   const toast = useAppStore((s) => s.showToast);
-  const chooseFolder = <MenuItem label="Choose Folder..." icon="folder_open" onClick={() => toast('Opens a system folder picker')} />;
+  const chooseFolder = <MenuItem label="Choose Folder..." icon="folder-open" onClick={() => toast('Opens a system folder picker')} />;
   const example = d.renameText.trim() || d.renamePattern !== 'number-text' ? d : { ...d, renameText: 'Mara-Wedding' };
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: space(16) }}>
@@ -110,7 +110,7 @@ export function DestinationPanel() {
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
       <Box sx={{ flex: 1, overflowY: 'auto', p: space(16) }}>{editing || !last ? <DestinationForm /> : <DestinationSummary last={last} />}</Box>
       <Box sx={{ p: space(12) }}>
-        <Banner title="Using multiple memory cards?" body="You can add and ingest cards one by one into the same album." icon="sd_card" />
+        <Banner title="Using multiple memory cards?" body="You can add and ingest cards one by one into the same album." icon="sim-card" />
       </Box>
     </Box>
   );

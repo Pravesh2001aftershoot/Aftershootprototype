@@ -64,9 +64,9 @@ function QuickEdits() {
           title={g.title}
           actions={
             <>
-              <IconButton icon={before ? 'visibility_off' : 'visibility'} label="Toggle visibility" onClick={() => setBefore(!before)} />
+              <IconButton icon={before ? 'eye-slash' : 'eye'} label="Toggle visibility" onClick={() => setBefore(!before)} />
               <IconButton
-                icon="restart_alt"
+                icon="arrow-counter-clockwise"
                 label="Reset section"
                 onClick={() => g.keys.forEach((k) => reset(ids, `edit:${k.key}`))}
               />
@@ -116,7 +116,7 @@ export function AIEditingPanel() {
   if (aiEdit.status === 'complete') {
     return (
       <>
-        <PanelHeading action={<Button variant="ghost" size={24} startIcon="refresh" onClick={() => useWorkspaceStore.setState({ aiEdit: { ...aiEdit, status: 'idle' } })}>Restart</Button>}>
+        <PanelHeading action={<Button variant="ghost" size={24} startIcon="arrow-clockwise" onClick={() => useWorkspaceStore.setState({ aiEdit: { ...aiEdit, status: 'idle' } })}>Restart</Button>}>
           Editing Complete
         </PanelHeading>
         <Box sx={{ ...textStyle('body-12r'), color: t('ui-type-1'), mb: space(4) }}>
@@ -144,11 +144,11 @@ export function AIEditingPanel() {
           options={AI_PROFILE_OPTIONS}
           onChange={(v) => p.set({ profile: v })}
           menuWidth={300}
-          footer={<MenuItem icon="add" label="Create or Browse AI Profiles" onClick={() => openModal('editSettings')} />}
+          footer={<MenuItem icon="plus" label="Create or Browse AI Profiles" onClick={() => openModal('editSettings')} />}
         />
         <Box sx={{ display: 'flex', gap: space(8) }}>
-          <Button size={28} startIcon="explore" onClick={() => openModal('editSettings')} sx={{ flex: 1 }}>Explore Profiles</Button>
-          {!cropOnly && <Button size={28} variant="ghost" startIcon="tune">Customize Profile</Button>}
+          <Button size={28} startIcon="compass" onClick={() => openModal('editSettings')} sx={{ flex: 1 }}>Explore Profiles</Button>
+          {!cropOnly && <Button size={28} variant="ghost" startIcon="sliders-horizontal">Customize Profile</Button>}
         </Box>
         {!cropOnly && (
           <Select
@@ -194,7 +194,7 @@ export function AIEditingPanel() {
       </Box>
       <Box sx={{ position: 'sticky', bottom: 0, pt: space(12), pb: space(4), bgcolor: 'var(--c-panel-surface)' }}>
         <RunCard
-          icon="auto_fix_high"
+          icon="magic-wand"
           title="AI Edit"
           body={`Apply ${p.profile} to every photo in this album.`}
           cta={`Edit ${photoCount} Photos`}

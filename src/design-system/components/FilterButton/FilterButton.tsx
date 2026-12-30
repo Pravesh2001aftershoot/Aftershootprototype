@@ -1,12 +1,12 @@
 import { Box, ButtonBase, type ButtonBaseProps } from '@mui/material';
 import { forwardRef, type ReactNode } from 'react';
 import { c, radius, space, stroke, textStyle } from '../../tokens';
-import { Icon } from '../Icon/Icon';
+import { Icon, type IconName } from '../Icon/Icon';
 import { Tooltip } from '../Tooltip/Tooltip';
 
 export interface FilterButtonProps extends Omit<ButtonBaseProps, 'children'> {
   label?: ReactNode;
-  icon?: string;
+  icon?: IconName;
   /** Count badge shown when > 0. */
   count?: number;
   /** Open or applied — raised surface + border + white text. */
@@ -42,7 +42,7 @@ export const FilterButton = forwardRef<HTMLButtonElement, FilterButtonProps>(fun
       ]}
       {...rest}
     >
-      {icon && <Icon name={icon} size="md" filled={iconFilled ?? active} />}
+      {icon && <Icon name={icon} size="m" filled={iconFilled ?? active} />}
       {label}
       {!!count && count > 0 && (
         <Box
@@ -55,7 +55,7 @@ export const FilterButton = forwardRef<HTMLButtonElement, FilterButtonProps>(fun
           {count}
         </Box>
       )}
-      {caret && <Icon name="keyboard_arrow_down" size="md" />}
+      {caret && <Icon name="caret-down" size="m" />}
     </ButtonBase>
   );
   return tooltip ? (

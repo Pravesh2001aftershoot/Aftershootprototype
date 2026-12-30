@@ -30,7 +30,7 @@ export function LoupeBottomBar() {
       }}
     >
       <Box sx={{ display: 'flex', alignItems: 'center', gap: space(6), minWidth: 0 }}>
-        <Icon name="visibility" size="md" />
+        <Icon name="eye" size="m" />
         <Box component="span" sx={{ whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>
           {idx + 1} / {tiles.length}
         </Box>
@@ -59,7 +59,7 @@ export function LoupeBottomBar() {
           onPersist={(v) => setPersistZoom(mode, v)}
         />
         {tab !== 'cull' && (
-          <IconButton icon="compare" label={before ? 'After' : 'Before'} shortcut="\" selected={before} onClick={() => setBefore(!before)} />
+          <IconButton icon="square-split-horizontal" label={before ? 'After' : 'Before'} shortcut="\" selected={before} onClick={() => setBefore(!before)} />
         )}
       </Box>
     </Box>

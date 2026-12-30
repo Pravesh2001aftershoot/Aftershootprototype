@@ -46,11 +46,11 @@ export function PhotoArea() {
   if (!ordered.length) {
     const allIngested = s.sources.length > 0 && s.sources.every((x) => x.ingested);
     return s.sources.length === 0 ? (
-      <EmptyState icon="folder_off" title="No Sources" body="Add a card or folder in the Source panel." />
+      <EmptyState icon="folder-dashed" title="No Sources" body="Add a card or folder in the Source panel." />
     ) : allIngested ? (
-      <EmptyState icon="verified" title="Everything Is Ingested" body="Add another card or folder in the Source panel." />
+      <EmptyState icon="seal-check" title="Everything Is Ingested" body="Add another card or folder in the Source panel." />
     ) : (
-      <EmptyState icon="filter_alt_off" title="No Photos to Show" body="Check a folder in the Source panel, or turn on more file types, to see photos." />
+      <EmptyState icon="funnel-x" title="No Photos to Show" body="Check a folder in the Source panel, or turn on more file types, to see photos." />
     );
   }
 
@@ -115,7 +115,7 @@ export function PhotoArea() {
           <Box key={g.key} sx={{ border: `${stroke(2)} solid ${c('c-divider')}`, borderRadius: radius('lg'), overflow: 'hidden' }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: space(8), height: 34, px: space(8), backgroundColor: t('ui-surface-1'), borderBottom: collapsed ? 'none' : `${stroke(2)} solid ${c('c-divider')}` }}>
               <ButtonBase aria-label={collapsed ? 'Expand group' : 'Collapse group'} aria-expanded={!collapsed} onClick={() => toggleCollapsed(g.key)} sx={{ color: t('ui-type-2'), borderRadius: radius('sm') }}>
-                <Icon name="keyboard_arrow_down" size="md" style={{ transform: collapsed ? 'rotate(-90deg)' : 'none', transition: 'transform .15s' }} />
+                <Icon name="caret-down" size="m" style={{ transform: collapsed ? 'rotate(-90deg)' : 'none', transition: 'transform .15s' }} />
               </ButtonBase>
               <Checkbox checked={sel === g.photos.length} indeterminate={sel > 0 && sel < g.photos.length} onChange={(v) => setSelected(g.photos.map((p) => p.id), v)} ariaLabel={`Select all in ${g.title}`} />
               <Box sx={{ flex: 1, minWidth: 0, ...textStyle('label-12m'), color: t('ui-type-1'), overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{g.title}</Box>

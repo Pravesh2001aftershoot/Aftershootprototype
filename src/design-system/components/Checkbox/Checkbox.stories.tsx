@@ -1,5 +1,5 @@
 import preview from '../../../../.storybook/preview';
-import { Box } from '@mui/material';
+import { Box, ButtonBase } from '@mui/material';
 import { useState } from 'react';
 import { expect, fn } from 'storybook/test';
 import { Checkbox } from './Checkbox';
@@ -43,4 +43,23 @@ export const Sizes = meta.story({
       <Checkbox checked size={12} ariaLabel="12px" />
     </Box>
   ),
+});
+
+const rowClick = fn();
+
+/** Sits inside a clickable row (a real <button>) without nesting buttons; clicking it does not click the row. */
+export const InsideClickableRow = meta.story({
+  args: { checked: false, label: undefined, ariaLabel: 'Select row', onChange: fn() },
+  render: (args) => (
+    <ButtonBase onClick={rowClick} sx={{ gap: 1, p: 1, justifyContent: 'space-between', width: 280, border: '1px dashed', borderColor: 'divider', borderRadius: 1 }}>
+      <span>Clickable row</span>
+      <Checkbox {...args} />
+    </ButtonBase>
+  ),
+  play: async ({ canvas, canvasElement, userEvent, args }) => {
+    await expect(canvasElement.querySelectorAll('button button')).toHaveLength(0);
+    await userEvent.click(canvas.getByRole('checkbox'));
+    await expect(args.onChange).toHaveBeenCalled();
+    await expect(rowClick).not.toHaveBeenCalled();
+  },
 });

@@ -62,14 +62,14 @@ export function Workspace() {
   useWorkspaceKeys(ids, { columns: gridColumns(tileSize, typeof window !== 'undefined' ? window.innerWidth : 1200) });
 
   const shared: RailItem[] = [
-    { key: 'spray', icon: 'format_paint', label: 'Spray Can', position: 'bottom', active: spray, action: () => setSpray((v) => !v) },
+    { key: 'spray', icon: 'paint-roller', label: 'Spray Can', position: 'bottom', active: spray, action: () => setSpray((v) => !v) },
     {
       key: 'shortcuts', icon: 'keyboard', label: 'Keyboard shortcuts', position: 'bottom',
       action: () => useWorkspaceStore.getState().openModal('shortcuts'),
     },
   ];
   const oneClick: RailItem = {
-    key: 'oneClick', icon: 'bolt', label: 'One Click', tone: 'brand', action: () => useAppStore.getState().openOneClick(),
+    key: 'oneClick', icon: 'lightning', label: 'One Click', tone: 'brand', action: () => useAppStore.getState().openOneClick(),
   };
 
   let railItems: RailItem[];
@@ -78,10 +78,10 @@ export function Workspace() {
     railItems = [
       oneClick,
       ...(tab === 'cull'
-        ? [{ key: 'aiCulling', icon: 'content_cut', label: 'AI Culling' }]
+        ? [{ key: 'aiCulling', icon: 'scissors', label: 'AI Culling' } satisfies RailItem]
         : [
-            { key: 'aiEditing', icon: 'auto_fix_high', label: 'AI Editing' },
-            { key: 'aiRetouching', icon: 'face_retouching_natural', label: 'AI Retouching' },
+            { key: 'aiEditing', icon: 'magic-wand', label: 'AI Editing' } satisfies RailItem,
+            { key: 'aiRetouching', icon: 'user-focus', label: 'AI Retouching' } satisfies RailItem,
           ]),
       ...shared,
     ];
@@ -152,7 +152,7 @@ export function Workspace() {
           <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: space(12), py: space(8), borderBottom: `${stroke(2)} solid ${c('c-divider')}` }}>
             <Box sx={{ width: 32, height: 4, borderRadius: 'var(--ui-rounded-full)', bgcolor: t('ui-edge-5'), position: 'absolute', top: 6, left: '50%', transform: 'translateX(-50%)' }} />
             <Box sx={{ ...textStyle('subheading-12sb'), color: t('ui-type-1'), pt: space(4) }}>{panelTitle}</Box>
-            <IconButton icon="close" label="Close panel" onClick={() => setSheetOpen(false)} />
+            <IconButton icon="x" label="Close panel" onClick={() => setSheetOpen(false)} />
           </Box>
           <Box sx={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column' }}>{panel}</Box>
         </Drawer>
