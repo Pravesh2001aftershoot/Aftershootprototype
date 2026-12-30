@@ -30,7 +30,7 @@ A client-side single-page app. There is no backend, router, login or persistence
 │  ├─ app/                     app-level wiring (no visual components except App/ToastHost)
 │  ├─ design-system/           tokens, theme, components, Storybook docs (see DesignSystem.md)
 │  └─ features/                screens, composed only from design-system components
-├─ .storybook/                 main.ts (addons incl. MCP), preview.tsx (provider + theme toolbar), preview-head.html
+├─ .storybook/                 main.ts (addons incl. MCP; viteFinal allows hosts localhost + 127.0.0.1), preview.tsx (provider + theme toolbar), preview-head.html
 ├─ scripts/check-sync.mjs      docs/stories sync check (npm run check:sync, Stop hook)
 ├─ .claude/settings.json       Stop hook → check-sync
 ├─ .claude/skills, .agents/    Storybook agent skills (installed by storybook init)
@@ -130,3 +130,4 @@ useImportStore (import session) ◄── import features         useWorkspaceSt
 - 2026-12-30 — Added LocatorJS (data-id mode). Dev dependencies `@locator/babel-jsx`, `@locator/runtime`, `@rolldown/plugin-babel`, `@babel/core`. `vite.config.ts` now exports a function and adds the Babel pass on `serve` only. New file `src/locator.ts`, imported from `main.tsx` in dev.
 - 2026-12-30 — Theme switcher: new `app/store/useThemeStore.ts` (persisted) and `app/ThemeToggle.tsx`, wired into `App.tsx`, `HomeHeader.tsx` and `AppBar.tsx`. Token CSS emission now adds the `[data-surface-area]` component-token block and the light theme-mapping block (`l1ComponentThemeOverrides`); `l1.components.ts` generates the Button/IconButton state matrix. Storybook theme toolbar relabelled Dark (DS v2 · App) / Light (Store V3). Every feature call site moved to the DS v2 prop names (sizes, variants, `prefixIcon`, `isActive`, `size` on Dialog…).
 - 2026-12-30 — Storybook moved to port 6010 with `--exact-port` (6006 clashes with another local Storybook, which also made the MCP server reach the wrong project). `.mcp.json` now points at http://localhost:6010/mcp.
+- 2026-12-30 — `.storybook/main.ts` gained a `viteFinal` hook setting Vite `server.allowedHosts` to `localhost` and `127.0.0.1`, so `storybook tools test` and MCP clients that reach the dev server by IP are not blocked by Vite's host check. If stories render blank with `504 Outdated Optimize Dep`, stop Storybook, delete `node_modules/.cache/storybook` and restart.
