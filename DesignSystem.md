@@ -129,6 +129,7 @@ The old `subheading-*` styles are now `N-sb` with the **uppercase option** (`tex
 | Progress / Spinner | `c-progress-track`, `c-progress-fill[-success / -error]`, `c-progress-meta-type`, `c-spinner`, `c-spinner-track` |
 | PhotoTile | `c-tile-surface[-hover / -selected]`, `c-tile-edge`, `c-tile-ring-{current, selected}`, `c-tile-name-type` |
 | SelectableCard / EmptyState | `c-card-surface[-hover / -selected]`, `c-card-edge[-selected]`, `c-card-{icon, title, body}`, `c-card-type-disable`; `c-empty-{icon, title, body}` |
+| GalleryCard | `c-gallery-card-{surface, edge}`, `c-gallery-card-thumb-{surface, icon}` (empty tile), `c-gallery-card-chip-{surface, type}` (name and "+N" chips on photos, same in both themes), `c-gallery-card-{title, body}` |
 | Workspace chrome | `c-appbar-surface`, `c-panel-surface`, `c-panel-section-title`, `c-rail-surface`, `c-canvas-surface`, `c-divider` |
 
 **Theme mapping (light).** Most component tokens re-theme for free because they point at semantic tokens. The few where Store V3 makes a *different decision* in light (not just a different colour) are re-pointed in `l1ComponentThemeOverrides.light`, emitted under `[data-theme="light"]`:
@@ -220,6 +221,9 @@ Collapsible side-panel section. Props: `title`, `actions`, `adornment`, `default
 ### Banner
 *(v2 AlertBanner)* Props: `header`, `message`, `variant` **neutral** | success | info | warning | error, `icon` (override, or `false` to hide), `actions` ({label, onClick}[]), `onClose`, `alignment` horizontal | vertical.
 
+### GalleryCard
+*(prototype extension)* Promo card that previews a Gallery. A 96px photo mosaic (one large cover tile, two small tiles) sits above a header, a short message and one hyperlink CTA with an arrow-out icon. No header icon and no dismiss. Props: `header`, `message`, `photos` (URLs; the first three fill the mosaic, missing ones show a placeholder icon), `count` (total photos; adds a "+N" chip on the last tile when over 3, default `photos.length`), `name` (chip on the cover), `actionLabel` (default "Explore Gallery"), `onAction` (no CTA without it). Composes `Button` (hyperlink) and `Icon`. Used at the top of the workspace Export menu.
+
 ### EmptyState
 Props: `icon`, `title`, `body`, `action`. Colours come from `c-empty-*`.
 
@@ -251,3 +255,5 @@ v2 components with no use in this prototype are not ported yet: Avatar, Badge, R
 - 2026-12-30 — Icons moved from Material Symbols to Phosphor (`@phosphor-icons/react`). `iconSize` keys renamed to s | m | l | xl (12/16/20/24). New typed icon registry (`icons.ts`, `IconName`, `iconNames`); every icon prop is typed `IconName`. Icon gets `bold` and `data-weight`; IconButton hover fill now uses state. Stories: Icon Bold/Sizes/Registry with play tests, IconButton HoverFill, Dialog WithBack play test.
 - 2026-12-30 — Aligned with Aftershoot DS v2 (dark) and Store V3 (light). L0: `grey-900` #181818, transparents renamed to `ui-color-transparent-*`, `spacing-80`, `stroke-0`. L1 semantic: full v2 dark set and a new Store V3 light set with the same keys. Typography renamed to v2 `{size}-{weight}` with an `uppercase` option. Component tokens: 3 roles × 5 states matrix for Button/IconButton, new token groups (text, key, tag, banner, card, toast icons…), `[data-surface-area]` inheritance and a light theme-mapping block; removed `c-button-radius`. Components take v2 sizes, variants and prop names (Button, IconButton, Text, Tag, Checkbox, Switch, TextField, Select, SegmentedTabs, Dialog, Kbd, Tooltip, Toast, Banner, ProgressBar, Menu, Slider, FilterButton, Spinner, EmptyState, SelectableCard); IconButton `color` removed; new icons moon, sun, warning-circle, x-circle.
 - 2026-12-30 — Text contrast raised to WCAG AA in both themes: dark `ui-type-3` grey-500→450 and error red-500→400; light `ui-type-2` grey-550→650 and `ui-type-3` grey-450→600; inverse type-2/3 to match. New shared `ui-type-on-warning` and `c-tag-warning-color-type` (dark text on the amber warning tag). `c-banner-body-type` → type-1; `c-toast-action-type` → `ui-type-accent--inverse`. `ui-type-4` documented as the disabled/decorative tier. SliderRow's label button is now `disabled` in disabled rows.
+- 2026-12-30 — New GalleryCard component (prototype extension) with `c-gallery-card-*` component tokens and stories.
+- 2026-12-30 — GalleryCard: removed the header icon (`icon` prop, `c-gallery-card-icon` token) and the dismiss (`onClose`); the CTA is now a hyperlink Button with an arrow-out icon. Stories updated (Dismissible removed).

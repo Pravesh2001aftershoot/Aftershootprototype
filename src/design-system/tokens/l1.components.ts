@@ -339,6 +339,16 @@ export const l1Components = {
   'c-card-body': s('ui-type-2'),
   'c-card-type-disable': s('ui-type-4'),
 
+  // ── Gallery card (prototype extension) ────────────────────────────────────
+  'c-gallery-card-surface': s('ui-surface-3'),
+  'c-gallery-card-edge': s('ui-edge-6'),
+  'c-gallery-card-thumb-surface': s('ui-surface-transparent--overlay2'),
+  'c-gallery-card-thumb-icon': s('ui-type-3'),
+  'c-gallery-card-chip-surface': s('ui-surface-transparent--tag'),
+  'c-gallery-card-chip-type': s('ui-type-white'),
+  'c-gallery-card-title': s('ui-type-0'),
+  'c-gallery-card-body': s('ui-type-2'),
+
   // ── Empty state ───────────────────────────────────────────────────────────
   'c-empty-icon': s('ui-type-3'),
   'c-empty-title': s('ui-type-1'),

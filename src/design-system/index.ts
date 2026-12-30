@@ -8,6 +8,7 @@ export * from './components/Checkbox/Checkbox';
 export * from './components/Dialog/Dialog';
 export * from './components/EmptyState/EmptyState';
 export * from './components/FilterButton/FilterButton';
+export * from './components/GalleryCard/GalleryCard';
 export * from './components/Icon/Icon';
 export * from './components/IconButton/IconButton';
 export * from './components/Kbd/Kbd';

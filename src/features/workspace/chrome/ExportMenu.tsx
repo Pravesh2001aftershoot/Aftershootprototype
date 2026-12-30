@@ -1,8 +1,9 @@
 import { Box, useMediaQuery, useTheme } from '@mui/material';
-import { useEffect, useRef, useState } from 'react';
-import { Banner, Button, IconButton, Menu, MenuDivider, MenuHeading, MenuItem, space } from '../../../design-system';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Banner, Button, GalleryCard, IconButton, Menu, MenuDivider, MenuHeading, MenuItem, space } from '../../../design-system';
 import { useAppStore } from '../../../app/store/useAppStore';
 import { useWorkspaceStore } from '../../../app/store/useWorkspaceStore';
+import { useRatingOf } from '../../../app/store/selectors';
 import { plural } from '../../../app/lib/hash';
 
 /** Fire from anywhere (e.g. a context menu) to open the Export to Folder modal. */
@@ -21,7 +22,20 @@ export function ExportMenu() {
   const count = useWorkspaceStore((s) => Math.max(1, s.selection.length));
   const tab = useWorkspaceStore((s) => s.tab);
   const aiEditDone = useWorkspaceStore((s) => s.aiEdit.status === 'complete');
+  const cullDone = useWorkspaceStore((s) => s.cull.status === 'complete');
   const openModal = useWorkspaceStore((s) => s.openModal);
+  const albumName = useWorkspaceStore((s) => s.albumName);
+  const photos = useWorkspaceStore((s) => s.photos);
+  const selection = useWorkspaceStore((s) => s.selection);
+  const ratingOf = useRatingOf();
+  // The Gallery holds the selection when several photos are selected, otherwise the 3★+ picks.
+  const galleryPhotos = useMemo(() => {
+    if (selection.length > 1) {
+      const ids = new Set(selection);
+      return photos.filter((p) => ids.has(p.id));
+    }
+    return photos.filter((p) => ratingOf(p) >= 3);
+  }, [photos, selection, ratingOf]);
 
   useEffect(() => {
     const h = (e: Event) => openModal('exportFolder', (e as CustomEvent<number>).detail ?? 1);
@@ -34,6 +48,9 @@ export function ExportMenu() {
     exportToast(count, target);
   };
   const showNudge = tab === 'cull' && !aiEditDone && !nudgeHidden;
+  // After AI Culling or AI Editing has run, tell the user a Gallery was made from their selection.
+  // The "not edited yet" nudge wins: the two never show together.
+  const showGallery = (cullDone || aiEditDone) && !showNudge && galleryPhotos.length > 0;
 
   return (
     <>
@@ -45,6 +62,22 @@ export function ExportMenu() {
         </Button>
       )}
       <Menu open={open} anchorEl={ref.current} onClose={() => setOpen(false)} width={248}>
+        {showGallery && (
+          <Box sx={{ p: space(4), pb: space(8) }}>
+            <GalleryCard
+              header="We've created a Gallery for you"
+              message={`${plural(galleryPhotos.length, 'photo')} ready to share.`}
+              name={albumName || undefined}
+              photos={galleryPhotos.slice(0, 3).map((p) => p.thumb)}
+              count={galleryPhotos.length}
+              // Static CTA for now: will redirect to the Gallery once Galleries exist in the prototype.
+              onAction={() => {
+                setOpen(false);
+                useAppStore.getState().showToast('Galleries are coming soon');
+              }}
+            />
+          </Box>
+        )}
         {showNudge && (
           <Box sx={{ p: space(4), pb: space(8) }}>
             <Banner
@@ -78,6 +111,7 @@ export function ExportMenu() {
         />
         <MenuItem icon="clock-counter-clockwise" label="Previous Settings" onClick={() => go('Previous Settings')} />
         <MenuItem icon="seal-check" label="Final" onClick={() => go('Final JPEG')} />
+        <MenuItem icon="images" label="Galleries" onClick={() => go('Galleries')} />
         <MenuDivider />
         <MenuHeading>Open in</MenuHeading>
         <MenuItem label="Lightroom Classic" icon="arrow-square-out" onClick={() => go('Lightroom Classic')} />

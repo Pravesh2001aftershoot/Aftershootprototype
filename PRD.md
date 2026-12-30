@@ -134,7 +134,7 @@ AppBar 40px: Home | album name | Add      CULL / EDIT & RETOUCH      Export | ch
 - **Tabs:** switching tab resets the rail to that tab's panel, opens the panel and swaps filter sets. Leaving CULL from Survey goes to Grid.
 - **Theme toggle:** a sun/moon icon button before the Prototype flags button (see 5.15).
 - **Prototype flags (⋮):** "Browse panels for AI Profiles & Presets".
-- **Export menu:** "N Photos Selected", Export to Folder… (opens the full export form), Previous Settings, Final, and Open In (Lightroom Classic, Photoshop, Other Apps). On CULL, before AI Edit has run, it shows the nudge "You haven't edited these photos yet" with **Try Editing**.
+- **Export menu:** "N Photos Selected", Export to Folder… (opens the full export form), Previous Settings, Final, Galleries, and Open In (Lightroom Classic, Photoshop, Other Apps). **Galleries** shows the toast "Exporting N photos to Galleries". On CULL, before AI Edit has run, it shows the nudge "You haven't edited these photos yet" with **Try Editing**. Once AI Culling or AI Editing has completed, and the nudge is not showing, a Gallery card sits at the top of the menu instead: a photo mosaic preview (cover photo with the album name, two smaller photos, "+N" for the rest), "We've created a Gallery for you", "N photos ready to share." and an **Explore Gallery** hyperlink with an arrow-out icon (no header icon, no dismiss). The Gallery holds the selected photos when more than one is selected, otherwise every photo rated 3★ or higher; with no such photos the card is hidden. For now Explore Gallery is a static CTA: it closes the menu and shows the toast "Galleries are coming soon" (no Gallery screen exists yet; it will redirect there later). The nudge and the Gallery card never show together; the nudge wins.
 
 ### 5.8 Filters
 
@@ -236,7 +236,7 @@ Keys are ignored while typing or while a dialog is open.
 4. **Leave and resume:** on the copy screen press Home. A Continue card appears; Continue restores the session.
 5. **Edit:** EDIT & RETOUCH → Edit N Photos. Every photo is tagged Edited. Open Loupe (`L`), drag Exposure, `⌘Z` undoes it, `\` compares.
 6. **Copy edits:** in Loupe ⌘C on the source, select targets, ⌘V. "Edit settings pasted to N photos".
-7. **Export:** select photos → Export → Export to Folder… → Export N Photos → toast.
+7. **Export:** select photos → Export → Export to Folder… → Export N Photos → toast. After a cull or AI edit (and once photos are edited, if on CULL), the Export menu shows the Gallery card; Explore Gallery → toast. Export → Galleries → toast.
 8. **Tethered shoot:** New Album → Tethered Shooting → setup dialog → Capture adds photos.
 9. **Phone:** each flow above is usable at 375px width (drawers and bottom sheets replace side panels).
 10. **Theme:** Home → sun icon → the app turns light. Open an album: the workspace is light too. Reload: it stays light. Moon icon → back to dark.
@@ -259,3 +259,6 @@ Keys are ignored while typing or while a dialog is open.
 - 2026-12-30 — Recorded the behaviours that differ from the original (History, Sync, Instant profile) and what is not built yet.
 - 2026-12-30 — Every icon on every screen now uses the Phosphor set (closest match for each former Material Symbol). No change to flows, copy or behaviour.
 - 2026-12-30 — New dark / light theme switch (sun/moon in the Home header and workspace AppBar, persisted in the browser; dark is the default). Light uses Store V3 colours, dark uses DS v2 colours. Components take DS v2 sizes, so some sizes shift slightly (dialogs 1028 / 672 / 512 px, 36px large buttons). No flow, copy or shortcut changed.
+- 2026-12-30 — Export menu: after AI Culling or AI Editing, a "We've created a Gallery for you" banner with a static **Explore Gallery** CTA (toast for now, redirect later).
+- 2026-12-30 — Export menu Gallery card: shorter message ("N photos ready to share."), Explore Gallery is now a hyperlink with an arrow-out icon, header icon and dismiss (x) removed.
+- 2026-12-30 — Export menu: the Gallery banner is now a visual Gallery card (photo mosaic preview, primary Explore Gallery CTA) and is hidden while the "not edited yet" nudge shows. New **Galleries** entry in the Export menu (toast).
